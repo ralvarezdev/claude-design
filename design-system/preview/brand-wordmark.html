@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<title>Brand · 0xRA mark</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="icon" href="../favicon.svg">
+<style>
+  body{margin:0;padding:22px 24px;background:var(--bg);font-family:var(--font-mono);}
+  .label{font-size:10px;color:var(--fg-faint);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px;margin-top:14px;}
+  .label:first-of-type{margin-top:0;}
+  .row{display:flex;align-items:center;gap:24px;flex-wrap:wrap;}
+  .note{font-size:10px;color:var(--fg-faint);margin-left:auto;}
+
+  .v-lg{font-size:28px;font-weight:600;letter-spacing:.01em;display:inline-flex;align-items:baseline;}
+  .v-md{font-size:14px;font-weight:600;letter-spacing:.01em;display:inline-flex;align-items:baseline;}
+  .v-sm{font-size:11.5px;font-weight:600;letter-spacing:.02em;display:inline-flex;align-items:baseline;}
+  .bm-0x{color:var(--fg-faint);font-weight:500;}
+  .bm-ra{color:var(--ac-3);}
+  .bm-tail{color:var(--fg-muted);font-weight:500;font-size:.82em;margin-left:.55em;}
+  .bm-tail::before{content:"·";color:var(--fg-faint);margin-right:.55em;}
+
+  /* nav variant — tail same size, no dot separator */
+  .v-nav .bm-tail{font-size:1em;color:var(--ac);margin-left:.45em;}
+  .v-nav .bm-tail::before{content:"";}
+
+  /* favicon tile preview */
+  .fav{display:inline-flex;align-items:center;gap:12px;}
+  .fav .tile{width:48px;height:48px;border-radius:11px;background:var(--bg-s2);border:1px solid var(--border);position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;}
+  .fav .tile::before{content:"0x";position:absolute;top:5px;left:7px;color:var(--fg-faint);font-size:9px;font-weight:500;}
+  .fav .tile span{color:var(--ac-3);font-size:22px;font-weight:700;line-height:1;letter-spacing:-.04em;}
+  .fav .tile.lg{width:64px;height:64px;border-radius:14px;padding-bottom:8px;}
+  .fav .tile.lg::before{top:6px;left:8px;font-size:11px;}
+  .fav .tile.lg span{font-size:30px;}
+  .fav .tile.sm{width:24px;height:24px;border-radius:6px;padding-bottom:3px;}
+  .fav .tile.sm::before{display:none;}
+  .fav .tile.sm span{font-size:13px;font-weight:700;}
+</style></head><body>
+
+<div class="label">Display lockup — hero, social card, footer</div>
+<div class="row"><span class="v-lg"><span class="bm-0x">0x</span><span class="bm-ra">RA</span><span class="bm-tail">ralvarez.dev</span></span><span class="note">28 / 600</span></div>
+
+<div class="label">Nav lockup — tighter, with accent tail</div>
+<div class="row"><span class="v-md v-nav"><span class="bm-0x">0x</span><span class="bm-ra">RA</span><span class="bm-tail">ralvarez.dev</span></span><span class="note">14 / 600 · no separator dot</span></div>
+
+<div class="label">Inline — body prose, mono metadata strips</div>
+<div class="row"><span class="v-sm"><span class="bm-0x">0x</span><span class="bm-ra">RA</span><span class="bm-tail">ralvarez.dev</span></span><span class="note">11.5 / 600</span></div>
+
+<div class="label">Mark only — favicon, avatar, social-card corner (3 sizes)</div>
+<div class="row" style="gap:18px;">
+  <div class="fav"><div class="tile lg"><span>RA</span></div></div>
+  <div class="fav"><div class="tile"><span>RA</span></div></div>
+  <div class="fav"><div class="tile sm"><span>RA</span></div></div>
+  <span class="note">64 · 48 · 24 px — drop the <code style="color:var(--fg-faint);">0x</code> below 32 px</span>
+</div>
+
+</body></html>

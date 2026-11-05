@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<title>Color · Accents & Status</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:18px 22px;background:var(--bg);}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .sw{aspect-ratio:2.6/1;border-radius:8px;border:1px solid rgba(255,255,255,.06);padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;}
+  .sw .name{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;opacity:.9;color:#04050d;}
+  .sw .hex{font-family:var(--font-mono);font-size:11px;color:#04050d;}
+  .label{font-family:var(--font-mono);font-size:10px;color:var(--fg-faint);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px;}
+  .group{margin-bottom:14px;}
+</style></head><body>
+<div class="group">
+  <div class="label">Accents — blue · purple · cyan</div>
+  <div class="grid">
+    <div class="sw" style="background:#7aa2f7;"><span class="name">ac · links + cta</span><span class="hex">#7aa2f7</span></div>
+    <div class="sw" style="background:#bb9af7;"><span class="name">ac-2 · eyebrows</span><span class="hex">#bb9af7</span></div>
+    <div class="sw" style="background:#7dcfff;"><span class="name">ac-3 · code/mono</span><span class="hex">#7dcfff</span></div>
+  </div>
+</div>
+<div class="group">
+  <div class="label">Status — ok · warn · danger</div>
+  <div class="grid">
+    <div class="sw" style="background:#9ece6a;"><span class="name">ok · active</span><span class="hex">#9ece6a</span></div>
+    <div class="sw" style="background:#e0af68;"><span class="name">warn · wip / version</span><span class="hex">#e0af68</span></div>
+    <div class="sw" style="background:#f7768e;"><span class="name">danger · archived</span><span class="hex">#f7768e</span></div>
+  </div>
+</div>
+</body></html>

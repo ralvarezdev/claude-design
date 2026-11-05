@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ramón Álvarez — résumé</title>
+<link rel="stylesheet" href="../../colors_and_type.css">
+<link rel="stylesheet" href="../../themes.css">
+<script src="../../theme-picker.js"></script>
+<script src="../../image-slot.js"></script>
+<style data-screen-label="Resume">
+  body{margin:0;min-height:100vh;}
+  body::before{
+    content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% -10%, rgba(122,162,247,.10) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 50% at 100% 100%, rgba(187,154,247,.06) 0%, transparent 50%);
+  }
+
+  .pagewrap{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:40px 24px 80px;}
+
+  .toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;font-family:var(--font-mono);font-size:11px;color:var(--fg-faint);letter-spacing:.04em;}
+  .toolbar a{color:var(--fg-faint);text-decoration:none;}
+  .toolbar a:hover{color:var(--fg-muted);}
+  .toolbar .btn{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border:1px solid var(--border);border-radius:6px;color:var(--ac);background:var(--tint-ac);}
+  .toolbar .btn:hover{border-color:var(--ac);}
+
+  .page{
+    background:var(--bg-s1);
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    box-shadow:0 30px 80px rgba(0,0,0,.5);
+  }
+
+  /* header band */
+  header.hdr{
+    padding:36px 48px 28px;
+    background:linear-gradient(180deg, var(--bg-s2), var(--bg-s1));
+    border-bottom:1px solid var(--border);
+    position:relative;
+    display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap;
+  }
+  .hdr-left{display:flex;align-items:center;gap:20px;}
+  .hdr-photo{width:84px;height:84px;flex-shrink:0;border:1px solid var(--border);}
+  header.hdr::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:1px;
+    background:linear-gradient(90deg, transparent, rgba(122,162,247,.3), transparent);
+  }
+  .hdr-name{
+    font-family:var(--font-sans);
+    font-size:44px;font-weight:800;
+    letter-spacing:-.03em;line-height:1;
+    margin:0 0 8px;color:var(--fg);
+  }
+  .hdr-role{font-size:15px;color:var(--fg-muted);margin:0;line-height:1.5;max-width:50ch;}
+  .hdr-role strong{color:var(--fg);font-weight:600;}
+
+  .hdr-meta{display:flex;flex-direction:column;gap:6px;font-family:var(--font-mono);font-size:12px;text-align:right;}
+  .hdr-meta .row{color:var(--fg-faint);}
+  .hdr-meta .row .v{color:var(--fg-muted);margin-left:6px;}
+  .hdr-meta a{color:var(--ac);text-decoration:none;}
+  .hdr-meta .web{display:inline-flex;align-items:baseline;font-family:var(--font-mono);}
+  .hdr-meta .web .bm-0x{color:var(--fg-faint);font-weight:500;}
+  .hdr-meta .web .bm-ra{color:var(--ac-3);font-weight:600;}
+  .hdr-meta .web .bm-tail{color:var(--ac);font-weight:500;margin-left:.5em;}
+
+  /* body */
+  main{padding:32px 48px 48px;}
+
+  /* section header */
+  h2{
+    display:flex;align-items:center;gap:14px;
+    font-family:var(--font-mono);font-size:11px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.14em;
+    color:var(--ac-2);margin:36px 0 16px;
+  }
+  h2:first-of-type{margin-top:0;}
+  h2::after{content:'';flex:1;height:1px;background:var(--border);}
+  h2 .num{color:var(--fg-faint);font-weight:500;}
+
+  p{color:var(--fg-muted);font-size:14.5px;line-height:1.65;margin:0 0 12px;max-width:62ch;}
+  p strong{color:var(--fg);font-weight:600;}
+
+  /* experience entry */
+  .exp{display:grid;grid-template-columns:140px 1fr;gap:0 32px;margin-bottom:24px;}
+  .exp-date{font-family:var(--font-mono);font-size:12px;color:var(--fg-faint);padding-top:4px;}
+  .exp-date .now{color:var(--ok);}
+  .exp-body{}
+  .exp-role{font-size:16px;font-weight:700;color:var(--fg);margin:0 0 2px;letter-spacing:-.01em;}
+  .exp-co{font-family:var(--font-mono);font-size:12.5px;color:var(--ac-3);margin-bottom:6px;}
+  .exp-desc{color:var(--fg-muted);font-size:14px;line-height:1.6;margin:0;max-width:60ch;}
+
+  /* two-column lists (lang/frameworks/tools) */
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin-bottom:8px;}
+  @media (max-width:640px){.twocol{grid-template-columns:1fr;}}
+  .twocol h3{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--fg-faint);font-weight:600;margin:0 0 6px;}
+
+  .lang-row{display:flex;align-items:center;gap:10px;padding:3px 0;font-size:13.5px;}
+  .lang-name{font-family:var(--font-mono);color:var(--fg);min-width:140px;}
+  .lang-prof{display:inline-flex;gap:3px;}
+  .lang-prof i{width:8px;height:8px;border-radius:2px;background:var(--bg-s3);}
+  .lang-prof i.on{background:var(--ac);}
+  .lang-prof.adv i:nth-child(-n+3){background:var(--ac);}
+  .lang-prof.int i:nth-child(-n+2){background:var(--warn);}
+  .lang-prof.beg i:nth-child(1){background:var(--fg-faint);}
+
+  .tag-row{display:flex;flex-wrap:wrap;gap:6px;}
+  .tag{font-family:var(--font-mono);font-size:11px;padding:2px 8px;border-radius:4px;border:1px solid;}
+  .t-blue{color:var(--ac-3);border-color:rgba(125,207,255,.2);background:rgba(125,207,255,.06);}
+  .t-purple{color:var(--ac-2);border-color:rgba(187,154,247,.2);background:rgba(187,154,247,.06);}
+  .t-warn{color:var(--warn);border-color:rgba(224,175,104,.25);background:rgba(224,175,104,.06);}
+  .t-ok{color:var(--ok);border-color:rgba(158,206,106,.25);background:rgba(158,206,106,.06);}
+
+  .comp{display:grid;grid-template-columns:80px 1fr;gap:0 24px;padding:6px 0;align-items:start;}
+  .comp-year{font-family:var(--font-mono);font-size:12.5px;color:var(--fg-faint);padding-top:2px;}
+  .comp-name{font-size:14px;font-weight:600;color:var(--fg);margin-bottom:2px;}
+  .comp-roles{font-family:var(--font-mono);font-size:11.5px;color:var(--fg-muted);}
+
+  /* print */
+  @media print{
+    body{background:#fff;color:#111;}
+    body::before, .toolbar{display:none;}
+    .pagewrap{padding:0;max-width:none;}
+    .page{box-shadow:none;border:none;background:#fff;}
+    header.hdr{background:#fff;border-bottom:1px solid #ccc;}
+    .hdr-name,.exp-role,.comp-name,p strong{color:#111;}
+    .hdr-role,p,.exp-desc{color:#333;}
+    h2{color:#5a4a8a;}
+    h2::after{background:#ddd;}
+    .exp-co{color:#3a6b9c;}
+    .exp-date,.comp-year,.lang-name,.tag,.comp-roles,.hdr-meta .row{color:#666;}
+    .hdr-meta .row .v,.lang-name{color:#222;}
+    .tag{background:#f5f5f5;border-color:#ddd;color:#444;}
+    .lang-prof i{background:#eee;}
+    .lang-prof.adv i:nth-child(-n+3){background:#4a6b9c;}
+    .lang-prof.int i:nth-child(-n+2){background:#bb8a3c;}
+    .lang-prof.beg i:nth-child(1){background:#aaa;}
+  }
+</style>
+</head>
+<body>
+<div class="pagewrap">
+
+  <div class="toolbar">
+    <a href="index.html">← back to kit</a>
+    <a href="javascript:window.print()" class="btn">print / save as PDF →</a>
+  </div>
+
+  <div class="page">
+
+    <header class="hdr">
+      <div class="hdr-left">
+        <image-slot id="resume-photo" class="hdr-photo"
+                    shape="circle"
+                    placeholder="drag headshot here"></image-slot>
+        <div>
+          <h1 class="hdr-name">Ramón Álvarez</h1>
+          <p class="hdr-role"><strong>Backend engineer</strong> with a hands-on approach — from gRPC services and AI pipelines to embedded systems on Arduino and Raspberry Pi.</p>
+        </div>
+      </div>
+      <div class="hdr-meta">
+        <div class="row"><span>email</span><a href="mailto:inquiries@ralvarez.dev" class="v">inquiries@ralvarez.dev</a></div>
+        <div class="row"><span>web</span><a href="Landing.html" class="v web"><span class="bm-0x">0x</span><span class="bm-ra">RA</span><span class="bm-tail">ralvarez.dev</span></a></div>
+        <div class="row"><span>github</span><a href="#" class="v">github.com/ralvarezdev</a></div>
+        <div class="row"><span>linkedin</span><a href="#" class="v">linkedin.com/in/ralvarezdev</a></div>
+      </div>
+    </header>
+
+    <main>
+
+      <h2><span class="num">01</span>Experience</h2>
+
+      <div class="exp">
+        <div class="exp-date">2025-10 → <span class="now">now</span></div>
+        <div class="exp-body">
+          <div class="exp-role">Backend Engineer</div>
+          <div class="exp-co">Automation Labs</div>
+          <p class="exp-desc">Building gRPC services and inference pipelines on Hailo + Raspberry Pi 5. Shipping production tooling for autonomous-vehicle workflows.</p>
+        </div>
+      </div>
+
+      <div class="exp">
+        <div class="exp-date">2025-08 → 2025-10</div>
+        <div class="exp-body">
+          <div class="exp-role">Backend Engineer Intern</div>
+          <div class="exp-co">Automation Labs</div>
+          <p class="exp-desc">Joined the backend team to ship gRPC interceptors, JWT issuer/validator, and the connect-movies microservice. Converted to FTE three months in.</p>
+        </div>
+      </div>
+
+      <h2><span class="num">02</span>Education</h2>
+
+      <div class="exp">
+        <div class="exp-date">in progress</div>
+        <div class="exp-body">
+          <div class="exp-role">Computer Engineering</div>
+          <div class="exp-co">Rafael Urdaneta University · Venezuela</div>
+        </div>
+      </div>
+
+      <h2><span class="num">03</span>Languages &amp; frameworks</h2>
+
+      <div class="twocol">
+        <div>
+          <h3>languages</h3>
+          <div class="lang-row"><span class="lang-name">Go</span><span class="lang-prof adv"><i></i><i></i><i></i></span></div>
+          <div class="lang-row"><span class="lang-name">Python</span><span class="lang-prof adv"><i></i><i></i><i></i></span></div>
+          <div class="lang-row"><span class="lang-name">JS / TypeScript</span><span class="lang-prof adv"><i></i><i></i><i></i></span></div>
+          <div class="lang-row"><span class="lang-name">C++</span><span class="lang-prof int"><i></i><i></i><i></i></span></div>
+          <div class="lang-row"><span class="lang-name">Java</span><span class="lang-prof int"><i></i><i></i><i></i></span></div>
+          <div class="lang-row"><span class="lang-name">TinyGo</span><span class="lang-prof int"><i></i><i></i><i></i></span></div>
+          <div class="lang-row"><span class="lang-name">CircuitPython</span><span class="lang-prof int"><i></i><i></i><i></i></span></div>
+          <div class="lang-row"><span class="lang-name">Rust</span><span class="lang-prof beg"><i></i><i></i><i></i></span></div>
+        </div>
+        <div>
+          <h3>frameworks &amp; runtimes</h3>
+          <div class="tag-row">
+            <span class="tag t-blue">Gin</span>
+            <span class="tag t-blue">ConnectRPC</span>
+            <span class="tag t-blue">ROS2</span>
+            <span class="tag t-blue">Pydantic V2</span>
+            <span class="tag t-blue">OpenCV</span>
+            <span class="tag t-blue">Pandas</span>
+            <span class="tag t-blue">YOLO</span>
+            <span class="tag t-blue">React</span>
+            <span class="tag t-blue">Angular</span>
+          </div>
+
+          <h3 style="margin-top:18px;">tools</h3>
+          <div class="tag-row">
+            <span class="tag t-purple">Docker</span>
+            <span class="tag t-purple">Docker Compose</span>
+            <span class="tag t-purple">Cloudflare</span>
+            <span class="tag t-purple">Hailo AI</span>
+          </div>
+
+          <h3 style="margin-top:18px;">standards &amp; hardware</h3>
+          <div class="tag-row">
+            <span class="tag t-warn">REST</span>
+            <span class="tag t-warn">gRPC</span>
+            <span class="tag t-warn">NATS</span>
+            <span class="tag t-warn">Protobuf</span>
+            <span class="tag t-warn">Protovalidate</span>
+            <span class="tag t-warn">JWT</span>
+            <span class="tag t-warn">MCP</span>
+            <span class="tag t-ok">Raspberry Pi 5</span>
+            <span class="tag t-ok">Arduino Mega</span>
+          </div>
+        </div>
+      </div>
+
+      <h2><span class="num">04</span>Selected projects</h2>
+
+      <div class="exp">
+        <div class="exp-date">v0.3.1 · ⭐ 42</div>
+        <div class="exp-body">
+          <div class="exp-role">rsk</div>
+          <div class="exp-co">Go · CLI · ai-tooling</div>
+          <p class="exp-desc">A skill registry CLI for Claude Code. Cache, version, and share reusable AI skills across machines and teams. Worktree isolation and remote sync.</p>
+        </div>
+      </div>
+
+      <div class="exp">
+        <div class="exp-date">v0.4.0 · ⭐ 24</div>
+        <div class="exp-body">
+          <div class="exp-role">go-grpc</div>
+          <div class="exp-co">Go · gRPC · interceptors</div>
+          <p class="exp-desc">gRPC interceptors and helper functions for Golang projects — auth, logging, tracing, recovery. Used across services at Automation Labs.</p>
+        </div>
+      </div>
+
+      <div class="exp">
+        <div class="exp-date">v0.3.2 · ⭐ 14</div>
+        <div class="exp-body">
+          <div class="exp-role">go-jwt</div>
+          <div class="exp-co">Go · auth · cache</div>
+          <p class="exp-desc">JWT issuer, validator, cache and more for Golang projects. Pluggable token store, key rotation, blacklist support.</p>
+        </div>
+      </div>
+
+      <div class="exp">
+        <div class="exp-date">embedded</div>
+        <div class="exp-body">
+          <div class="exp-role">tinygo-bno08x</div>
+          <div class="exp-co">TinyGo · sensors · IMU</div>
+          <p class="exp-desc">Helper library for the Hillcrest BNO080 IMU on TinyGo. Built for WRO autonomous-vehicle work.</p>
+        </div>
+      </div>
+
+      <h2><span class="num">05</span>Competitions</h2>
+
+      <div class="comp">
+        <div class="comp-year">2026</div>
+        <div>
+          <div class="comp-name">WRO Future Engineers</div>
+          <div class="comp-roles">Team Lead · Programmer</div>
+        </div>
+      </div>
+      <div class="comp">
+        <div class="comp-year">2025</div>
+        <div>
+          <div class="comp-name">WRO Future Engineers</div>
+          <div class="comp-roles">Team Lead · Programmer</div>
+        </div>
+      </div>
+      <div class="comp">
+        <div class="comp-year">2025</div>
+        <div>
+          <div class="comp-name">ORC (Open Robotics Competition)</div>
+          <div class="comp-roles">Team Lead · Programmer</div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+</div>
+</body></html>

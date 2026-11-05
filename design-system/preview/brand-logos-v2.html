@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Logo directions · round 2</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:28px 24px 40px;background:var(--bg);font-family:var(--font-sans);}
+  .mesh{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 90% 70% at 50% -10%, rgba(122,162,247,.12) 0%, transparent 55%),
+      radial-gradient(ellipse 60% 50% at 85% 60%,  rgba(187,154,247,.08) 0%, transparent 45%);
+  }
+  .wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;}
+  h1{font-size:13px;font-weight:600;color:var(--ac);font-family:var(--font-mono);margin:0 0 4px;letter-spacing:.02em;}
+  .lede{font-family:var(--font-mono);font-size:10px;color:var(--fg-faint);text-transform:uppercase;letter-spacing:.12em;margin:0 0 28px;}
+  .lede em{color:var(--ac-2);font-style:normal;}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .card{background:rgba(12,16,32,.5);border:1px solid rgba(255,255,255,.06);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;}
+  .stage{padding:32px 26px;background:rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:170px;text-align:center;}
+  .lockup{display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;color:var(--fg-muted);letter-spacing:.02em;padding-top:4px;border-top:1px dashed rgba(255,255,255,.08);}
+  .lockup .b{color:var(--fg);}
+
+  .info{padding:22px 22px 20px;display:flex;flex-direction:column;gap:8px;}
+  .head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+  .label{font-size:15px;font-weight:700;color:var(--fg);letter-spacing:-.01em;}
+  .tag{font-family:var(--font-mono);font-size:10px;color:var(--ac-2);background:var(--tint-ac-2);border:1px solid rgba(187,154,247,.2);padding:1px 7px;border-radius:3px;white-space:nowrap;}
+  .tag.ok{color:var(--ok);background:var(--tint-ok);border-color:rgba(158,206,106,.2);}
+  .tag.warn{color:var(--warn);background:var(--tint-warn);border-color:rgba(224,175,104,.2);}
+  .note{font-size:12.5px;color:var(--fg-muted);line-height:1.55;}
+  .why{font-family:var(--font-mono);font-size:10.5px;color:var(--fg-faint);line-height:1.55;border-top:1px solid var(--border);padding-top:8px;margin-top:auto;}
+  .why b{color:var(--ac-3);font-weight:500;}
+
+  /* ─── G · MORSE R ··· · − · ─── */
+  .lo-g{display:inline-flex;align-items:center;gap:9px;height:46px;}
+  .lo-g .d{width:14px;height:14px;border-radius:50%;background:var(--ac);}
+  .lo-g .ds{width:46px;height:14px;border-radius:7px;background:var(--ac-2);}
+
+  /* ─── H · ÁCCENT MARK ─── */
+  .lo-h{display:inline-flex;flex-direction:column;align-items:center;gap:6px;line-height:1;}
+  .lo-h .acc{width:42px;height:18px;background:var(--ac);border-radius:2px;transform:skewX(-22deg);}
+  .lo-h .base{font-family:var(--font-sans);font-size:54px;font-weight:900;letter-spacing:-.06em;color:var(--fg);line-height:.85;}
+  .lo-h .base span{color:var(--ac-2);}
+
+  /* ─── I · R/  PATH ─── */
+  .lo-i{display:inline-flex;align-items:center;gap:2px;font-family:var(--font-mono);font-size:46px;font-weight:600;letter-spacing:-.02em;line-height:1;}
+  .lo-i .r{color:var(--fg);}
+  .lo-i .sl{color:var(--ac);}
+  .lo-i .cur{display:inline-block;width:14px;height:32px;background:var(--ac-2);border-radius:1px;margin-left:4px;animation:caret-blink 1.1s step-end infinite;}
+
+  /* ─── J · STACKED R / A ─── */
+  .lo-j{display:inline-grid;grid-template-rows:1fr 1fr;width:84px;height:84px;border:1.5px solid var(--ac);border-radius:14px;overflow:hidden;font-family:var(--font-sans);font-weight:800;letter-spacing:-.03em;line-height:1;}
+  .lo-j .top{display:flex;align-items:center;justify-content:center;font-size:44px;color:var(--fg);background:rgba(122,162,247,.08);border-bottom:1px solid rgba(122,162,247,.25);}
+  .lo-j .bot{display:flex;align-items:center;justify-content:center;font-size:44px;color:var(--ac);}
+
+  /* ─── K · YOLO BBOX ─── */
+  .lo-k{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:18px 26px;font-family:var(--font-mono);font-size:38px;font-weight:600;color:var(--fg);line-height:1;}
+  .lo-k::before, .lo-k::after, .lo-k .tl, .lo-k .br{content:'';position:absolute;width:14px;height:14px;border-color:var(--ok);border-style:solid;border-width:0;}
+  .lo-k::before{top:0;left:0;border-top-width:2px;border-left-width:2px;}
+  .lo-k::after{top:0;right:0;border-top-width:2px;border-right-width:2px;}
+  .lo-k .tl{bottom:0;left:0;border-bottom-width:2px;border-left-width:2px;}
+  .lo-k .br{bottom:0;right:0;border-bottom-width:2px;border-right-width:2px;}
+  .lo-k .conf{position:absolute;top:-16px;left:-2px;font-family:var(--font-mono);font-size:9px;color:var(--ok);background:var(--bg-s2);padding:1px 5px;letter-spacing:.04em;}
+
+  /* ─── L · 0xRA ─── */
+  .lo-l{display:inline-flex;align-items:baseline;font-family:var(--font-mono);font-size:42px;font-weight:600;letter-spacing:-.01em;line-height:1;}
+  .lo-l .pre{color:var(--fg-faint);}
+  .lo-l .x{color:var(--ac-2);}
+  .lo-l .ra{color:var(--ac-3);}
+
+  /* ─── M · → DEPLOY ─── */
+  .lo-m{display:inline-flex;align-items:center;gap:14px;}
+  .lo-m .word{font-family:var(--font-mono);font-size:20px;font-weight:600;color:var(--fg);}
+  .lo-m .arr{display:inline-flex;align-items:center;color:var(--ac);font-size:30px;line-height:1;}
+  .lo-m .dot{width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 12px rgba(122,162,247,.7);margin-right:-4px;}
+  .lo-m .tag2{font-family:var(--font-mono);font-size:12px;padding:3px 10px;border-radius:4px;background:var(--tint-ac-2);color:var(--ac-2);border:1px solid rgba(187,154,247,.25);letter-spacing:.04em;}
+
+  /* ─── N · TTY PROMPT ─── */
+  .lo-n{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:36px;font-weight:500;line-height:1;color:var(--fg);}
+  .lo-n .gt{color:var(--ac-2);}
+  .lo-n .blk{display:inline-block;width:18px;height:30px;background:var(--ac);box-shadow:0 0 14px rgba(122,162,247,.5);}
+
+  @keyframes caret-blink{0%,100%{opacity:1;}50%{opacity:0;}}
+
+  @media (max-width:780px){.grid{grid-template-columns:1fr;}.card{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="mesh"></div>
+<div class="wrap">
+
+  <h1>logo · directions v2</h1>
+  <p class="lede">eight originals · pulling from <em>actual repos, name, and work vocabulary</em></p>
+
+  <div class="grid">
+
+    <!-- G · MORSE R -->
+    <div class="card">
+      <div class="stage">
+        <div class="lo-g" title="Morse code: R = · − ·"><span class="d"></span><span class="ds"></span><span class="d"></span></div>
+        <div class="lockup"><span class="lo-g" style="height:auto;"><span class="d" style="width:5px;height:5px;background:var(--ac);"></span><span class="ds" style="width:16px;height:5px;background:var(--ac-2);"></span><span class="d" style="width:5px;height:5px;background:var(--ac);"></span></span><span class="b">ralvarez.dev</span></div>
+      </div>
+      <div class="info">
+        <div class="head"><div class="label">G · Morse R</div><div class="tag ok">deeply personal</div></div>
+        <p class="note">Letter R in Morse code: <code style="font-family:var(--font-mono);color:var(--ac-3);">·−·</code>. Three glyphs that read as <em>code</em>, <em>tap pattern</em>, AND the letter R.</p>
+        <div class="why"><b>why ownable:</b> ralvarezdev/go-morse is a real repo of his. The mark literally encodes the repo, the name, and the brand at once.</div>
+      </div>
+    </div>
+
+    <!-- H · ÁCCENT -->
+    <div class="card">
+      <div class="stage">
+        <div class="lo-h">
+          <span class="acc"></span>
+          <span class="base">A<span>l</span></span>
+        </div>
+        <div class="lockup">acute<span style="margin:0 4px;color:var(--fg-faint);">+</span><span class="b">Álvarez</span></div>
+      </div>
+      <div class="info">
+        <div class="head"><div class="label">H · Áccent</div><div class="tag">cultural</div></div>
+        <p class="note">The acute accent <code style="font-family:var(--font-mono);color:var(--ac);">´</code> from <em>Álvarez</em> is the entire mark. Floats above an A or stands alone as a sigil.</p>
+        <div class="why"><b>why ownable:</b> nobody else in the dev portfolio space uses a Spanish diacritic as their identity. Ties to Ramón's name and Venezuelan roots — instantly distinctive in EN-only feeds.</div>
+      </div>
+    </div>
+
+    <!-- I · R/ PATH -->
+    <div class="card">
+      <div class="stage">
+        <div class="lo-i"><span class="r">r</span><span class="sl">/</span><span class="cur"></span></div>
+        <div class="lockup"><span class="b">r/</span><span style="color:var(--fg-faint);">→</span>ralvarez.dev</div>
+      </div>
+      <div class="info">
+        <div class="head"><div class="label">I · r/  filesystem</div><div class="tag">syntax</div></div>
+        <p class="note">Reads as a Unix path. The slash <em>is</em> the brand. Becomes <code style="font-family:var(--font-mono);color:var(--ac);">r/projects</code>, <code style="font-family:var(--font-mono);color:var(--ac);">r/now</code> in nav.</p>
+        <div class="why"><b>why ownable:</b> the slash separator becomes a navigation primitive across the whole site. No one else does this.</div>
+      </div>
+    </div>
+
+    <!-- J · STACKED R/A -->
+    <div class="card">
+      <div class="stage">
+        <div class="lo-j"><div class="top">R</div><div class="bot">A</div></div>
+        <div class="lockup"><span class="b">RA</span><span style="color:var(--fg-faint);margin:0 2px;">·</span>Ramón Álvarez</div>
+      </div>
+      <div class="info">
+        <div class="head"><div class="label">J · Stacked R/A</div><div class="tag warn">editorial</div></div>
+        <p class="note">Typographic block — two-row register. R in muted blue, A in accent. Reads like a Swiss editorial logo (Spin, Pentagram).</p>
+        <div class="why"><b>why ownable:</b> a real typographic lockup, not a font in a color. Survives as a 16 px favicon and a 512 px social-card mark.</div>
+      </div>
+    </div>
+
+    <!-- K · YOLO BBOX -->
+    <div class="card">
+      <div class="stage">
+        <div class="lo-k">
+          <span class="conf">r 0.98</span>
+          <span class="tl"></span><span class="br"></span>
+          ralvarez
+        </div>
+        <div class="lockup">CV detection box · <span class="b">conf 0.98</span></div>
+      </div>
+      <div class="info">
+        <div class="head"><div class="label">K · YOLO bbox</div><div class="tag ok">CV vibe</div></div>
+        <p class="note">A YOLO/Hailo detection bounding box wraps the name. Confidence label in the corner. Always green, like a real inference output.</p>
+        <div class="why"><b>why ownable:</b> matches his actual stack (YOLO, Hailo CLIP, OpenCV). The mark IS the work he does. Hilariously specific.</div>
+      </div>
+    </div>
+
+    <!-- L · 0xRA -->
+    <div class="card">
+      <div class="stage">
+        <div class="lo-l"><span class="pre">0</span><span class="x">x</span><span class="ra">RA</span></div>
+        <div class="lockup"><span class="b">0xRA</span> · pointer to ramón</div>
+      </div>
+      <div class="info">
+        <div class="head"><div class="label">L · 0xRA</div><div class="tag warn">embedded</div></div>
+        <p class="note">Hexadecimal memory address. <code style="font-family:var(--font-mono);color:var(--ac);">0x</code> prefix in faint, <code style="font-family:var(--font-mono);color:var(--ac-3);">RA</code> in cyan. Reads as a register, a pointer, an interrupt vector.</p>
+        <div class="why"><b>why ownable:</b> ties to the TinyGo / Arduino / Raspberry Pi work. Reads as <em>low-level</em> in a portfolio space that mostly screams "frontend."</div>
+      </div>
+    </div>
+
+    <!-- M · DEPLOY ARROW -->
+    <div class="card">
+      <div class="stage">
+        <div class="lo-m">
+          <span class="dot"></span>
+          <span class="word">ralvarez</span>
+          <span class="arr">→</span>
+          <span class="tag2">.dev</span>
+        </div>
+        <div class="lockup">deploys to<span style="margin:0 6px;color:var(--fg-faint);">→</span><span class="b">production</span></div>
+      </div>
+      <div class="info">
+        <div class="head"><div class="label">M · → deploy arrow</div><div class="tag">motion</div></div>
+        <p class="note">The arrow is the brand. <code style="font-family:var(--font-mono);color:var(--ac-2);">.dev</code> becomes a deployment target tag. Pairs naturally with every "→ case study" CTA already in the system.</p>
+        <div class="why"><b>why ownable:</b> the arrow is already a recurring motif. Promoting it to logo status closes the loop — the entire site rhymes.</div>
+      </div>
+    </div>
+
+    <!-- N · TTY PROMPT -->
+    <div class="card">
+      <div class="stage">
+        <div class="lo-n"><span class="gt">&gt;</span><span class="blk"></span></div>
+        <div class="lockup"><span class="gt" style="color:var(--ac-2);">&gt;</span>&nbsp;<span class="b">ralvarez.dev</span></div>
+      </div>
+      <div class="info">
+        <div class="head"><div class="label">N · &gt; tty prompt</div><div class="tag ok">primal</div></div>
+        <p class="note">Greater-than + solid block cursor — the canonical "ready" state of a TTY before <code style="font-family:var(--font-mono);">$</code> existed. Older, harder-coded than the dollar-sign.</p>
+        <div class="why"><b>why ownable:</b> like B (the <code style="font-family:var(--font-mono);">$</code>) but pre-Unix-shell era — reads as terminal without the SaaS-blog cliché. Pairs with the existing terminal hero.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:11px;color:var(--fg-faint);line-height:1.7;">
+    <span style="color:var(--ac-2);">my picks:</span> <b style="color:var(--fg);">G (Morse R)</b> for distinctiveness — ties to a real repo and looks great as a favicon ·
+    <b style="color:var(--fg);">L (0xRA)</b> for the embedded-systems story arc ·
+    <b style="color:var(--fg);">M (→ arrow)</b> if you want the whole site to rhyme on motion.
+  </div>
+
+</div>
+</body></html>

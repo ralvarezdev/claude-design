@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<title>Type · Body</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:18px 24px;background:var(--bg);}
+  .stack{display:flex;flex-direction:column;gap:10px;}
+  .stack > div{padding:6px 0;border-bottom:1px solid var(--border);}
+  .stack > div:last-child{border-bottom:none;}
+  .meta{font-family:var(--font-mono);font-size:10px;color:var(--fg-faint);margin-top:4px;}
+  .lede{font-family:var(--font-sans);font-size:17px;color:var(--fg-muted);line-height:1.7;}
+  .body{font-family:var(--font-sans);font-size:15px;color:var(--fg-muted);line-height:1.7;}
+  .body strong{color:var(--fg);font-weight:600;}
+</style></head><body>
+<div class="stack">
+  <div>
+    <span class="eyebrow">Featured projects</span>
+    <div class="meta">JetBrains Mono 700 · 10.5px · uppercase · tracking .12em · purple</div>
+  </div>
+  <div>
+    <p class="lede">Backend developer building <strong>CLI tools</strong> and <strong>developer tooling</strong>. Currently shipping <span class="inline-mono">rsk</span>.</p>
+    <div class="meta">Inter 400 · 17px lede · strong = fg primary · inline-mono = ac-3 chip</div>
+  </div>
+  <div>
+    <p class="body">A skill registry CLI for Claude Code. Cache, version, and share reusable AI skills across machines.</p>
+    <div class="meta">Inter 400 · 15px body · color = fg-muted · max-width 70ch</div>
+  </div>
+</div>
+</body></html>

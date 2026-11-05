@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<title>Nav</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:0;background:var(--bg);font-family:var(--font-sans);min-height:180px;position:relative;overflow:hidden;}
+  .mesh{position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% -10%, rgba(122,162,247,.18) 0%, transparent 55%),radial-gradient(ellipse 60% 50% at 85% 30%,  rgba(187,154,247,.12) 0%, transparent 45%);}
+  nav{position:absolute;top:0;left:0;right:0;padding:0 32px;height:60px;display:flex;align-items:center;justify-content:space-between;background:rgba(4,5,13,.7);backdrop-filter:blur(20px);border-bottom:1px solid rgba(122,162,247,.08);}
+  .logo{font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--ac);}
+  .links{display:flex;gap:6px;}
+  .links a{color:var(--fg-faint);font-size:13px;padding:6px 12px;border-radius:6px;text-decoration:none;}
+  .links a:hover{color:var(--fg-muted);background:rgba(255,255,255,.04);}
+  .cta{font-size:13px;font-weight:600;padding:7px 16px;border-radius:8px;background:rgba(122,162,247,.1);border:1px solid rgba(122,162,247,.25);color:var(--ac);text-decoration:none;}
+  .caption{position:absolute;bottom:14px;left:32px;font-family:var(--font-mono);font-size:10px;color:var(--fg-faint);text-transform:uppercase;letter-spacing:.12em;}
+</style></head><body>
+<div class="mesh"></div>
+<nav>
+  <div class="logo">ralvarez.dev</div>
+  <div class="links"><a href="#">projects</a><a href="#">writing</a><a href="#">now</a></div>
+  <a class="cta" href="#">say hello →</a>
+</nav>
+<div class="caption">Fixed nav · backdrop-filter blur(20) · over the mesh background</div>
+</body></html>

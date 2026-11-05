@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<title>Window chrome</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:22px 24px;background:var(--bg);font-family:var(--font-mono);}
+  .row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;}
+  .win{background:var(--bg-s1);border:1px solid var(--border);border-radius:10px;overflow:hidden;width:260px;}
+  .tb{background:var(--bg-s2);border-bottom:1px solid var(--border);padding:10px 14px;display:flex;align-items:center;gap:7px;position:relative;}
+  .dot{width:11px;height:11px;border-radius:50%;}
+  .r{background:#f7768e;opacity:.75;}.y{background:#e0af68;opacity:.75;}.g{background:#9ece6a;opacity:.75;}
+  .ttl{position:absolute;left:50%;transform:translateX(-50%);font-size:11px;color:var(--fg-faint);}
+  .body{padding:18px 14px;height:80px;font-size:12px;color:var(--fg-faint);display:flex;align-items:center;}
+  .label{font-size:10px;color:var(--fg-faint);text-transform:uppercase;letter-spacing:.12em;margin-top:8px;text-align:center;}
+  .col{display:flex;flex-direction:column;gap:8px;align-items:center;}
+  .vsc-tb{background:#11111b;border-bottom:1px solid rgba(0,0,0,.3);padding:8px 12px;display:flex;align-items:center;gap:14px;}
+  .vsc-dot{width:12px;height:12px;border-radius:50%;}
+  .vr{background:#ff5f57;}.vy{background:#febc2e;}.vg{background:#28c840;}
+  .vsc-ttl{font-family:var(--font-sans);font-size:12px;color:var(--fg-faint);flex:1;text-align:center;margin-right:38px;}
+</style></head><body>
+<div class="row">
+  <div class="col">
+    <div class="win">
+      <div class="tb"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="ttl">~/projects</span></div>
+      <div class="body">terminal-style</div>
+    </div>
+    <div class="label">11 px dots · 75% opacity · TN status colors</div>
+  </div>
+  <div class="col">
+    <div class="win" style="border-radius:0;">
+      <div class="vsc-tb">
+        <span class="vsc-dot vr"></span><span class="vsc-dot vy"></span><span class="vsc-dot vg"></span>
+        <span class="vsc-ttl">ralvarez.dev — projects</span>
+      </div>
+      <div class="body" style="background:#1e1e2e;">VS Code style</div>
+    </div>
+    <div class="label">12 px dots · full saturation · Catppuccin Mocha bg</div>
+  </div>
+</div>
+</body></html>

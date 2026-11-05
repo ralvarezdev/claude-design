@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ralvarez.dev — rsk case study</title>
+<link rel="stylesheet" href="../../colors_and_type.css">
+<link rel="stylesheet" href="../../themes.css">
+<script src="../../theme-picker.js"></script>
+<style data-screen-label="CaseStudy">
+  :root{
+    --vs-bg:#1e1e2e;--vs-sb:#181825;--vs-ed:#1e1e2e;--vs-titlebar:#11111b;
+    --vs-tab-inactive:#1e1e2e;--vs-tab-active:#313244;
+    --vs-fg:#cdd6f4;--vs-fgm:#a6adc8;--vs-fgf:#585b70;--vs-bd:#313244;
+    --vs-ac:#89b4fa;--vs-ac2:#cba6f7;--vs-ac3:#89dceb;
+    --vs-green:#a6e3a1;--vs-yellow:#f9e2af;--vs-red:#f38ba8;--vs-peach:#fab387;--vs-teal:#94e2d5;
+  }
+  html,body{height:100%;overflow:hidden;margin:0;}
+  body{background:var(--vs-bg);color:var(--vs-fg);font-family:var(--font-sans);font-size:14px;line-height:1.6;display:flex;flex-direction:column;}
+
+  .titlebar{height:36px;background:var(--vs-titlebar);display:flex;align-items:center;padding:0 16px;flex-shrink:0;border-bottom:1px solid rgba(0,0,0,.3);user-select:none;}
+  .win-dots{display:flex;gap:7px;margin-right:16px;}
+  .wd{width:12px;height:12px;border-radius:50%;}
+  .wdr{background:#ff5f57;}.wdy{background:#febc2e;}.wdg{background:#28c840;}
+  .win-title{flex:1;text-align:center;font-size:12px;color:var(--vs-fgf);font-family:var(--font-sans);}
+  .win-title .bm-0x{font-family:var(--font-mono);color:var(--vs-fgf);opacity:.7;}
+  .win-title .bm-ra{font-family:var(--font-mono);color:var(--vs-ac3);font-weight:600;}
+  .tb-back{font-size:11px;color:var(--vs-fgf);text-decoration:none;font-family:var(--font-sans);}
+  .tb-back:hover{color:var(--vs-fgm);}
+
+  .tabbar{height:36px;background:var(--vs-titlebar);display:flex;align-items:flex-end;flex-shrink:0;border-bottom:1px solid var(--vs-bd);overflow:hidden;}
+  .tab{display:flex;align-items:center;gap:8px;padding:0 16px;height:35px;font-size:12px;font-family:var(--font-sans);white-space:nowrap;cursor:pointer;border-right:1px solid var(--vs-bd);flex-shrink:0;position:relative;color:var(--vs-fgf);background:var(--vs-tab-inactive);}
+  .tab.active{background:var(--vs-tab-active);color:var(--vs-fg);}
+  .tab.active::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--vs-ac2);}
+  .tab-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+  .tab-x{color:var(--vs-fgf);font-size:11px;margin-left:4px;opacity:.5;}
+  .tab.active .tab-x{opacity:.7;}
+
+  .breadcrumb{height:28px;padding:0 24px;background:var(--vs-ed);display:flex;align-items:center;gap:6px;font-size:12px;font-family:var(--font-sans);color:var(--vs-fgf);border-bottom:1px solid rgba(0,0,0,.2);flex-shrink:0;}
+  .bc-sep{opacity:.4;}
+
+  .article-scroll{flex:1;overflow-y:auto;background:var(--vs-ed);}
+  .article-scroll::-webkit-scrollbar{width:8px;}
+  .article-scroll::-webkit-scrollbar-thumb{background:#3d3f53;border-radius:4px;}
+
+  article{max-width:760px;margin:0 auto;padding:56px 40px 100px;color:var(--vs-fg);}
+
+  .meta{font-family:var(--font-mono);font-size:11px;color:var(--vs-fgf);text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px;}
+  .meta .sep{margin:0 8px;opacity:.6;}
+  .meta .ver{color:var(--vs-yellow);}
+
+  h1{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:0 0 14px;color:var(--vs-fg);}
+  .lede{font-size:17px;color:var(--vs-fgm);line-height:1.65;margin-bottom:36px;max-width:60ch;}
+  .lede .inline-mono{font-family:var(--font-mono);font-size:14.5px;color:var(--vs-ac3);background:rgba(137,220,235,.08);padding:1px 6px;border-radius:3px;}
+
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:40px;}
+  .tag{font-family:var(--font-mono);font-size:11px;padding:2px 8px;border-radius:4px;border:1px solid;}
+  .t-blue{color:var(--vs-ac3);border-color:rgba(137,220,235,.2);background:rgba(137,220,235,.06);}
+  .t-orange{color:var(--vs-yellow);border-color:rgba(249,226,175,.25);background:rgba(249,226,175,.06);}
+  .t-purple{color:var(--vs-ac2);border-color:rgba(203,166,247,.25);background:rgba(203,166,247,.06);}
+
+  /* stats strip */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:44px;padding:18px 0;border-top:1px solid var(--vs-bd);border-bottom:1px solid var(--vs-bd);}
+  .stat{display:flex;flex-direction:column;gap:4px;}
+  .stat-label{font-family:var(--font-mono);font-size:10px;color:var(--vs-fgf);text-transform:uppercase;letter-spacing:.08em;}
+  .stat-val{font-family:var(--font-mono);font-size:17px;color:var(--vs-fg);}
+  .stat-val.ok{color:var(--vs-green);}
+  .stat-val.ac{color:var(--vs-ac);}
+
+  h2{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:48px 0 14px;color:var(--vs-fg);}
+  h2 .num{color:var(--vs-fgf);font-family:var(--font-mono);font-size:18px;font-weight:500;margin-right:10px;}
+
+  p{color:var(--vs-fgm);font-size:15px;line-height:1.75;margin:0 0 16px;max-width:64ch;}
+  p .ic{font-family:var(--font-mono);font-size:13.5px;color:var(--vs-ac3);background:rgba(137,220,235,.06);padding:1px 6px;border-radius:3px;}
+
+  ul{color:var(--vs-fgm);font-size:15px;line-height:1.75;padding-left:22px;margin:0 0 16px;max-width:64ch;}
+  ul li::marker{color:var(--vs-fgf);}
+
+  pre{
+    font-family:var(--font-mono);font-size:13px;line-height:1.7;
+    background:rgba(0,0,0,.3);
+    border:1px solid var(--vs-bd);
+    border-radius:8px;padding:18px 22px;
+    overflow-x:auto;margin:14px 0 28px;
+    color:var(--vs-fgm);
+  }
+  pre .cm{color:var(--vs-fgf);font-style:italic;}
+  pre .kw{color:var(--vs-ac2);}
+  pre .ty{color:var(--vs-teal);}
+  pre .st{color:var(--vs-green);}
+  pre .fn{color:var(--vs-ac);}
+  pre .prop{color:var(--vs-ac3);}
+  pre .nu{color:var(--vs-peach);}
+  pre .pk{color:var(--vs-red);}
+  pre .prompt{color:var(--vs-ac2);}
+  pre .out{color:var(--vs-fgf);}
+
+  .callout{
+    background:rgba(137,180,250,.05);
+    border-left:2px solid var(--vs-ac);
+    padding:14px 20px;
+    margin:20px 0 28px;
+    font-size:14.5px;color:var(--vs-fgm);line-height:1.7;
+    max-width:64ch;
+  }
+  .callout strong{color:var(--vs-fg);font-weight:600;}
+
+  /* benchmark table */
+  .bench{width:100%;max-width:64ch;border-collapse:collapse;margin:0 0 28px;font-size:13.5px;}
+  .bench th{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--vs-fgf);text-align:left;padding:8px 12px;border-bottom:1px solid var(--vs-bd);}
+  .bench td{font-family:var(--font-mono);font-size:13px;color:var(--vs-fgm);padding:8px 12px;border-bottom:1px solid rgba(49,50,68,.5);}
+  .bench td:first-child{color:var(--vs-fg);font-weight:500;font-family:var(--font-sans);}
+  .bench td.win{color:var(--vs-green);}
+  .bench td.lose{color:var(--vs-fgf);}
+
+  /* divider — chapter end */
+  .end{display:flex;align-items:center;gap:14px;color:var(--vs-fgf);font-family:var(--font-mono);font-size:11px;margin:48px 0 20px;}
+  .end::before, .end::after{content:'';flex:1;height:1px;background:var(--vs-bd);}
+
+  a{color:var(--vs-ac);text-decoration:none;}
+  a:hover{color:#a8c4ff;}
+
+  .statusbar{height:26px;background:#6c6f85;display:flex;align-items:center;padding:0 16px;gap:20px;flex-shrink:0;}
+  .sb-item{font-size:11.5px;font-family:var(--font-sans);color:rgba(30,30,46,.85);display:flex;align-items:center;gap:5px;}
+  .sb-right{margin-left:auto;display:flex;gap:16px;}
+</style>
+</head>
+<body>
+
+<div class="titlebar">
+  <div class="win-dots"><span class="wd wdr"></span><span class="wd wdy"></span><span class="wd wdg"></span></div>
+  <div class="win-title"><span class="bm-0x">0x</span><span class="bm-ra">RA</span> · ralvarez.dev — rsk case study</div>
+  <a class="tb-back" href="index.html">← back to kit</a>
+</div>
+
+<div class="tabbar">
+  <div class="tab"><span class="tab-dot" style="background:#00acd7;"></span>rsk.go<span class="tab-x">×</span></div>
+  <div class="tab active"><span class="tab-dot" style="background:var(--vs-fgm);"></span>case-study.md<span class="tab-x">×</span></div>
+  <div class="tab"><span class="tab-dot" style="background:#00acd7;"></span>bench_test.go<span class="tab-x">×</span></div>
+</div>
+
+<div class="breadcrumb">
+  <span>projects</span><span class="bc-sep">›</span>
+  <span>active</span><span class="bc-sep">›</span>
+  <span>cli-tools</span><span class="bc-sep">›</span>
+  <span>rsk</span><span class="bc-sep">›</span>
+  <span style="color:var(--vs-fg);">case-study.md</span>
+</div>
+
+<div class="article-scroll">
+  <article>
+
+    <div class="meta">
+      Case study<span class="sep">·</span>
+      <span class="ver">v0.3.1</span><span class="sep">·</span>
+      8 min read<span class="sep">·</span>
+      2026-05-22
+    </div>
+
+    <h1>rsk — building a skill registry for Claude Code</h1>
+
+    <p class="lede">A CLI for caching, versioning, and sharing reusable AI skills across machines. After three months in active use, <span class="inline-mono">rsk</span> handles registry resolution, worktree isolation, and the kind of zero-to-useful interaction I expect from any tool I keep on my path.</p>
+
+    <div class="tags">
+      <span class="tag t-blue">Go</span>
+      <span class="tag t-blue">CLI</span>
+      <span class="tag t-purple">claude-code</span>
+      <span class="tag t-purple">ai-tooling</span>
+      <span class="tag t-orange">v0.3.1</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="stat-label">language</span><span class="stat-val" style="color:#00acd7;">Go</span></div>
+      <div class="stat"><span class="stat-label">version</span><span class="stat-val" style="color:var(--vs-yellow);">v0.3.1</span></div>
+      <div class="stat"><span class="stat-label">stars</span><span class="stat-val ok">⭐ 42</span></div>
+      <div class="stat"><span class="stat-label">status</span><span class="stat-val ok">● active</span></div>
+    </div>
+
+    <h2><span class="num">01</span>The problem</h2>
+    <p>I had skills scattered across three machines: a Linux desktop, a MacBook for client work, and a Raspberry Pi 5 doing autonomous-vehicle inference. Every machine had a slightly different snapshot. Updating a prompt meant <em>thinking</em> about which copy was canonical.</p>
+    <p>The constraints worth respecting:</p>
+    <ul>
+      <li>Source of truth is a directory of Markdown + YAML files — not a database.</li>
+      <li>No daemon. No background sync. The CLI does work only when invoked.</li>
+      <li>Conflict resolution is explicit. If two machines diverge, the user picks.</li>
+      <li>Zero config to start. <span class="ic">rsk pull</span> on a fresh machine should just work.</li>
+    </ul>
+
+    <div class="callout"><strong>Decision:</strong> Skills are content-addressed by hash, indexed by name + semver, and stored under <span class="ic">~/.rsk/registry/</span>. The CLI is a thin layer over <span class="ic">git</span>.</div>
+
+    <h2><span class="num">02</span>Architecture</h2>
+    <p>The architecture splits into four pieces: the <span class="ic">registry</span> package (manifest + resolution), <span class="ic">cache</span> (local content store), <span class="ic">worktree</span> (per-project checkout), and the CLI surface.</p>
+
+<pre><span class="cm">// rsk/registry/resolver.go — version resolution</span>
+<span class="pk">package</span> <span class="fn">registry</span>
+
+<span class="kw">type</span> <span class="ty">Resolver</span> <span class="kw">struct</span> {
+    <span class="prop">cache</span>    *<span class="ty">cache.Store</span>
+    <span class="prop">manifest</span> *<span class="ty">Manifest</span>
+}
+
+<span class="kw">func</span> (r *<span class="ty">Resolver</span>) <span class="fn">Resolve</span>(name, constraint <span class="ty">string</span>) (*<span class="ty">Skill</span>, <span class="ty">error</span>) {
+    versions, err := r.manifest.<span class="fn">Versions</span>(name)
+    <span class="kw">if</span> err != <span class="kw">nil</span> {
+        <span class="kw">return</span> <span class="kw">nil</span>, <span class="fn">fmt.Errorf</span>(<span class="st">"skill %q: %w"</span>, name, err)
+    }
+    best, err := <span class="fn">semver.MaxSatisfying</span>(versions, constraint)
+    <span class="kw">if</span> err != <span class="kw">nil</span> {
+        <span class="kw">return</span> <span class="kw">nil</span>, err
+    }
+    <span class="kw">return</span> r.cache.<span class="fn">Load</span>(name, best)
+}</pre>
+
+    <p>The resolver doesn't know about the network. <span class="ic">cache.Store</span> handles disk; a separate <span class="ic">sync</span> package handles pull-from-remote. Mocking the resolver in tests was three lines.</p>
+
+    <h2><span class="num">03</span>Caching layer</h2>
+    <p>The first version cached skills in memory. After a week of usage, opening a new shell took ~120 ms just to warm the cache. Unacceptable. I rewrote it to lazy-load from disk, with a manifest index loaded eagerly.</p>
+
+    <table class="bench">
+      <thead><tr><th>operation</th><th>before</th><th>after</th><th>Δ</th></tr></thead>
+      <tbody>
+        <tr><td>cold start</td><td>118 ms</td><td>4.2 ms</td><td class="win">−96 %</td></tr>
+        <tr><td>resolve (cached)</td><td>0.8 ms</td><td>0.9 ms</td><td class="lose">~</td></tr>
+        <tr><td>resolve (miss)</td><td>34 ms</td><td>11 ms</td><td class="win">−67 %</td></tr>
+        <tr><td>pull (full)</td><td>2.1 s</td><td>1.4 s</td><td class="win">−33 %</td></tr>
+      </tbody>
+    </table>
+
+    <p>Tradeoff: the eager manifest load means the cache index lives in memory for the lifetime of the shell. At current scale (~200 skills) that's ~80 KB. I'll revisit if anyone hits 10 K skills.</p>
+
+    <h2><span class="num">04</span>Lessons</h2>
+    <ul>
+      <li><strong>Content-addressable storage is worth the small upfront cost.</strong> Once skills are immutable by hash, the rest of the system gets simpler — no "is this stale?" logic.</li>
+      <li><strong>Don't add a daemon.</strong> Every CLI tool I've seen add a daemon eventually regrets it. The cost of the cold start was a layout problem, not a process-model problem.</li>
+      <li><strong>semver is a UX feature, not a versioning feature.</strong> Letting users write <span class="ic">^0.3</span> instead of pinning specific hashes meant the registry could ship patches without breaking anybody.</li>
+    </ul>
+
+    <h2><span class="num">05</span>What's next</h2>
+    <p>v1.0 ships registry caching at the worktree level — so a project can pin its own skill versions without polluting the global store. After that: a public registry at <a href="#">registry.rsk.dev</a>, signed manifests, and offline-first telemetry I'd actually want to read.</p>
+
+    <div class="end">end of case study</div>
+
+    <p style="font-family:var(--font-mono);font-size:12px;color:var(--vs-fgf);">repo: <a href="#" style="color:var(--vs-ac);">github.com/ralvarezdev/rsk</a> · feedback: <a href="#" style="color:var(--vs-ac);">inquiries@ralvarez.dev</a></p>
+
+  </article>
+</div>
+
+<div class="statusbar">
+  <div class="sb-item">⎇ main</div>
+  <div class="sb-item">● Markdown</div>
+  <div class="sb-item" style="color:rgba(30,30,46,.6);">rsk · case-study.md · 8 min read</div>
+  <div class="sb-right">
+    <div class="sb-item">Ln 1, Col 1</div>
+    <div class="sb-item">UTF-8</div>
+    <div class="sb-item">Preview</div>
+  </div>
+</div>
+
+</body></html>

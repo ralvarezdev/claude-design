@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ralvarez.dev — UI Kit overview</title>
+<link rel="stylesheet" href="../../colors_and_type.css">
+<link rel="stylesheet" href="../../themes.css">
+<script src="../../theme-picker.js"></script>
+<style data-screen-label="Index">
+  body{margin:0;min-height:100vh;}
+  .mesh{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 90% 70% at 50% -10%, rgba(122,162,247,.16) 0%, transparent 55%),
+      radial-gradient(ellipse 60% 50% at 85% 30%,  rgba(187,154,247,.10) 0%, transparent 45%);
+  }
+  .mesh::after{content:'';position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(122,162,247,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(122,162,247,.03) 1px, transparent 1px);
+    background-size:80px 80px;
+    mask-image:radial-gradient(ellipse 90% 70% at 50% 30%, black 10%, transparent 80%);
+  }
+
+  .wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:60px 40px 80px;}
+
+  header{margin-bottom:48px;}
+  .logo{font-family:var(--font-mono);font-size:13px;font-weight:600;margin-bottom:32px;display:inline-flex;align-items:baseline;}
+  .logo .bm-0x{color:var(--fg-faint);font-weight:500;}
+  .logo .bm-ra{color:var(--ac-3);}
+  .logo .bm-tail{color:var(--ac);margin-left:.5em;}
+  .logo .bm-tail::before{content:"·";color:var(--fg-faint);margin-right:.5em;}
+  h1{font-size:48px;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin:0 0 14px;color:var(--fg);max-width:18ch;}
+  .lede{font-size:17px;color:var(--fg-muted);line-height:1.6;max-width:60ch;margin:0;}
+  .lede .inline-mono{color:var(--ac-3);background:var(--tint-ac-3);font-family:var(--font-mono);font-size:14px;padding:1px 6px;border-radius:3px;}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:8px;}
+
+  .card{
+    background:rgba(12,16,32,.5);
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:16px;padding:22px 22px 20px;
+    text-decoration:none;color:inherit;
+    transition:border-color var(--t-slow),transform var(--t-slow),box-shadow var(--t-slow);
+    position:relative;overflow:hidden;display:flex;flex-direction:column;
+  }
+  .card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08) 50%,transparent);}
+  .card:hover{border-color:rgba(122,162,247,.18);transform:translateY(-3px);box-shadow:0 16px 48px rgba(0,0,0,.5);}
+  .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px;}
+  .card-name{font-size:18px;font-weight:700;letter-spacing:-.01em;color:var(--fg);}
+  .card-tag{font-family:var(--font-mono);font-size:10.5px;color:var(--ac-2);background:var(--tint-ac-2);border:1px solid rgba(187,154,247,.2);padding:1px 7px;border-radius:3px;}
+  .card-route{font-family:var(--font-mono);font-size:11px;color:var(--ac-3);margin-bottom:14px;}
+  .card-desc{font-size:13.5px;color:var(--fg-muted);line-height:1.6;flex:1;margin:0 0 18px;}
+  .card-cta{font-family:var(--font-mono);font-size:11.5px;color:var(--ac);display:inline-flex;align-items:center;gap:4px;transition:gap var(--t-base);}
+  .card:hover .card-cta{gap:7px;}
+
+  .preview{height:140px;border-radius:10px;margin-bottom:18px;overflow:hidden;position:relative;background:var(--bg-s2);border:1px solid var(--border);}
+
+  /* mini previews drawn with CSS */
+  .pv-landing{background:radial-gradient(ellipse 90% 70% at 50% -10%, rgba(122,162,247,.25) 0%, transparent 55%), radial-gradient(ellipse 60% 50% at 85% 30%, rgba(187,154,247,.18) 0%, transparent 45%), #04050d;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+  .pv-landing .name{font-family:var(--font-sans);font-weight:900;font-size:24px;letter-spacing:-.04em;line-height:.9;background:linear-gradient(160deg,#fff,#a8c4ff 65%,var(--ac));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .pv-landing .badge{font-family:var(--font-mono);font-size:8px;color:var(--ac-2);background:var(--tint-ac-2);border:1px solid rgba(187,154,247,.2);padding:2px 8px;border-radius:10px;margin-bottom:8px;}
+
+  .pv-vscode{background:#1e1e2e;display:flex;flex-direction:column;}
+  .pv-vscode .tb{height:14px;background:#11111b;display:flex;align-items:center;gap:3px;padding:0 8px;}
+  .pv-vscode .d{width:5px;height:5px;border-radius:50%;}
+  .pv-vscode .layout{flex:1;display:flex;}
+  .pv-vscode .ab{width:14px;background:#11111b;}
+  .pv-vscode .sb{width:60px;background:#181825;border-right:1px solid #313244;padding:6px 4px;display:flex;flex-direction:column;gap:2px;}
+  .pv-vscode .sb-it{font-family:var(--font-mono);font-size:7px;color:#a6adc8;padding:1px 3px;}
+  .pv-vscode .sb-it.active{background:rgba(137,180,250,.15);color:#cdd6f4;border-left:1px solid #89b4fa;}
+  .pv-vscode .ed{flex:1;padding:6px 8px;font-family:var(--font-mono);font-size:7px;color:#a6adc8;line-height:1.5;}
+  .pv-vscode .cm{color:#585b70;}
+  .pv-vscode .kw{color:#cba6f7;}
+  .pv-vscode .st{color:#a6e3a1;}
+
+  .pv-tui{background:#06060e;padding:6px;display:flex;flex-direction:column;gap:5px;font-family:var(--font-mono);font-size:7px;}
+  .pv-tui .top{color:var(--ac);font-weight:700;}
+  .pv-tui .row{display:flex;flex:1;gap:5px;}
+  .pv-tui .panel{border:1px solid var(--border);border-radius:0;padding:4px;color:var(--fg-muted);flex:1;}
+  .pv-tui .panel.l{width:40%;flex:none;}
+  .pv-tui .panel.focus{border-color:var(--ac);}
+  .pv-tui .panel.focus2{border-color:var(--ac-2);}
+  .pv-tui .it{color:var(--fg);padding:1px 0;}
+  .pv-tui .it.sel{background:rgba(122,162,247,.15);color:var(--fg);}
+  .pv-tui .kbd{display:inline-block;padding:0 3px;background:var(--bg-s3);border:1px solid var(--fg-faint);font-size:6px;color:var(--fg-muted);margin-right:3px;}
+
+  .pv-term{background:#060709;padding:10px 14px;font-family:var(--font-mono);font-size:9px;color:var(--fg-muted);line-height:1.7;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.04) 0px,rgba(0,0,0,.04) 1px,transparent 1px,transparent 3px),radial-gradient(ellipse 55% 45% at 0% 0%,rgba(122,162,247,.09) 0%,transparent 60%);}
+  .pv-term .ps{color:var(--ac-2);}
+  .pv-term .gt{color:var(--ok);}
+  .pv-term .cm{color:var(--fg);}
+  .pv-term .nm{color:var(--fg);font-size:11px;font-weight:600;display:block;}
+
+  .pv-side{background:var(--bg);display:flex;}
+  .pv-side .sb{width:40%;border-right:1px solid var(--border);padding:8px 6px;display:flex;flex-direction:column;gap:3px;}
+  .pv-side .ava{width:14px;height:14px;border-radius:3px;background:linear-gradient(135deg,var(--ac-2),var(--ac));display:flex;align-items:center;justify-content:center;color:var(--bg);font-family:var(--font-sans);font-size:7px;font-weight:700;}
+  .pv-side .nm{font-family:var(--font-sans);font-size:7px;font-weight:700;color:var(--fg);}
+  .pv-side .nav-it{font-family:var(--font-sans);font-size:6.5px;color:var(--fg-faint);padding:2px 4px;border-radius:3px;}
+  .pv-side .nav-it.act{background:var(--bg-s1);color:var(--fg);}
+  .pv-side .main{flex:1;padding:8px 10px;display:flex;flex-direction:column;gap:6px;font-family:var(--font-sans);}
+  .pv-side .eb{font-family:var(--font-mono);font-size:6px;color:var(--fg-faint);text-transform:uppercase;letter-spacing:.1em;}
+  .pv-side .ar{font-size:8px;font-weight:600;color:var(--fg);}
+  .pv-side .ar-m{font-size:6.5px;color:var(--fg-muted);}
+
+  footer{margin-top:64px;font-family:var(--font-mono);font-size:11px;color:var(--fg-faint);text-align:center;padding-top:24px;border-top:1px solid var(--border);}
+  footer a{color:var(--fg-muted);}
+</style>
+</head>
+<body>
+<div class="mesh"></div>
+<div class="wrap">
+
+  <header>
+    <div class="logo"><span class="bm-0x">0x</span><span class="bm-ra">RA</span><span class="bm-tail">ralvarez.dev</span></div>
+    <h1>ralvarez.dev — UI kit</h1>
+    <p class="lede">Five page archetypes from the personal site of <span class="inline-mono">Ramón Álvarez</span>. Each one expresses the same brand differently — editorial calm + terminal energy. Click any card to open it full-size.</p>
+  </header>
+
+  <div class="grid">
+
+    <a class="card" href="Landing.html">
+      <div class="preview pv-landing">
+        <div class="badge">● open to work</div>
+        <div class="name">Ramón<br>Álvarez</div>
+      </div>
+      <div class="card-head"><div class="card-name">Landing</div><div class="card-tag">x7</div></div>
+      <div class="card-route">/  ·  home</div>
+      <p class="card-desc">Startup-style landing. Hero gradient name, project grid, terminal activity teaser, feature strip, footer CTA. Recruiter-first.</p>
+      <div class="card-cta">Open Landing →</div>
+    </a>
+
+    <a class="card" href="VSCode.html">
+      <div class="preview pv-vscode">
+        <div class="tb"><span class="d" style="background:#ff5f57;"></span><span class="d" style="background:#febc2e;"></span><span class="d" style="background:#28c840;"></span></div>
+        <div class="layout">
+          <div class="ab"></div>
+          <div class="sb">
+            <div class="sb-it" style="color:#a6e3a1;font-weight:700;">▾ active</div>
+            <div class="sb-it active">● rsk.go</div>
+            <div class="sb-it">● ralvask…</div>
+            <div class="sb-it">● go-grpc</div>
+          </div>
+          <div class="ed">
+            <div class="cm">// rsk</div>
+            <div><span class="kw">package</span> main</div>
+            <div><span class="kw">var</span> rsk = <span class="st">"v0.3.1"</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-head"><div class="card-name">VS Code</div><div class="card-tag">x5</div></div>
+      <div class="card-route">/projects · /projects/[slug]</div>
+      <p class="card-desc">Projects browser as a VS Code window — file tree groups by status, tabs persist, breadcrumb + statusbar. The metaphor IS the navigation.</p>
+      <div class="card-cta">Open VS Code →</div>
+    </a>
+
+    <a class="card" href="TUI.html">
+      <div class="preview pv-tui">
+        <div class="top">ralvarez.dev — projects:26 · active:12 · wip:6 · arch:8</div>
+        <div class="row">
+          <div class="panel l focus">
+            <div class="it">▶ <span style="color:var(--fg);">rsk</span> <span style="color:var(--ok);float:right;">●</span></div>
+            <div class="it sel">ralvaskills <span style="color:var(--ok);float:right;">●</span></div>
+            <div class="it">go-grpc <span style="color:var(--ok);float:right;">●</span></div>
+          </div>
+          <div class="panel focus2">
+            <div style="color:var(--fg);font-weight:700;">rsk</div>
+            <div>v0.3.1 · ⭐ 42</div>
+            <div style="margin-top:3px;color:var(--fg-faint);">Skill registry CLI…</div>
+          </div>
+        </div>
+        <div style="color:var(--fg-faint);">
+          <span class="kbd">j</span><span class="kbd">k</span> nav <span class="kbd">/</span> filter
+        </div>
+      </div>
+      <div class="card-head"><div class="card-name">TUI</div><div class="card-tag">x9</div></div>
+      <div class="card-route">/now  ·  live status</div>
+      <p class="card-desc">Three-panel terminal UI dashboard. Project list + detail + activity strip + keybindings bar. Answers "what is Ramón working on right now?"</p>
+      <div class="card-cta">Open TUI →</div>
+    </a>
+
+    <a class="card" href="Terminal.html">
+      <div class="preview pv-term">
+        <div><span class="ps">~/ralvarez.dev</span> <span class="gt">(main)</span> $ <span class="cm">whoami</span></div>
+        <div><span class="nm">Ramón Álvarez</span></div>
+        <div style="color:var(--fg-muted);">Backend engineer · CLI tools</div>
+        <div style="margin-top:6px;"><span class="ps">~/ralvarez.dev</span> $ <span class="cm">cat about.md</span></div>
+        <div style="color:var(--fg-faint);"># About</div>
+      </div>
+      <div class="card-head"><div class="card-name">Terminal</div><div class="card-tag">x1</div></div>
+      <div class="card-route">/about  ·  bio</div>
+      <p class="card-desc">A single zsh session. No nav chrome. <span class="inline-mono">whoami</span>, <span class="inline-mono">cat about.md</span>, <span class="inline-mono">ls -la</span>, <span class="inline-mono">tail activity.log</span>. The terminal IS the page.</p>
+      <div class="card-cta">Open Terminal →</div>
+    </a>
+
+    <a class="card" href="Sidebar.html">
+      <div class="preview pv-side">
+        <div class="sb">
+          <div style="font-family:var(--font-mono);font-size:6.5px;color:var(--fg-muted);">● ralvarez.dev</div>
+          <div class="ava">R</div>
+          <div class="nm">Ramón Álvarez</div>
+          <div class="nav-it">projects</div>
+          <div class="nav-it act">writing</div>
+          <div class="nav-it">now</div>
+        </div>
+        <div class="main">
+          <div class="eb">Writing</div>
+          <div class="ar">Building a skill registry in Go</div>
+          <div class="ar-m">Caching layer and versioning model for rsk…</div>
+          <div class="ar" style="margin-top:4px;">Why I switched from Bash to Go</div>
+        </div>
+      </div>
+      <div class="card-head"><div class="card-name">Sidebar</div><div class="card-tag">x3</div></div>
+      <div class="card-route">/writing · /writing/[slug]</div>
+      <p class="card-desc">Sticky sidebar with avatar, search, nav, status chip. Main column is editorial — article list, terminal blocks, hand-rolled SVG nav glyphs.</p>
+      <div class="card-cta">Open Sidebar →</div>
+    </a>
+
+    <a class="card" href="CaseStudy.html">
+      <div class="preview pv-vscode">
+        <div class="tb"><span class="d" style="background:#ff5f57;"></span><span class="d" style="background:#febc2e;"></span><span class="d" style="background:#28c840;"></span></div>
+        <div class="layout">
+          <div class="ab"></div>
+          <div style="flex:1;padding:8px 10px;display:flex;flex-direction:column;gap:3px;font-family:var(--font-sans);">
+            <div style="font-family:var(--font-mono);font-size:6px;color:#585b70;text-transform:uppercase;letter-spacing:.12em;">Case study · 8 min</div>
+            <div style="font-size:11px;font-weight:800;color:#cdd6f4;letter-spacing:-.02em;line-height:1;">rsk — building a skill registry</div>
+            <div style="font-size:7px;color:#a6adc8;line-height:1.5;margin-top:2px;">A CLI for caching, versioning, and sharing reusable AI skills…</div>
+            <div style="display:flex;gap:3px;margin-top:3px;"><span style="font-family:var(--font-mono);font-size:5.5px;color:#89dceb;border:1px solid rgba(137,220,235,.2);padding:1px 4px;border-radius:2px;">Go</span><span style="font-family:var(--font-mono);font-size:5.5px;color:#f9e2af;border:1px solid rgba(249,226,175,.25);padding:1px 4px;border-radius:2px;">v0.3.1</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-head"><div class="card-name">Case study</div><div class="card-tag">new</div></div>
+      <div class="card-route">/projects/[slug]  ·  article body</div>
+      <p class="card-desc">Long-form project case study inside the VS Code editor pane. Markdown prose, code blocks, stats grid, benchmark table, callouts.</p>
+      <div class="card-cta">Open Case study →</div>
+    </a>
+
+    <a class="card" href="NotFound.html">
+      <div class="preview pv-term">
+        <div><span class="ps">~/ralvarez.dev</span> $ <span class="cm">cd /broken</span></div>
+        <div style="color:#f7768e;">cd: no such file or directory</div>
+        <div style="font-family:var(--font-mono);font-size:30px;font-weight:600;background:linear-gradient(140deg,#f7768e,#bb9af7 60%,#7aa2f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.04em;line-height:1;margin-top:4px;">404</div>
+        <div style="font-size:7px;color:#3a3f62;text-transform:uppercase;letter-spacing:.18em;">page not found</div>
+      </div>
+      <div class="card-head"><div class="card-name">404</div><div class="card-tag">new</div></div>
+      <div class="card-route">*  ·  not found</div>
+      <p class="card-desc">Error page in terminal voice. <span class="inline-mono">cd: no such file or directory</span>, oversized gradient 404, then <span class="inline-mono">ls /</span> with a list of valid routes.</p>
+      <div class="card-cta">Open 404 →</div>
+    </a>
+
+    <a class="card" href="SocialCard.html">
+      <div class="preview" style="background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(122,162,247,.35) 0%, transparent 55%),radial-gradient(ellipse 60% 50% at 100% 100%, rgba(187,154,247,.22) 0%, transparent 55%),#04050d;padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-family:var(--font-mono);font-size:7px;color:var(--ac);font-weight:600;">ralvarez.dev</span><span style="font-family:var(--font-mono);font-size:6px;color:var(--ac-2);background:var(--tint-ac-2);border:1px solid rgba(187,154,247,.25);padding:2px 6px;border-radius:8px;">● open to work</span></div>
+        <div style="font-family:var(--font-sans);font-weight:900;font-size:30px;letter-spacing:-.04em;line-height:.85;background:linear-gradient(160deg,#fff,#a8c4ff 60%,var(--ac));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Ramón<br>Álvarez</div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;font-family:var(--font-mono);font-size:6px;color:var(--fg-faint);"><span>Go · Python · TS</span><span style="color:var(--ac);">github.com/ralvarezdev</span></div>
+      </div>
+      <div class="card-head"><div class="card-name">Social card</div><div class="card-tag">new</div></div>
+      <div class="card-route">og:image  ·  1200 × 630</div>
+      <p class="card-desc">Open Graph card — the link-unfurl preview for Twitter, LinkedIn, Slack. Hero gradient name, badge, tagline, stack, repo URL.</p>
+      <div class="card-cta">Open Social card →</div>
+    </a>
+
+    <a class="card" href="Resume.html">
+      <div class="preview" style="background:linear-gradient(180deg,var(--bg-s2),var(--bg-s1));padding:14px;display:flex;flex-direction:column;gap:6px;">
+        <div style="border-bottom:1px solid var(--border);padding-bottom:8px;">
+          <div style="font-family:var(--font-sans);font-size:14px;font-weight:800;letter-spacing:-.03em;color:var(--fg);">Ramón Álvarez</div>
+          <div style="font-family:var(--font-sans);font-size:7px;color:var(--fg-muted);margin-top:2px;">Backend engineer · gRPC · embedded systems</div>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:6px;color:var(--ac-2);text-transform:uppercase;letter-spacing:.14em;">01 Experience</div>
+        <div style="font-size:8px;color:var(--fg);font-weight:700;">Backend Engineer</div>
+        <div style="font-family:var(--font-mono);font-size:6.5px;color:var(--ac-3);">Automation Labs</div>
+      </div>
+      <div class="card-head"><div class="card-name">Résumé</div><div class="card-tag">new</div></div>
+      <div class="card-route">/resume  ·  print-friendly CV</div>
+      <p class="card-desc">Single-page CV. Header band, experience, education, languages with proficiency bars, framework tags, project highlights, competitions. <span class="inline-mono">@media print</span> ready.</p>
+      <div class="card-cta">Open Résumé →</div>
+    </a>
+
+  </div>
+
+  <footer>
+    five archetypes · one brand · <a href="../../README.md">design system docs</a>
+  </footer>
+
+</div>
+</body></html>

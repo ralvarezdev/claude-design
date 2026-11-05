@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<title>File tree</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:18px 0;background:#181825;font-family:var(--font-mono);font-size:12.5px;color:var(--fg-muted);}
+  .panel{max-width:260px;margin:0 auto;}
+  .group-head{display:flex;align-items:center;gap:6px;padding:4px 12px 2px;font-family:var(--font-sans);font-size:11px;font-weight:700;color:var(--fg-faint);text-transform:uppercase;letter-spacing:.08em;}
+  .gh-arr{font-size:9px;}
+  .badge{font-family:var(--font-mono);font-size:9px;padding:1px 5px;border-radius:3px;margin-left:auto;}
+  .g-active .badge{background:rgba(166,227,161,.1);color:#a6e3a1;border:1px solid rgba(166,227,161,.2);}
+  .g-wip .badge{background:rgba(249,226,175,.1);color:#f9e2af;border:1px solid rgba(249,226,175,.2);}
+  .cat-head{display:flex;align-items:center;gap:5px;padding:2px 12px 2px 24px;font-family:var(--font-sans);font-size:11px;color:var(--fg-faint);}
+  .file{display:flex;align-items:center;gap:7px;padding:3px 12px 3px 36px;font-size:12.5px;color:var(--fg-muted);border-left:2px solid transparent;}
+  .file:hover{background:rgba(255,255,255,.04);color:var(--fg);}
+  .file.active{background:rgba(137,180,250,.1);color:var(--fg);border-left-color:var(--ac);}
+  .fi{font-size:10px;}
+  .fi-go{color:#00acd7;}
+  .fi-yaml{color:#f9e2af;}
+  .fi-ts{color:#3178c6;}
+  .fi-py{color:#f7c948;}
+  .fi-astro{color:#ff5d01;}
+</style></head><body>
+<div class="panel">
+  <div class="group-head g-active"><span class="gh-arr">▾</span>active<span class="badge">12</span></div>
+  <div class="cat-head"><span>▾</span>cli-tools</div>
+  <div class="file active"><span class="fi fi-go">●</span>rsk.go</div>
+  <div class="file"><span class="fi fi-yaml">●</span>ralvaskills.yaml</div>
+  <div class="file"><span class="fi fi-go">●</span>clikit.go</div>
+  <div class="cat-head"><span>▾</span>web</div>
+  <div class="file"><span class="fi fi-astro">●</span>ralvarez.dev.astro</div>
+  <div class="file"><span class="fi fi-ts">●</span>dashboard.ts</div>
+  <div class="cat-head"><span>▾</span>experiments</div>
+  <div class="file"><span class="fi fi-py">●</span>llm-bench.py</div>
+</div>
+</body></html>

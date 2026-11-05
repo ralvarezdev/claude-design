@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<title>Color · Tokyo Night base</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:18px 22px;background:var(--bg);}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+  .sw{aspect-ratio:2.6/1;border-radius:8px;border:1px solid rgba(255,255,255,.04);padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;}
+  .sw .name{font-family:var(--font-mono);font-size:10px;color:var(--fg-muted);text-transform:uppercase;letter-spacing:.06em;opacity:.7;}
+  .sw .hex{font-family:var(--font-mono);font-size:11px;}
+  .label{font-family:var(--font-mono);font-size:10px;color:var(--fg-faint);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px;}
+  .group{margin-bottom:14px;}
+</style></head><body>
+<div class="group">
+  <div class="label">Backgrounds — page → elev 3</div>
+  <div class="grid">
+    <div class="sw" style="background:#04050d;"><span class="name">bg</span><span class="hex" style="color:#8892c8;">#04050d</span></div>
+    <div class="sw" style="background:#080b18;"><span class="name">bg-s1</span><span class="hex" style="color:#8892c8;">#080b18</span></div>
+    <div class="sw" style="background:#0c1020;"><span class="name">bg-s2</span><span class="hex" style="color:#8892c8;">#0c1020</span></div>
+    <div class="sw" style="background:#14182a;"><span class="name">bg-s3</span><span class="hex" style="color:#8892c8;">#14182a</span></div>
+  </div>
+</div>
+<div class="group">
+  <div class="label">Foreground — primary · muted · faint</div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);">
+    <div class="sw" style="background:#dce6ff;"><span class="name" style="color:#04050d;">fg</span><span class="hex" style="color:#04050d;">#dce6ff</span></div>
+    <div class="sw" style="background:#8892c8;"><span class="name" style="color:#04050d;">fg-muted</span><span class="hex" style="color:#04050d;">#8892c8</span></div>
+    <div class="sw" style="background:#3a3f62;"><span class="name" style="color:#dce6ff;">fg-faint</span><span class="hex" style="color:#dce6ff;">#3a3f62</span></div>
+  </div>
+</div>
+</body></html>

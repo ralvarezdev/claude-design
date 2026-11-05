@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<title>Status indicators</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:22px 24px;background:var(--bg);font-family:var(--font-mono);font-size:13px;color:var(--fg-muted);}
+  .label{font-size:10px;color:var(--fg-faint);text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px;}
+  .row{display:flex;gap:24px;flex-wrap:wrap;align-items:center;}
+  .item{display:flex;align-items:center;gap:6px;}
+  .glyph{font-size:12px;}
+  .active{color:var(--ok);}
+  .wip{color:var(--warn);}
+  .arch{color:var(--fg-faint);}
+  .name{color:var(--fg);}
+  .note{font-size:10px;color:var(--fg-faint);line-height:1.6;margin-top:14px;}
+</style></head><body>
+<div class="label">Project status — single Unicode glyph + lowercase label</div>
+<div class="row">
+  <div class="item"><span class="glyph active">●</span><span class="active">active</span><span class="name" style="margin-left:6px;">rsk</span></div>
+  <div class="item"><span class="glyph wip">◐</span><span class="wip">wip</span><span class="name" style="margin-left:6px;">rsk-v2</span></div>
+  <div class="item"><span class="glyph arch">○</span><span class="arch">archived</span><span class="name" style="margin-left:6px;">old-cli</span></div>
+</div>
+<div class="note">Filled · half · empty circles. Same color family as the status semantic tokens (ok / warn / faint). Never use emoji.</div>
+</body></html>

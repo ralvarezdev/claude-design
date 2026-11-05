@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<title>Buttons</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:22px 24px;background:var(--bg);font-family:var(--font-sans);}
+  .label{font-family:var(--font-mono);font-size:10px;color:var(--fg-faint);text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px;}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px;}
+  .btn-primary{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:12px 26px;border-radius:10px;background:linear-gradient(135deg,#7aa2f7,rgba(122,162,247,.85));color:#060810;text-decoration:none;box-shadow:0 0 0 1px rgba(122,162,247,.3),0 8px 32px rgba(122,162,247,.25);border:none;cursor:pointer;}
+  .btn-secondary{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:12px 26px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--fg-muted);text-decoration:none;cursor:pointer;}
+  .btn-nav{font-size:13px;font-weight:600;padding:7px 18px;border-radius:8px;background:rgba(122,162,247,.1);border:1px solid rgba(122,162,247,.25);color:var(--ac);text-decoration:none;}
+  .pc-link{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:600;color:var(--ac);text-decoration:none;}
+</style></head><body>
+<div class="label">Primary &amp; secondary CTA · nav · arrow link</div>
+<div class="row">
+  <button class="btn-primary">View projects</button>
+  <button class="btn-secondary">Read case study</button>
+  <a class="btn-nav" href="#">say hello →</a>
+  <a class="pc-link" href="#">Case study →</a>
+</div>
+</body></html>

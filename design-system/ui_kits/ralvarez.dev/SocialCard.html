@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ralvarez.dev — social card</title>
+<link rel="stylesheet" href="../../colors_and_type.css">
+<style data-screen-label="SocialCard">
+  *,*::before,*::after{box-sizing:border-box;}
+  body{margin:0;background:#020205;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;}
+
+  /* the OG card itself — exactly 1200×630 */
+  .og{
+    width:1200px;height:630px;
+    position:relative;overflow:hidden;
+    background:#04050d;
+    color:var(--fg);
+    box-shadow:0 40px 120px rgba(0,0,0,.6);
+  }
+
+  /* mesh + grid background */
+  .og::before{
+    content:'';position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(122,162,247,.28) 0%, transparent 55%),
+      radial-gradient(ellipse 60% 50% at 100% 100%, rgba(187,154,247,.18) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 50% at 0% 50%, rgba(125,207,255,.12) 0%, transparent 55%);
+  }
+  .og::after{
+    content:'';position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(122,162,247,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(122,162,247,.04) 1px, transparent 1px);
+    background-size:60px 60px;
+    mask-image:radial-gradient(ellipse 85% 70% at 50% 50%, black 20%, transparent 80%);
+  }
+
+  /* content */
+  .inner{position:relative;z-index:1;height:100%;padding:48px 60px;display:flex;flex-direction:column;justify-content:space-between;}
+
+  .top{display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:var(--font-mono);font-size:22px;font-weight:600;letter-spacing:.02em;display:inline-flex;align-items:baseline;}
+  .logo .bm-0x{color:var(--fg-faint);font-weight:500;}
+  .logo .bm-ra{color:var(--ac-3);}
+  .logo .bm-tail{color:var(--ac);margin-left:.55em;}
+  .logo .bm-tail::before{content:"·";color:var(--fg-faint);margin-right:.55em;}
+  .badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:16px;color:var(--ac-2);background:rgba(187,154,247,.08);border:1px solid rgba(187,154,247,.25);padding:8px 20px;border-radius:30px;letter-spacing:.04em;white-space:nowrap;}
+  .badge .d{width:8px;height:8px;border-radius:50%;background:var(--ac-2);box-shadow:0 0 12px rgba(187,154,247,.8);}
+
+  .middle{display:flex;flex-direction:column;gap:18px;}
+  .name{
+    font-family:var(--font-sans);
+    font-size:120px;font-weight:900;
+    letter-spacing:-.05em;line-height:.9;
+    background:linear-gradient(160deg,#ffffff 0%,#dce6ff 30%,#a8c4ff 65%,var(--ac) 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  }
+  .tagline{font-size:24px;color:var(--fg-muted);line-height:1.4;max-width:34ch;}
+  .tagline strong{color:var(--fg);font-weight:600;}
+  .tagline .inline-mono{font-family:var(--font-mono);font-size:20px;color:var(--ac-3);background:rgba(125,207,255,.08);padding:2px 10px;border-radius:6px;}
+
+  .bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;}
+  .meta{display:flex;flex-direction:column;gap:10px;font-family:var(--font-mono);font-size:18px;}
+  .meta-row{display:flex;align-items:center;gap:14px;color:var(--fg-faint);white-space:nowrap;}
+  .meta-row .v{color:var(--fg-muted);}
+  .meta-row .sep{color:var(--fg-faint);opacity:.6;}
+
+  .stamp{display:flex;flex-direction:column;align-items:flex-end;gap:8px;}
+  .stamp .url{font-family:var(--font-mono);font-size:18px;color:var(--ac);white-space:nowrap;}
+  .stamp .ship{font-family:var(--font-mono);font-size:14px;color:var(--ok);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;}
+  .stamp .ship .d{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px rgba(158,206,106,.7);}
+
+  /* outer label */
+  .frame-note{position:fixed;top:14px;left:14px;font-family:var(--font-mono);font-size:11px;color:var(--fg-faint);letter-spacing:.12em;text-transform:uppercase;z-index:10;}
+  .frame-note a{color:var(--fg-faint);text-decoration:none;}
+  .frame-note a:hover{color:var(--fg-muted);}
+
+  @media (max-width:1280px){body{align-items:flex-start;}.og{transform:scale(.85);transform-origin:top center;}}
+  @media (max-width:1080px){.og{transform:scale(.7);}}
+  @media (max-width:920px){.og{transform:scale(.6);}}
+  @media (max-width:780px){.og{transform:scale(.5);}}
+</style>
+</head>
+<body>
+<div class="frame-note"><a href="index.html">← back to kit</a> · 1200×630 · Open Graph card</div>
+
+<div class="og">
+  <div class="inner">
+
+    <div class="top">
+      <div class="logo"><span class="bm-0x">0x</span><span class="bm-ra">RA</span><span class="bm-tail">ralvarez.dev</span></div>
+      <div class="badge"><span class="d"></span>open to work · backend / infra</div>
+    </div>
+
+    <div class="middle">
+      <div class="name">Ramón<br>Álvarez</div>
+      <p class="tagline">Backend engineer building <strong>CLI tools</strong>, <strong>gRPC services</strong>, and <strong>embedded systems</strong>. Currently shipping <span class="inline-mono">rsk</span>.</p>
+    </div>
+
+    <div class="bottom">
+      <div class="meta">
+        <div class="meta-row"><span>lang</span><span class="v">Go · Python · TypeScript</span></div>
+        <div class="meta-row"><span>stack</span><span class="v">Gin · ConnectRPC · TinyGo · YOLO</span></div>
+      </div>
+      <div class="stamp">
+        <span class="ship"><span class="d"></span>shipping rsk v1.0</span>
+        <span class="url">github.com/ralvarezdev</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body></html>

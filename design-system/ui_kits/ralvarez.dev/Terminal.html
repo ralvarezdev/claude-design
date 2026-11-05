@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ralvarez.dev — About / Terminal</title>
+<link rel="stylesheet" href="../../colors_and_type.css">
+<link rel="stylesheet" href="../../themes.css">
+<script src="../../theme-picker.js"></script>
+<script src="../../image-slot.js"></script>
+<style data-screen-label="Terminal">
+  body{
+    background:var(--bg);
+    font-family:var(--font-mono);
+    font-size:13.5px;line-height:1.85;
+    padding:0 0 80px;margin:0;
+    color:var(--fg);
+  }
+  body::before{
+    content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:repeating-linear-gradient(
+      0deg,
+      rgba(0,0,0,.03) 0px, rgba(0,0,0,.03) 1px,
+      transparent 1px, transparent 3px
+    );
+  }
+  body::after{
+    content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(ellipse 55% 45% at 0% 0%, rgba(122,162,247,.09) 0%, transparent 60%);
+  }
+
+  .topnav{position:relative;z-index:2;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;}
+  .topnav a{font-family:var(--font-mono);font-size:12px;color:var(--fg-faint);text-decoration:none;transition:color var(--t-base);}
+  .topnav a:hover{color:var(--fg-muted);}
+  .topnav .links{display:flex;gap:20px;}
+  .topnav .logo{font-weight:600;text-decoration:none;display:inline-flex;align-items:baseline;}
+  .topnav .logo .bm-0x{color:var(--fg-faint);font-weight:500;}
+  .topnav .logo .bm-ra{color:var(--ac-3);}
+  .topnav .logo .bm-tail{color:var(--ac);font-weight:600;margin-left:.5em;}
+
+  .wrap{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:24px 40px;}
+
+  .win{
+    background:var(--bg-s1);
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    box-shadow:0 0 0 1px rgba(255,255,255,.04),inset 0 1px 0 rgba(255,255,255,.05),0 30px 100px rgba(0,0,0,.8);
+  }
+  .win-tb{
+    background:var(--bg-s2);
+    border-bottom:1px solid var(--border);
+    padding:11px 18px;
+    display:flex;align-items:center;gap:8px;
+    position:relative;
+  }
+  .dot{width:12px;height:12px;border-radius:50%;}
+  .r{background:#f7768e;opacity:.8;}.y{background:#e0af68;opacity:.8;}.g{background:#9ece6a;opacity:.8;}
+  .win-title{
+    position:absolute;left:50%;transform:translateX(-50%);
+    font-size:11.5px;color:var(--fg-faint);letter-spacing:.02em;
+  }
+
+  .session{padding:28px 32px 36px;}
+
+  .prompt{color:var(--fg-faint);margin-top:28px;}
+  .prompt:first-child{margin-top:0;}
+  .ps{color:var(--ac-2);}
+  .git{color:var(--ok);}
+  .dollar{color:var(--fg-faint);}
+  .cmd{color:var(--fg);}
+
+  .out{margin-top:10px;margin-bottom:4px;}
+  .out+.prompt{margin-top:28px;}
+
+  .who-name{font-size:22px;font-weight:600;color:var(--fg);display:block;margin-bottom:4px;letter-spacing:-.01em;}
+  .who-role{color:var(--fg-muted);display:block;}
+  .who-role .sep{color:var(--fg-faint);}
+  .who-note{color:var(--fg-faint);display:block;margin-top:8px;}
+  .who-note code{color:var(--ac-3);}
+
+  .cat-line{color:var(--fg-muted);display:block;}
+  .cat-key{color:var(--ac-2);}
+  .cat-str{color:var(--warn);}
+  .cat-comment{color:var(--fg-faint);}
+  .cat-link{color:var(--ac);}
+
+  .ls-head{color:var(--fg-faint);margin-bottom:6px;display:block;}
+  .ls-row{display:grid;grid-template-columns:84px 24px 124px 64px 100px 84px 1fr;padding:2px 0;align-items:center;gap:0 4px;}
+  .ls-p{color:var(--fg-faint);}
+  .ls-n{color:var(--ac);font-weight:600;}
+  .ls-v{font-size:11.5px;color:var(--warn);}
+  .ls-d{color:var(--fg-faint);}
+  .ls-l{color:var(--ac-3);}
+  .ls-s{color:var(--ok);}
+  .ls-ds{color:var(--fg-muted);}
+
+  .log-line{display:grid;grid-template-columns:90px 120px 70px 1fr;padding:2px 0;align-items:center;}
+  .log-d{color:var(--fg-faint);}
+  .log-r{color:var(--ac-3);}
+  .log-v{font-size:11px;padding:0 6px;border-radius:3px;background:var(--tint-warn);color:var(--warn);border:1px solid rgba(224,175,104,.15);width:fit-content;}
+  .log-m{color:var(--fg-muted);}
+
+  .div{border:none;border-top:1px solid var(--border);margin:28px 0;}
+
+  a{color:var(--ac);text-decoration:none;}
+  a:hover{color:#a8c4ff;}
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <a class="logo" href="index.html"><span class="bm-0x">0x</span><span class="bm-ra">RA</span><span class="bm-tail">ralvarez.dev</span></a>
+  <div class="links">
+    <a href="Landing.html">home</a>
+    <a href="VSCode.html">projects</a>
+    <a href="Sidebar.html">writing</a>
+    <a href="TUI.html">now</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="win">
+    <div class="win-tb">
+      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="win-title">ralvarez.dev — zsh</span>
+    </div>
+    <div class="session">
+
+      <!-- whoami -->
+      <div class="prompt"><span class="ps">~/ralvarez.dev</span> <span class="git">(main)</span> <span class="dollar">$</span> <span class="cmd">whoami</span></div>
+      <div class="out">
+        <span class="who-name">Ramón Álvarez</span>
+        <span class="who-role">Backend engineer<span class="sep"> · </span>CLI tools<span class="sep"> · </span>embedded systems</span>
+        <span class="who-note">Currently shipping <code>rsk</code>, a skill registry for Claude Code.</span>
+      </div>
+
+      <hr class="div">
+
+      <!-- imgcat photo (image-slot) -->
+      <div class="prompt"><span class="ps">~/ralvarez.dev</span> <span class="git">(main)</span> <span class="dollar">$</span> <span class="cmd">imgcat</span> <span style="color:var(--ac-3);">~/me.jpg</span></div>
+      <div class="out" style="margin-top:14px;">
+        <image-slot id="terminal-photo"
+                    shape="rounded" radius="6"
+                    placeholder="drag a photo of you here"
+                    style="width:240px;height:240px;display:block;border:1px solid var(--border);"></image-slot>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--fg-faint);margin-top:8px;">240×240 · base64-encoded · 28.4 KB</div>
+      </div>
+
+      <hr class="div">
+      <div class="prompt"><span class="ps">~/ralvarez.dev</span> <span class="git">(main)</span> <span class="dollar">$</span> <span class="cmd">cat about.md</span></div>
+      <div class="out">
+        <span class="cat-comment"># About</span>
+        <span class="cat-line" style="margin-top:8px;">Backend engineer with a hands-on approach — from gRPC services</span>
+        <span class="cat-line">and AI pipelines to embedded systems on Arduino and Raspberry Pi.</span>
+        <span class="cat-line">I build things that work in the real world.</span>
+        <span class="cat-line" style="margin-top:8px;"><span class="cat-key">email:</span>    <a href="#"><span class="cat-str">inquiries@ralvarez.dev</span></a></span>
+        <span class="cat-line"><span class="cat-key">github:</span>   <a href="#"><span class="cat-link">github.com/ralvarezdev</span></a></span>
+        <span class="cat-line"><span class="cat-key">linkedin:</span> <a href="#"><span class="cat-link">linkedin.com/in/ralvarezdev</span></a></span>
+        <span class="cat-line"><span class="cat-key">leetcode:</span> <a href="#"><span class="cat-link">leetcode.com/u/ralvarezdev</span></a></span>
+      </div>
+
+      <hr class="div">
+
+      <!-- cat stack -->
+      <div class="prompt"><span class="ps">~/ralvarez.dev</span> <span class="git">(main)</span> <span class="dollar">$</span> <span class="cmd">cat stack.yaml</span></div>
+      <div class="out">
+        <span class="cat-line"><span class="cat-key">languages:</span></span>
+        <span class="cat-line">  - <span class="cat-str">Go</span>           <span class="cat-comment"># advanced</span></span>
+        <span class="cat-line">  - <span class="cat-str">Python</span>       <span class="cat-comment"># advanced</span></span>
+        <span class="cat-line">  - <span class="cat-str">TypeScript</span>   <span class="cat-comment"># advanced</span></span>
+        <span class="cat-line">  - <span class="cat-str">C++</span>          <span class="cat-comment"># intermediate</span></span>
+        <span class="cat-line">  - <span class="cat-str">TinyGo</span>       <span class="cat-comment"># intermediate</span></span>
+        <span class="cat-line"><span class="cat-key">frameworks:</span> <span class="cat-comment">[Gin, ConnectRPC, ROS2, OpenCV, YOLO, React, Angular]</span></span>
+        <span class="cat-line"><span class="cat-key">standards:</span>  <span class="cat-comment">[REST, gRPC, NATS, Protobuf, JWT, MCP]</span></span>
+        <span class="cat-line"><span class="cat-key">hardware:</span>   <span class="cat-comment">[Raspberry Pi 5, Arduino Mega, Arduino]</span></span>
+      </div>
+
+      <hr class="div">
+
+      <!-- ls projects -->
+      <div class="prompt"><span class="ps">~/ralvarez.dev</span> <span class="git">(main)</span> <span class="dollar">$</span> <span class="cmd">ls -la ~/projects/ | head</span></div>
+      <div class="out">
+        <span class="ls-head">total 26</span>
+        <div class="ls-row"><span class="ls-p">drwxr-xr-x</span><span></span><span class="ls-n">rsk</span><span class="ls-v">v0.3.1</span><span class="ls-d">2026-05-22</span><span class="ls-l">go,cli</span><span class="ls-s">⭐ 42</span><span class="ls-ds">skill registry CLI</span></div>
+        <div class="ls-row"><span class="ls-p">drwxr-xr-x</span><span></span><span class="ls-n">ralvaskills</span><span class="ls-v">v0.2.0</span><span class="ls-d">2026-05-18</span><span class="ls-l">yaml</span><span class="ls-s">⭐ 18</span><span class="ls-ds">personal AI skills toolkit</span></div>
+        <div class="ls-row"><span class="ls-p">drwxr-xr-x</span><span></span><span class="ls-n">go-grpc</span><span class="ls-v">v0.4.0</span><span class="ls-d">2026-04-30</span><span class="ls-l">go,grpc</span><span class="ls-s">⭐ 24</span><span class="ls-ds">gRPC helpers for Go</span></div>
+        <div class="ls-row"><span class="ls-p">drwxr-xr-x</span><span></span><span class="ls-n">go-jwt</span><span class="ls-v">v0.3.2</span><span class="ls-d">2026-04-18</span><span class="ls-l">go,auth</span><span class="ls-s">⭐ 14</span><span class="ls-ds">JWT issuer + validator</span></div>
+      </div>
+
+      <hr class="div">
+
+      <!-- cat now.md -->
+      <div class="prompt"><span class="ps">~/ralvarez.dev</span> <span class="git">(main)</span> <span class="dollar">$</span> <span class="cmd">cat now.md</span></div>
+      <div class="out">
+        <span class="cat-comment"># Now  —  2026-05-24</span>
+        <span class="cat-line" style="margin-top:8px;">Shipping <span class="cat-str">rsk v1.0</span> — registry caching and worktree support.</span>
+        <span class="cat-line">Backend engineer at Automation Labs.</span>
+        <span class="cat-line">Team Lead + Programmer for WRO Future Engineers 2026.</span>
+      </div>
+
+      <hr class="div">
+
+      <!-- tail activity -->
+      <div class="prompt"><span class="ps">~/ralvarez.dev</span> <span class="git">(main)</span> <span class="dollar">$</span> <span class="cmd">tail -n 5 ~/activity.log</span></div>
+      <div class="out">
+        <div class="log-line"><span class="log-d">2026-05-22</span><span class="log-r">rsk</span><span class="log-v">v0.3.1</span><span class="log-m">patch release</span></div>
+        <div class="log-line"><span class="log-d">2026-05-18</span><span class="log-r">ralvaskills</span><span class="log-v">commit</span><span class="log-m">add skill</span></div>
+        <div class="log-line"><span class="log-d">2026-05-10</span><span class="log-r">rsk</span><span class="log-v">v0.3.0</span><span class="log-m">registry caching</span></div>
+        <div class="log-line"><span class="log-d">2026-05-02</span><span class="log-r">ralvaskills</span><span class="log-v">commit</span><span class="log-m">readme tweaks</span></div>
+        <div class="log-line"><span class="log-d">2026-04-28</span><span class="log-r">go-grpc</span><span class="log-v">commit</span><span class="log-m">interceptor refactor</span></div>
+      </div>
+
+      <!-- idle prompt -->
+      <div class="prompt" style="margin-top:28px;"><span class="ps">~/ralvarez.dev</span> <span class="git">(main)</span> <span class="dollar">$</span> <span class="caret"></span></div>
+
+    </div>
+  </div>
+</div>
+</body></html>

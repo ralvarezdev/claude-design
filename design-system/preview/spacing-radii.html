@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<title>Spacing & radii</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:18px 24px;background:var(--bg);font-family:var(--font-mono);font-size:11px;color:var(--fg-muted);}
+  .label{font-size:10px;color:var(--fg-faint);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px;}
+  .row{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+  .key{min-width:50px;color:var(--fg-faint);}
+  .val{min-width:42px;color:var(--ac-3);}
+  .bar{height:10px;background:var(--ac);border-radius:2px;}
+  .ra-row{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
+  .ra-sw{width:42px;height:32px;background:var(--bg-s2);border:1px solid var(--border-strong);}
+  .group{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+</style></head><body>
+<div class="group">
+  <div>
+    <div class="label">Spacing scale (4 px base)</div>
+    <div class="row"><span class="key">sp-1</span><span class="val">4</span><div class="bar" style="width:4px;"></div></div>
+    <div class="row"><span class="key">sp-2</span><span class="val">8</span><div class="bar" style="width:8px;"></div></div>
+    <div class="row"><span class="key">sp-3</span><span class="val">12</span><div class="bar" style="width:12px;"></div></div>
+    <div class="row"><span class="key">sp-4</span><span class="val">16</span><div class="bar" style="width:16px;"></div></div>
+    <div class="row"><span class="key">sp-6</span><span class="val">24</span><div class="bar" style="width:24px;"></div></div>
+    <div class="row"><span class="key">sp-8</span><span class="val">32</span><div class="bar" style="width:32px;"></div></div>
+    <div class="row"><span class="key">sp-12</span><span class="val">48</span><div class="bar" style="width:48px;"></div></div>
+    <div class="row"><span class="key">sp-20</span><span class="val">80</span><div class="bar" style="width:80px;"></div></div>
+  </div>
+  <div>
+    <div class="label">Radii</div>
+    <div class="ra-row"><div class="ra-sw" style="border-radius:3px;"></div><span class="key">radius-xs</span><span class="val">3</span><span style="color:var(--fg-faint);font-size:10px;">mono pills · version tags</span></div>
+    <div class="ra-row"><div class="ra-sw" style="border-radius:6px;"></div><span class="key">radius-sm</span><span class="val">6</span><span style="color:var(--fg-faint);font-size:10px;">buttons · inputs</span></div>
+    <div class="ra-row"><div class="ra-sw" style="border-radius:10px;"></div><span class="key">radius-md</span><span class="val">10</span><span style="color:var(--fg-faint);font-size:10px;">primary buttons · icon tiles</span></div>
+    <div class="ra-row"><div class="ra-sw" style="border-radius:12px;"></div><span class="key">radius-lg</span><span class="val">12</span><span style="color:var(--fg-faint);font-size:10px;">terminal windows</span></div>
+    <div class="ra-row"><div class="ra-sw" style="border-radius:16px;"></div><span class="key">radius-xl</span><span class="val">16</span><span style="color:var(--fg-faint);font-size:10px;">project cards · hero card</span></div>
+    <div class="ra-row"><div class="ra-sw" style="border-radius:20px;width:60px;"></div><span class="key">pill</span><span class="val">20</span><span style="color:var(--fg-faint);font-size:10px;">status badge · hero badge</span></div>
+  </div>
+</div>
+</body></html>

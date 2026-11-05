@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<title>Color · Language tags</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:20px 22px;background:var(--bg);font-family:var(--font-sans);}
+  .label{font-family:var(--font-mono);font-size:10px;color:var(--fg-faint);text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px;}
+  .row{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{font-family:var(--font-mono);font-size:11px;padding:3px 9px;border-radius:4px;border:1px solid;}
+  .t-go{color:#00acd7;border-color:rgba(0,172,215,.3);background:rgba(0,172,215,.08);}
+  .t-ts{color:#3178c6;border-color:rgba(49,120,198,.3);background:rgba(49,120,198,.08);}
+  .t-py{color:#f7c948;border-color:rgba(247,201,72,.3);background:rgba(247,201,72,.08);}
+  .t-rs{color:#ce422b;border-color:rgba(206,66,43,.35);background:rgba(206,66,43,.08);}
+  .t-astro{color:#ff5d01;border-color:rgba(255,93,1,.3);background:rgba(255,93,1,.08);}
+  .t-yaml{color:var(--warn);border-color:rgba(224,175,104,.28);background:rgba(224,175,104,.08);}
+  .t-sh{color:var(--ok);border-color:rgba(158,206,106,.28);background:rgba(158,206,106,.08);}
+  .t-md{color:var(--fg-muted);border-color:rgba(136,146,200,.25);background:rgba(136,146,200,.06);}
+  .t-cli{color:var(--ac-3);border-color:rgba(125,207,255,.25);background:rgba(125,207,255,.06);}
+  .t-ai{color:var(--ac-2);border-color:rgba(187,154,247,.25);background:rgba(187,154,247,.06);}
+</style></head><body>
+<div class="label">Language tag colors — drawn from each language's brand logo</div>
+<div class="row">
+  <span class="tag t-go">Go</span>
+  <span class="tag t-ts">TypeScript</span>
+  <span class="tag t-py">Python</span>
+  <span class="tag t-rs">Rust</span>
+  <span class="tag t-astro">Astro</span>
+  <span class="tag t-yaml">YAML</span>
+  <span class="tag t-sh">Bash</span>
+  <span class="tag t-md">Markdown</span>
+</div>
+<div class="label" style="margin-top:18px;">Semantic tag colors — categorical, not language-specific</div>
+<div class="row">
+  <span class="tag t-cli">cli</span>
+  <span class="tag t-cli">backend</span>
+  <span class="tag t-ai">claude-code</span>
+  <span class="tag t-ai">ai-tooling</span>
+  <span class="tag" style="color:var(--warn);border-color:rgba(224,175,104,.25);background:rgba(224,175,104,.08);">v0.3.1</span>
+</div>
+</body></html>

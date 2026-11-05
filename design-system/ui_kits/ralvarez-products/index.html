@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ralvarez products — family chrome</title>
+<link rel="stylesheet" href="products.css"><link rel="stylesheet" href="pv-bar.css">
+<script type="application/json" id="pv-config">{"axes":[
+ {"key":"theme","label":"Theme","values":[{"v":"light","label":"Light"},{"v":"dark","label":"Dark"}]},
+ {"key":"palette","label":"Palette","values":[{"v":"a","label":"A teal"},{"v":"b","label":"B ink and paper"},{"v":"c","label":"C ledger green"}]},
+ {"key":"corners","label":"Corners","values":[{"v":"soft","label":"Soft"},{"v":"sharp","label":"Sharp"}]},
+ {"key":"accent","label":"Accent on B","when":{"key":"palette","is":"b"},"values":[{"v":"teal","label":"Teal","sw":"#006a7f","swDark":"#3cc4de"},{"v":"indigo","label":"Indigo","sw":"#3d44b8","swDark":"#9aa4ff"},{"v":"plum","label":"Plum","sw":"#8a2f72","swDark":"#e590cd"},{"v":"ochre","label":"Ochre","sw":"#85560a","swDark":"#e3ac3c"},{"v":"ink","label":"Ink","sw":"#16150f","swDark":"#efebe0"}]},
+ {"key":"mark","label":"Logo mark","when":{"key":"palette","is":"b"},"values":[{"v":"teal","label":"Teal"},{"v":"accent","label":"Follows accent"}]}
+]}</script>
+<script src="pv-bar.js"></script>
+</head>
+<body>
+<header class="site-header"><div class="container">
+ <a class="brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M32 3 57 17v30L32 61 7 47V17z"/></svg>product</a>
+ <nav class="site-nav" aria-label="Page"><a href="#a" aria-current="location">Overview</a><a href="#b">Tour</a><a href="#c">Start</a></nav>
+</div></header>
+<nav class="rail" aria-label="Sections"><a href="#a" aria-current="location">01 overview</a><a href="#b">02 tour</a><a href="#c">03 start</a></nav>
+<main id="top" class="container" style="padding:64px 24px">
+ <h1>Family chrome</h1>
+ <p>Header, side rail, card, button, credit footer and the preview bar, driven by one set of tokens. The hexagon here is a placeholder; the real mark is <code>FamilyMark</code> in the product sites.</p>
+ <div class="card"><p>Card on <code>--card</code>. <a class="btn" href="#top">Primary</a></p></div>
+</main>
+<footer class="site-footer pv-clear"><div class="container">
+ <a class="family-credit" href="https://github.com/ralvarez-ai"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M32 3 57 17v30L32 61 7 47V17z"/></svg><span>A ralvarez-ai product</span></a>
+ <nav aria-label="Footer"><a href="#top">Top</a><a href="#">Sign in</a><a href="#">Demo</a></nav>
+</div></footer>
+</body></html>

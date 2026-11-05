@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Breakout interactions — explore</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:28px 24px 60px;background:var(--bg);font-family:var(--font-sans);}
+  .mesh{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(ellipse 90% 70% at 50% -10%, rgba(122,162,247,.10) 0%, transparent 55%),
+               radial-gradient(ellipse 60% 50% at 85% 60%,  rgba(187,154,247,.07) 0%, transparent 45%);
+  }
+  .wrap{position:relative;z-index:1;max-width:1140px;margin:0 auto;}
+
+  h1{font-size:13px;font-weight:600;color:var(--ac);font-family:var(--font-mono);margin:0 0 4px;}
+  .lede{font-family:var(--font-mono);font-size:10px;color:var(--fg-faint);text-transform:uppercase;letter-spacing:.12em;margin:0 0 6px;}
+  .sub{font-family:var(--font-sans);font-size:14px;color:var(--fg-muted);max-width:62ch;line-height:1.6;margin:0 0 28px;}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  .card{background:rgba(12,16,32,.55);border:1px solid rgba(255,255,255,.06);border-radius:12px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;}
+  .stage{background:rgba(0,0,0,.22);padding:18px 22px;display:flex;flex-direction:column;justify-content:center;min-height:170px;border-right:1px solid rgba(255,255,255,.04);}
+  .info{padding:18px 22px 20px;display:flex;flex-direction:column;gap:8px;}
+  .head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+  .label{font-size:15px;font-weight:700;color:var(--fg);letter-spacing:-.01em;}
+  .pri{font-family:var(--font-mono);font-size:10px;padding:1px 7px;border-radius:3px;white-space:nowrap;}
+  .pri.s1{color:var(--ok);background:var(--tint-ok);border:1px solid rgba(158,206,106,.22);}
+  .pri.s2{color:var(--warn);background:var(--tint-warn);border:1px solid rgba(224,175,104,.22);}
+  .pri.s3{color:var(--fg-faint);background:rgba(58,63,98,.15);border:1px solid var(--border);}
+  .note{font-size:12.5px;color:var(--fg-muted);line-height:1.55;}
+  .why{font-family:var(--font-mono);font-size:10.5px;color:var(--fg-faint);line-height:1.55;border-top:1px solid var(--border);padding-top:8px;margin-top:auto;}
+  .why b{color:var(--ac-3);font-weight:500;}
+
+  /* — shared visuals — */
+  .ts{font-family:var(--font-mono);font-size:12px;line-height:1.7;color:var(--fg-muted);}
+  .ts .ad{color:var(--ac-2);}
+  .ts .gt{color:var(--ok);}
+  .ts .cm{color:var(--fg);}
+  .ts .cmt{color:var(--fg-faint);}
+
+  /* A · hex-addressed nav */
+  .ex-a{display:flex;flex-direction:column;gap:4px;font-family:var(--font-mono);font-size:13px;}
+  .ex-a .item{display:flex;align-items:center;gap:14px;padding:5px 12px;border-radius:6px;color:var(--fg-muted);}
+  .ex-a .item.act{background:var(--tint-ac);color:var(--fg);border-left:2px solid var(--ac);}
+  .ex-a .hex{color:var(--fg-faint);min-width:42px;}
+  .ex-a .nm{color:var(--ac-3);}
+
+  /* B · dmesg boot */
+  .ex-b{font-family:var(--font-mono);font-size:10.5px;line-height:1.55;background:rgba(0,0,0,.4);padding:10px 12px;border-radius:6px;border:1px solid var(--border);max-height:140px;overflow:hidden;position:relative;}
+  .ex-b::after{content:"";position:absolute;bottom:0;left:0;right:0;height:30px;background:linear-gradient(transparent,rgba(0,0,0,.4));}
+  .ex-b .ts{color:var(--fg-faint);font-size:10.5px;}
+  .ex-b .ok{color:var(--ok);font-weight:600;}
+  .ex-b .warn{color:var(--warn);}
+  .ex-b .kw{color:var(--ac);}
+
+  /* C · ls hover */
+  .ex-c{font-family:var(--font-mono);font-size:11px;}
+  .ex-c .row{display:grid;grid-template-columns:84px 14px 90px 1fr;gap:0 8px;padding:2px 6px;border-radius:3px;align-items:center;}
+  .ex-c .row.hov{background:var(--tint-ac);outline:1px dashed rgba(122,162,247,.3);}
+  .ex-c .p{color:var(--fg-faint);}
+  .ex-c .n{color:var(--ac);font-weight:600;}
+  .ex-c .tip{margin-top:6px;font-size:9.5px;color:var(--fg-muted);background:var(--bg-s2);border:1px solid var(--border);padding:5px 8px;border-radius:5px;line-height:1.6;display:flex;gap:10px;align-items:center;}
+  .ex-c .tip code{color:var(--ac-3);}
+
+  /* D · top widget */
+  .ex-d{font-family:var(--font-mono);font-size:10.5px;width:fit-content;background:rgba(0,0,0,.45);border:1px solid var(--border);border-radius:6px;padding:8px 12px;color:var(--fg-muted);box-shadow:0 12px 28px rgba(0,0,0,.5);}
+  .ex-d .hdr{color:var(--ac-2);margin-bottom:5px;}
+  .ex-d .row{display:grid;grid-template-columns:54px 70px 50px 1fr;gap:0 6px;}
+  .ex-d .nm{color:var(--ac-3);}
+  .ex-d .b{color:var(--ok);}
+
+  /* E · fzf modal */
+  .ex-e{font-family:var(--font-mono);font-size:11px;background:rgba(0,0,0,.55);border:1px solid var(--ac);border-radius:8px;padding:10px 12px;box-shadow:0 0 28px rgba(122,162,247,.25);max-width:280px;}
+  .ex-e .q{color:var(--fg);border-bottom:1px solid var(--border);padding:4px 0 7px;margin-bottom:6px;}
+  .ex-e .q::before{content:"> ";color:var(--ac);}
+  .ex-e .q .cur{display:inline-block;width:7px;height:11px;background:var(--ac);vertical-align:middle;margin-left:2px;}
+  .ex-e .opt{display:flex;justify-content:space-between;color:var(--fg-muted);padding:2px 0;}
+  .ex-e .opt.sel{color:var(--fg);}
+  .ex-e .opt.sel::before{content:"❯ ";color:var(--ac);}
+  .ex-e .opt .meta{color:var(--fg-faint);font-size:10px;}
+
+  /* F · git graph */
+  .ex-f{font-family:var(--font-mono);font-size:11px;display:flex;flex-direction:column;gap:2px;}
+  .ex-f .ln{display:grid;grid-template-columns:56px 1fr 60px;gap:0 10px;align-items:center;}
+  .ex-f .graph{color:var(--ac-2);}
+  .ex-f .h{color:var(--warn);}
+  .ex-f .msg{color:var(--fg-muted);}
+  .ex-f .date{color:var(--fg-faint);text-align:right;font-size:10px;}
+
+  /* G · terminal cursor */
+  .ex-g{font-family:var(--font-sans);font-size:13px;color:var(--fg-muted);position:relative;padding:12px 16px;border:1px dashed var(--border);border-radius:6px;background:rgba(0,0,0,.18);}
+  .ex-g a{color:var(--ac);text-decoration:underline;text-decoration-thickness:1px;}
+  .ex-g .cursor{display:inline-block;width:14px;height:18px;background:var(--ac);box-shadow:0 0 10px var(--ac);vertical-align:-3px;animation:blk 1.1s step-end infinite;}
+  @keyframes blk{0%,100%{opacity:1;}50%{opacity:0;}}
+  .ex-g .pt{margin-top:8px;font-family:var(--font-mono);font-size:10px;color:var(--fg-faint);}
+
+  /* H · resume in vim */
+  .ex-h{font-family:var(--font-mono);font-size:11px;background:#0a0c14;border:1px solid var(--border);border-radius:6px;overflow:hidden;}
+  .ex-h .body{padding:8px 12px;}
+  .ex-h .ln{display:grid;grid-template-columns:24px 1fr;gap:0 8px;color:var(--fg-muted);}
+  .ex-h .lno{color:var(--fg-faint);text-align:right;}
+  .ex-h .kw{color:var(--ac-2);}
+  .ex-h .st{color:var(--ok);}
+  .ex-h .cmd-bar{background:#000;color:var(--fg);padding:4px 10px;font-size:10.5px;border-top:1px solid var(--border);display:flex;justify-content:space-between;}
+  .ex-h .mode{color:var(--ac-3);}
+
+  .legend{margin-top:30px;padding:18px 22px;background:rgba(12,16,32,.6);border:1px solid var(--border);border-radius:10px;font-family:var(--font-mono);font-size:11.5px;color:var(--fg-muted);line-height:1.7;}
+  .legend b{color:var(--ac-3);}
+  .legend .my{color:var(--ac);}
+</style>
+</head>
+<body>
+<div class="mesh"></div>
+<div class="wrap">
+
+  <h1>breakout interactions · explore</h1>
+  <div class="lede">eight ideas — one signature move would lift the brand from B+ to A</div>
+  <p class="sub">Each card is a quick sketch, not a finished design. Pick one (or two that compose) and I'll build it out. Priority pills indicate <span class="pri s1">build first</span>, <span class="pri s2">solid second</span>, <span class="pri s3">flavor</span>.</p>
+
+  <div class="grid">
+
+    <!-- A · HEX NAV -->
+    <div class="card">
+      <div class="stage">
+        <div class="ex-a">
+          <div class="item act"><span class="hex">0x00</span><span class="nm">home</span></div>
+          <div class="item"><span class="hex">0x01</span><span class="nm">projects</span></div>
+          <div class="item"><span class="hex">0x02</span><span class="nm">now</span></div>
+          <div class="item"><span class="hex">0x03</span><span class="nm">writing</span></div>
+          <div class="item"><span class="hex">0x04</span><span class="nm">about</span></div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="head"><div class="label">A · Hex-addressed nav</div><div class="pri s1">build first</div></div>
+        <p class="note">Every nav item gets a hex memory address. <code style="font-family:var(--font-mono);color:var(--ac);">0x01</code>, <code style="font-family:var(--font-mono);color:var(--ac);">0x02</code>, etc. The 0xRA logo becomes a system, not just a mark.</p>
+        <div class="why"><b>effort:</b> 1 hour · <b>risk:</b> very low · <b>upside:</b> consolidates the brand. Every nav glance reinforces "this is the hex person."</div>
+      </div>
+    </div>
+
+    <!-- B · DMESG BOOT -->
+    <div class="card">
+      <div class="stage">
+        <div class="ex-b">
+<span class="ts">[ 0.000000]</span> <span class="kw">Booting ramón@ralvarez:~$</span>
+<span class="ts">[ 0.000128]</span> Loading profile...
+<span class="ts">[ 0.001440]</span> <span class="ok">OK</span> language[0]=Go (advanced)
+<span class="ts">[ 0.001891]</span> <span class="ok">OK</span> language[1]=Python (advanced)
+<span class="ts">[ 0.002347]</span> <span class="ok">OK</span> language[2]=TS (advanced)
+<span class="ts">[ 0.003012]</span> framework=Gin
+<span class="ts">[ 0.003447]</span> framework=ConnectRPC
+<span class="ts">[ 0.004118]</span> <span class="warn">WARN</span> rust=beginner
+<span class="ts">[ 0.005240]</span> <span class="ok">READY</span> Profile loaded.
+        </div>
+      </div>
+      <div class="info">
+        <div class="head"><div class="label">B · dmesg boot on /about</div><div class="pri s1">build first</div></div>
+        <p class="note">/about loads with a fake kernel log streaming in for ~1.5 s before settling. Recruiter gets the same info; engineer gets the easter egg.</p>
+        <div class="why"><b>effort:</b> 3 hours · <b>risk:</b> low — fully skippable with reduced-motion · <b>upside:</b> the single most shareable moment on the site.</div>
+      </div>
+    </div>
+
+    <!-- C · LS HOVER -->
+    <div class="card">
+      <div class="stage">
+        <div class="ex-c">
+          <div class="row">
+            <span class="p">drwxr-xr-x</span><span></span><span class="n">ralvaskills</span><span style="color:var(--fg-faint);">2026-05-18</span>
+          </div>
+          <div class="row hov">
+            <span class="p">drwxr-xr-x</span><span></span><span class="n">rsk</span><span style="color:var(--fg-faint);">2026-05-22</span>
+          </div>
+          <div class="tip">
+            <code>drwxr-xr-x</code><span>directory · owner: read/write/execute · group + others: read/execute</span>
+          </div>
+          <div class="row">
+            <span class="p">drwxr-xr-x</span><span></span><span class="n">go-grpc</span><span style="color:var(--fg-faint);">2026-04-30</span>
+          </div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="head"><div class="label">C · ls -la hover tooltips</div><div class="pri s2">solid second</div></div>
+        <p class="note">Hover any permission string in the projects listing — get a real explanation. <code style="font-family:var(--font-mono);">drwxr-xr-x</code> tooltips with "directory · owner: rwx · group + others: rx."</p>
+        <div class="why"><b>effort:</b> 2 hours · <b>risk:</b> low · <b>upside:</b> rewards engineers; doesn't punish recruiters.</div>
+      </div>
+    </div>
+
+    <!-- D · TOP WIDGET -->
+    <div class="card">
+      <div class="stage">
+        <div class="ex-d">
+          <div class="hdr">top - 14:32:08 · up 7d · load 0.42 0.51 0.38</div>
+          <div class="row"><span style="color:var(--fg-faint);">PID</span><span style="color:var(--fg-faint);">CMD</span><span style="color:var(--fg-faint);">CPU</span><span style="color:var(--fg-faint);">STATE</span></div>
+          <div class="row"><span>1024</span><span class="nm">rsk-v1</span><span class="b">62%</span><span style="color:var(--ok);">● active</span></div>
+          <div class="row"><span>2048</span><span class="nm">ralvaskill</span><span>14%</span><span style="color:var(--ok);">● active</span></div>
+          <div class="row"><span>3072</span><span class="nm">site-build</span><span>8%</span><span style="color:var(--warn);">◐ idle</span></div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="head"><div class="label">D · floating top widget</div><div class="pri s3">flavor</div></div>
+        <p class="note">A persistent corner widget showing "system status" with the current focus project at the top. Real-feeling CPU/uptime numbers tied to fake live data.</p>
+        <div class="why"><b>effort:</b> 4 hours · <b>risk:</b> can feel cluttered · <b>upside:</b> ambient ambient personality without occupying the main column.</div>
+      </div>
+    </div>
+
+    <!-- E · FZF MODAL -->
+    <div class="card">
+      <div class="stage">
+        <div class="ex-e">
+          <div class="q">rsk<span class="cur"></span></div>
+          <div class="opt sel"><span>rsk · skill registry CLI</span><span class="meta">0x01/projects/rsk</span></div>
+          <div class="opt"><span>rsk-v2 · planned</span><span class="meta">wip</span></div>
+          <div class="opt"><span>ralvaskills · personal skills</span><span class="meta">0x01/projects/ralvaskills</span></div>
+          <div class="opt"><span>"Building rsk" · writing</span><span class="meta">8 min</span></div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="head"><div class="label">E · / fuzzy finder</div><div class="pri s1">build first</div></div>
+        <p class="note">Hit <code style="font-family:var(--font-mono);">/</code> anywhere to open an fzf-style modal. Pages, projects, writing — all fuzzy-matched. Power users navigate without clicking.</p>
+        <div class="why"><b>effort:</b> 4 hours · <b>risk:</b> low · <b>upside:</b> the most genuinely useful interaction. Every engineer who finds it sends the link to a friend.</div>
+      </div>
+    </div>
+
+    <!-- F · GIT GRAPH -->
+    <div class="card">
+      <div class="stage">
+        <div class="ex-f">
+          <div class="ln"><span class="graph">* ─┐ </span><span class="msg"><span class="h">a3f1e8</span> registry caching</span><span class="date">5-10</span></div>
+          <div class="ln"><span class="graph">│ * │ </span><span class="msg"><span class="h">b1d29c</span> worktree fix</span><span class="date">5-02</span></div>
+          <div class="ln"><span class="graph">│ │ * </span><span class="msg"><span class="h">e8a01f</span> cache invalidate</span><span class="date">4-28</span></div>
+          <div class="ln"><span class="graph">│ │/  </span><span class="msg"><span class="h">7c4910</span> merge feature/cache</span><span class="date">4-22</span></div>
+          <div class="ln"><span class="graph">│/    </span><span class="msg"><span class="h">2f9b81</span> initial</span><span class="date">4-01</span></div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="head"><div class="label">F · git graph on project cards</div><div class="pri s2">solid second</div></div>
+        <p class="note">Replace "v0.3.1 · 42 stars" with a 4-row ASCII git log graph. Branches and merges visible. Reads instantly as "this is a real repo."</p>
+        <div class="why"><b>effort:</b> 3 hours (data is the work, not the visual) · <b>risk:</b> low · <b>upside:</b> visceral proof of work, far more than a star count.</div>
+      </div>
+    </div>
+
+    <!-- G · TERMINAL CURSOR -->
+    <div class="card">
+      <div class="stage">
+        <div class="ex-g">
+          Visit <a>0x01/projects</a> for case studies<span class="cursor"></span>
+          <div class="pt">cursor: block, blinks · only on the site</div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="head"><div class="label">G · block cursor everywhere</div><div class="pri s3">flavor</div></div>
+        <p class="note">Replace the mouse cursor with a blinking terminal block on the entire site. Every hover, every click — you point with a TTY cursor.</p>
+        <div class="why"><b>effort:</b> 30 min · <b>risk:</b> medium — some users find custom cursors irritating · <b>upside:</b> the single boldest UX statement available.</div>
+      </div>
+    </div>
+
+    <!-- H · RESUME IN VIM -->
+    <div class="card">
+      <div class="stage">
+        <div class="ex-h">
+          <div class="body">
+            <div class="ln"><span class="lno">1</span><span><span class="kw">name:</span> <span class="st">"Ramón Álvarez"</span></span></div>
+            <div class="ln"><span class="lno">2</span><span><span class="kw">role:</span> <span class="st">"Backend Engineer"</span></span></div>
+            <div class="ln"><span class="lno">3</span><span><span class="kw">at:</span>   <span class="st">"Automation Labs"</span></span></div>
+            <div class="ln"><span class="lno">4</span><span><span class="kw">since:</span> 2025-10</span></div>
+            <div class="ln"><span class="lno">~</span><span></span></div>
+          </div>
+          <div class="cmd-bar"><span>resume.yaml</span><span class="mode">-- NORMAL --</span><span>4,1  All</span></div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="head"><div class="label">H · résumé in vim</div><div class="pri s3">flavor</div></div>
+        <p class="note">Clicking "Résumé" opens a faux vim window — line numbers, modeline, <code style="font-family:var(--font-mono);">:w</code> exports to PDF, <code style="font-family:var(--font-mono);">:q</code> closes. The CV stays readable; the chrome is the joke.</p>
+        <div class="why"><b>effort:</b> 6 hours · <b>risk:</b> highest — the chrome can overpower the content · <b>upside:</b> unforgettable but easy to overdo.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="legend">
+    <span class="my">my recommendation:</span>
+    ship <b>A (hex nav)</b> first — it's a one-hour change that turns the existing 0xRA mark into a system. Then build <b>E (fuzzy finder)</b> as the brain — the most genuinely useful interaction here. <b>B (dmesg boot)</b> as the shareable moment.<br>
+    skip <b>G</b> and <b>H</b> until the basics are nailed; they're frosting.
+  </div>
+
+</div>
+</body></html>
