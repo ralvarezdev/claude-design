@@ -14,3 +14,18 @@ version = 1
   name = "token-economy"
   version = "1.1.0"
   source = "registry"
+
+[[skills]]
+  name = "repo-tooling-architect"
+  version = "1.6.0"
+  source = "registry"
+
+[[skills]]
+  name = "frontend-design"
+  version = ""
+  source = "official"
+
+[[skills]]
+  name = "mockup-architect"
+  version = "1.0.0"
+  source = "registry"
