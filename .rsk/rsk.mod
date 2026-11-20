@@ -4,10 +4,13 @@ pinned = ["rsk-guide", "docs-architect", "token-economy", "repo-tooling-architec
 
 [skills]
   adhd-mode = "*"
+  blast-radius-reviewer = "*"
   commit-author = "*"
   docs-architect = "*"
   frontend-design = "*"
+  guardrail-builder = "*"
   mockup-architect = "*"
   repo-tooling-architect = "*"
   rsk-guide = "*"
   token-economy = "*"
+  unslop = "*"
