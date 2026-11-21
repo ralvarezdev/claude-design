@@ -28,6 +28,74 @@ is the durable extraction — colors, type, motifs, content patterns, components
 
 ---
 
+## Flavours (modular tokens)
+
+Six independent axes, each one `data-*` attribute on `<html>` (or on any element for a scoped preview).
+Every axis has a default, so a page with no attributes is the ralvarez.dev look it always was.
+
+| Axis | Attribute | Values (first is the default) | Source |
+|---|---|---|---|
+| Palette | `data-palette` | `tokyo-night` · `teal` · `ink` · `graphite` · `zinc` | ralvarez.dev · `@ralvarez-ts/tokens` · ralvafi · ralvapass · ralvasend |
+| Mode | `data-theme` | `dark` · `light` | all |
+| Style | `data-style` | `site` · `soft` · `sharp` | ralvarez.dev · tokens `soft` · tokens `sharp` |
+| Accent | `data-accent` | none · `rose` · `sky` · `sky-lighter` | brand kit |
+| Density | `data-density` | `comfortable` · `compact` | kit, ralvapass, ralvasend |
+| Roles | `data-roles` | none · `finance` · `delivery` (space separated) | ralvafi money roles · ralvasend states |
+
+App presets (`theme-picker.js`, `?preset=` or `RalvarezTheme.preset()`): `ralvarez.dev` (tokyo-night, site),
+`kit` (teal, soft), `ralvafi` (ink, sharp, finance), `ralvapass` (graphite, sharp, compact),
+`ralvasend` (zinc, sharp, compact, delivery), `ralvadocket` (teal, sharp).
+
+```
+colors_and_type.css      entry: fonts + imports. Link this one file.
+themes.css               light-mode component polish (reads tokens only)
+base.css                 element defaults, brand mark
+tokens/foundation.css    type, spacing, motion, language colours
+tokens/palettes/*.css    surfaces, text, accent, status (dark + light)
+tokens/styles/*.css      radius, elevation, reading size, focus
+tokens/accents/*.css     brand-kit accent override
+tokens/density.css       row / control / card sizes
+tokens/roles/*.css       domain semantics
+tokens/aliases.css       legacy --bg / --ac names + derived tints (zero specificity)
+theme-picker.js          picker UI, presets, ?query overrides, window.RalvarezTheme
+```
+
+Rules that keep the layers independent:
+
+- **Roles are `--color-*`** (the `@ralvarez-ts/tokens` names). The old `--bg`, `--bg-s1..s3`, `--fg*`, `--ac`, `--ac-2`, `--ac-3`, `--ok`, `--warn`, `--danger` still work as aliases; new work uses `--color-*`.
+- **A palette owns colour, a style owns geometry.** Styles never set a colour role; palettes never set radius or shadow. Shadows derive from `--color-accent`, so they follow the palette.
+- **An accent only repaints** accent and primary roles, so it works over any palette.
+- **Scoped previews** (side-by-side palettes on one page) must put the axes they depend on on the same element, for example `data-palette="ink" data-theme="light" data-style="sharp"`. A light element without `data-style` keeps the root style's dark shadows.
+- **Add a palette:** copy a file in `tokens/palettes/`, change the selector, import it in `colors_and_type.css`, add it to `OPTIONS.palette` in `theme-picker.js`.
+- Note: `--border-strong` keeps its old meaning (a subtle emphasised hairline) as an alias of `--color-border-hi`. `--color-border-strong` is the package's >=3:1 control boundary.
+
+## Components and the registry
+
+Shared CSS lives in `components/`, one module per component, each importable alone or all through
+`components/index.css`. Modules read tokens only, so every card and page follows the active flavour.
+
+| Module | Holds |
+|---|---|
+| `preview` | card scaffolding: `body.pv`, `.pv-label`, `.pv-row`, `.pv-note` |
+| `button` · `badge` · `status` · `input` · `kbd` | controls and indicators |
+| `nav` · `tree` · `terminal` · `card` · `mesh` | structure and surfaces |
+| `swatch` (+ `swatch.js`) | colour, shadow, radius and spacing tiles; `swatch.js` shows the live resolved value |
+| `text`, `brand-mark` | global; loaded by `colors_and_type.css` |
+
+`registry.js` is the single manifest: every card and kit page is one line (`id`, `group`, `path`, `modules`, `flavours`,
+`status`, `h`). `index.html` builds the gallery from it, with one flavour picker driving every frame
+(`postMessage` to the frames; initial state through the query string).
+
+- **Add a card:** write `preview/<name>.html` (head: `colors_and_type.css`, `components/index.css`, `theme-picker.js data-ui="none"`; `<body class="pv">`), add one line to `registry.js`.
+- **Add a module:** `components/<name>.css`, import it in `components/index.css`, add it to `registry.js` `modules`.
+- **Check:** `python3 scripts/check-registry.py` fails on an unregistered page, a missing or unimported module, a ready card that does not link the system, or a hard-coded Tokyo Night colour.
+- Statuses: `ready` (tokens only), `legacy` (kit pages with inline styles, only partly flavour-aware), `pending-marks` (brand cards; the marks are being finished elsewhere).
+
+Known gaps are tracked in `docs/backlog/claude-design.md`: the `ralvarez.dev` kit pages and the products kit still carry inline
+styles and hard-coded Tokyo Night colours; the brand cards wait for the finished marks.
+
+---
+
 ## Audience & purpose
 
 - **Primary: Recruiters / clients.** Fast skim, credentials-first, low jargon, contact obvious. The homepage is optimized for this audience.
