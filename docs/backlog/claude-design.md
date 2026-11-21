@@ -26,11 +26,11 @@ in the source repos.
 
 - [ ] Rename the `ralvarez-dev-design` skill to `ralvarez-design` and describe the per-product presets in SKILL.md and README  #claude-design  P2
   review: [Landing pages estate review](../reviews/2026-11-21-landing-pages-estate-review.md)
-- [ ] Add the `magnesio` palette (ralvagym, ADR 0003), dark and light  #claude-design  P2
+- [x] Add the `magnesio` palette (ralvagym, ADR 0003), dark and light  #claude-design  P2
   review: [Landing pages estate review](../reviews/2026-11-21-landing-pages-estate-review.md)
-- [ ] Add an `edge` green palette (repuestos-edge accent `#4db98a` family), dark and light, and check text contrast  #claude-design  P2
+- [x] Add an `edge` green palette (repuestos-edge accent `#4db98a` family), dark and light, and check text contrast  #claude-design  P2
   review: [Landing pages estate review](../reviews/2026-11-21-landing-pages-estate-review.md)
-- [ ] Add the `calm` style layer that ralvafi uses beside `soft` and `sharp`  #claude-design  P2
+- [x] Add the `calm` style layer that ralvafi uses beside `soft` and `sharp`  #claude-design  P2
   review: [Landing pages estate review](../reviews/2026-11-21-landing-pages-estate-review.md)
 - [ ] Add `training` (ralvagym) and `backlog` (ralvadocket) roles if their apps carry role colours  #claude-design  P3
   review: [Landing pages estate review](../reviews/2026-11-21-landing-pages-estate-review.md)
