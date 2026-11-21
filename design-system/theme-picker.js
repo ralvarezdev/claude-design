@@ -26,9 +26,9 @@
 
   // value → label. The first entry of each axis is its default (attribute removed).
   const OPTIONS = {
-    palette: { 'tokyo-night': 'tokyo night', teal: 'teal', ink: 'ink', graphite: 'graphite', zinc: 'zinc' },
+    palette: { 'tokyo-night': 'tokyo night', teal: 'teal', ink: 'ink', graphite: 'graphite', zinc: 'zinc', magnesio: 'magnesio', edge: 'edge' },
     theme:   { dark: 'dark', light: 'light' },
-    style:   { site: 'site', soft: 'soft', sharp: 'sharp' },
+    style:   { site: 'site', soft: 'soft', sharp: 'sharp', calm: 'calm' },
     accent:  { none: 'palette', rose: 'rose', sky: 'sky', 'sky-lighter': 'sky lighter' },
     density: { comfortable: 'comfortable', compact: 'compact' },
     roles:   { none: 'none', finance: 'finance', delivery: 'delivery' },
@@ -44,6 +44,8 @@
     'ralvapass':    { palette: 'graphite',    style: 'sharp', density: 'compact',     roles: 'none' },
     'ralvasend':    { palette: 'zinc',        style: 'sharp', density: 'compact',     roles: 'delivery' },
     'ralvadocket':  { palette: 'teal',        style: 'sharp', density: 'comfortable', roles: 'none' },
+    'ralvagym':     { palette: 'magnesio',    style: 'sharp', density: 'comfortable', roles: 'none' },
+    'edge':         { palette: 'edge',        style: 'site',  density: 'comfortable', roles: 'none' },
   };
 
   const html = document.documentElement;
