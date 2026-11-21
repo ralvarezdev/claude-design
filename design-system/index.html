@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ralvarez design system — gallery</title>
+<link rel="stylesheet" href="colors_and_type.css">
+<link rel="stylesheet" href="components/index.css">
+<script src="theme-picker.js"></script>
+<script src="registry.js"></script>
+<style>
+  /* Gallery chrome only. Every card and kit comes from registry.js. */
+  body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-sans);}
+  header.top{position:sticky;top:0;z-index:var(--z-sticky);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;
+    padding:14px 28px;background:color-mix(in srgb,var(--color-bg) 85%,transparent);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--color-border);}
+  header.top h1{margin:0;font-size:15px;font-family:var(--font-mono);font-weight:600;letter-spacing:0;line-height:1;}
+  header.top h1 span{color:var(--color-faint);font-weight:500;}
+  .tabs{display:flex;flex-wrap:wrap;gap:4px;}
+  .tabs button,.chip-btn{font:inherit;font-family:var(--font-mono);font-size:11px;color:var(--color-muted);cursor:pointer;
+    background:transparent;border:1px solid var(--color-border);border-radius:var(--radius-control);padding:5px 10px;}
+  .tabs button:hover{color:var(--color-text);border-color:var(--color-border-strong);}
+  .tabs button[aria-pressed="true"]{color:var(--color-text);border-color:var(--color-accent);background:var(--color-accent-tint);}
+  .tabs button:focus-visible,#q:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px;}
+  #q{margin-left:auto;width:200px;background:var(--color-field);border:1px solid var(--color-border);border-radius:var(--radius-control);
+    padding:6px 10px;font:12px var(--font-mono);color:var(--color-text);}
+  #q::placeholder{color:var(--color-faint);}
+  main{padding:8px 28px 120px;max-width:1500px;margin:0 auto;}
+  section{margin-top:34px;}
+  section h2{margin:0;font-size:12px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:var(--tracking-eyebrow);color:var(--color-accent-2);}
+  section p.blurb{margin:4px 0 14px;font-size:13px;color:var(--color-muted);max-width:80ch;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px;}
+  .tile{display:flex;flex-direction:column;background:var(--color-card);border:1px solid var(--color-card-border);
+    border-radius:var(--radius-card);box-shadow:var(--shadow-card);overflow:hidden;}
+  .frame{position:relative;background:var(--color-bg);border-bottom:1px solid var(--color-border);overflow:hidden;}
+  .frame iframe{display:block;border:0;width:100%;background:var(--color-bg);}
+  .frame.kit iframe{width:1280px;height:800px;transform-origin:0 0;}
+  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 14px;}
+  .meta a{color:var(--color-text);font-size:13px;font-weight:600;text-decoration:none;}
+  .meta a:hover{color:var(--color-accent-hover);}
+  .meta .path{flex-basis:100%;font:10.5px var(--font-mono);color:var(--color-faint);}
+  .tag{font:10.5px var(--font-mono);padding:1px 6px;border-radius:var(--radius-chip);border:1px solid var(--color-border);color:var(--color-muted);}
+  .tag.ready{color:var(--color-success-text);border-color:color-mix(in srgb,var(--color-success) 35%,transparent);}
+  .tag.legacy{color:var(--color-warning-text);border-color:color-mix(in srgb,var(--color-warning) 35%,transparent);}
+  .tag.pending-marks{color:var(--color-faint);border-style:dashed;}
+  .tag.mod{color:var(--color-accent-3);}
+  .empty{display:none;margin:60px 0;text-align:center;font:12px var(--font-mono);color:var(--color-faint);}
+  table.mods{border-collapse:collapse;font:12px var(--font-mono);width:100%;max-width:900px;}
+  table.mods td{padding:6px 12px 6px 0;border-bottom:1px solid var(--color-border);color:var(--color-muted);vertical-align:top;}
+  table.mods td:first-child{color:var(--color-accent-3);white-space:nowrap;}
+  table.mods td:last-child{color:var(--color-faint);}
+</style>
+</head><body>
+<header class="top">
+  <h1>ralvarez <span>design system</span></h1>
+  <nav class="tabs" id="tabs" aria-label="Filter by group"></nav>
+  <input id="q" type="search" placeholder="filter cards…" aria-label="Filter cards">
+</header>
+<main id="main"></main>
+<p class="empty" id="empty">no card matches that filter</p>
+
+<script>
+(function(){
+  const R = window.DS_REGISTRY, main = document.getElementById('main'), tabs = document.getElementById('tabs');
+  const AXES = ['palette','theme','style','accent','density','roles'];
+  const qs = () => { const s = window.RalvarezTheme.get(), p = new URLSearchParams(); AXES.forEach(a => p.set(a, s[a])); p.set('picker','0'); return p.toString(); };
+  const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+  const frames = [];
+
+  // ---- tiles
+  R.groups.forEach(g => {
+    const items = R.items.filter(i => i.group === g.id);
+    if (!items.length) return;
+    const sec = el('section'); sec.dataset.group = g.id;
+    sec.append(el('h2', '', g.title), el('p', 'blurb', g.blurb));
+    const grid = el('div', 'grid');
+    items.forEach(it => {
+      const tile = el('article', 'tile'); tile.dataset.search = (it.title + ' ' + it.id + ' ' + it.modules.join(' ')).toLowerCase();
+      const fr = el('div', 'frame' + (it.type === 'kit' ? ' kit' : ''));
+      const ifr = document.createElement('iframe');
+      ifr.loading = 'lazy'; ifr.title = it.title; ifr.dataset.path = it.path; ifr.src = it.path + '?' + qs();
+      if (it.type === 'card') ifr.style.height = it.h + 'px';
+      fr.append(ifr); frames.push({ ifr, fr, it });
+      const meta = el('div', 'meta'), a = el('a', '', it.title);
+      a.href = it.path; a.target = '_blank'; a.rel = 'noopener';
+      meta.append(a, el('span', 'tag ' + it.status, it.status.replace('-', ' ')));
+      it.modules.forEach(m => meta.append(el('span', 'tag mod', m)));
+      meta.append(el('span', 'path', it.path));
+      tile.append(fr, meta); grid.append(tile);
+    });
+    sec.append(grid); main.append(sec);
+  });
+
+  // ---- module index
+  const msec = el('section'); msec.dataset.group = 'modules';
+  msec.append(el('h2', '', 'Modules'), el('p', 'blurb', 'components/*.css, each importable alone or through components/index.css. Used-by is read from the registry.'));
+  const tbl = el('table', 'mods');
+  R.modules.forEach(m => {
+    const used = R.items.filter(i => i.modules.includes(m.id)).map(i => i.id).join(', ') || '—';
+    const tr = el('tr'); tr.append(el('td', '', m.id + '.css'), el('td', '', m.summary), el('td', '', used)); tbl.append(tr);
+  });
+  msec.append(tbl); main.append(msec);
+
+  // ---- scale kit iframes to their tile
+  function fit(){ frames.forEach(({ ifr, fr, it }) => {
+    if (it.type !== 'kit') return;
+    const s = fr.clientWidth / 1280; ifr.style.transform = 'scale(' + s + ')'; fr.style.height = (800 * s) + 'px';
+  }); }
+  window.addEventListener('resize', fit); fit();
+
+  // ---- tabs + search
+  let group = 'all', query = '';
+  const apply = () => {
+    let shown = 0;
+    main.querySelectorAll('section').forEach(sec => {
+      const gmatch = group === 'all' || sec.dataset.group === group;
+      let any = 0;
+      sec.querySelectorAll('.tile').forEach(t => { const ok = !query || t.dataset.search.includes(query); t.style.display = ok ? '' : 'none'; if (ok) any++; });
+      const isMods = sec.dataset.group === 'modules';
+      sec.style.display = gmatch && (isMods ? !query : any) ? '' : 'none';
+      if (sec.style.display === '' ) shown++;
+    });
+    document.getElementById('empty').style.display = shown ? 'none' : 'block';
+    fit();
+  };
+  [['all','All']].concat(R.groups.map(g => [g.id, g.title])).concat([['modules','Modules']]).forEach(([id, label]) => {
+    const b = el('button', '', label); b.type = 'button'; b.setAttribute('aria-pressed', String(id === 'all'));
+    b.addEventListener('click', () => { group = id; tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); apply(); });
+    tabs.append(b);
+  });
+  document.getElementById('q').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); apply(); });
+
+  // ---- one picker drives every frame
+  document.addEventListener('ralvarez-theme-change', e => {
+    frames.forEach(({ ifr }) => { try { ifr.contentWindow.postMessage({ type: 'ralvarez-theme', state: e.detail }, '*'); } catch (err) {} });
+  });
+  // frames that finish loading after a change pick the state up from their query string; refresh it for later loads
+  document.addEventListener('ralvarez-theme-change', () => frames.forEach(({ ifr }) => { if (!ifr.dataset.loaded) ifr.dataset.stale = '1'; }));
+  frames.forEach(({ ifr }) => ifr.addEventListener('load', () => {
+    ifr.dataset.loaded = '1';
+    try { ifr.contentWindow.postMessage({ type: 'ralvarez-theme', state: window.RalvarezTheme.get() }, '*'); } catch (err) {}
+  }));
+})();
+</script>
+</body></html>

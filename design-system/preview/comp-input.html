@@ -3,26 +3,16 @@
 <meta charset="UTF-8">
 <title>Input field</title>
 <link rel="stylesheet" href="../colors_and_type.css">
-<style>
-  body{margin:0;padding:22px 24px;background:var(--bg);font-family:var(--font-sans);}
-  .label{font-family:var(--font-mono);font-size:10px;color:var(--fg-faint);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px;margin-top:14px;}
-  .label:first-child{margin-top:0;}
-  .row{display:flex;gap:12px;align-items:center;}
-  input{width:240px;background:rgba(0,0,0,.2);border:1px solid var(--border);border-radius:6px;padding:7px 10px 7px 30px;font-size:12.5px;font-family:var(--font-sans);color:var(--fg-muted);outline:none;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%233a3f62' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
-    background-repeat:no-repeat;background-position:9px center;}
-  input::placeholder{color:var(--fg-faint);}
-  input.focus{border-color:rgba(122,162,247,.4);color:var(--fg);}
-  .filter{width:200px;background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:5px;padding:5px 10px;font-size:12px;font-family:var(--font-mono);color:var(--fg-muted);outline:none;}
-  .filter::placeholder{color:var(--fg-faint);}
-</style></head><body>
-<div class="label">Search input — sidebar / writing page</div>
-<div class="row">
-  <input type="text" placeholder="Search writing…">
-  <input type="text" class="focus" placeholder="Search writing…" value="rsk">
+<link rel="stylesheet" href="../components/index.css">
+<script src="../theme-picker.js" data-ui="none"></script>
+</head><body class="pv">
+<div class="pv-label">Search input — sidebar / writing page</div>
+<div class="pv-row">
+  <label class="input-search"><input type="text" class="input" placeholder="Search writing…"></label>
+  <label class="input-search"><input type="text" class="input focus" placeholder="Search writing…" value="rsk"></label>
 </div>
-<div class="label">Filter input — VS Code explorer (mono, no icon)</div>
-<div class="row">
-  <input type="text" class="filter" placeholder="Filter projects…">
+<div class="pv-label">Filter input — VS Code explorer (mono, no icon)</div>
+<div class="pv-row">
+  <input type="text" class="input filter" placeholder="Filter projects…">
 </div>
 </body></html>

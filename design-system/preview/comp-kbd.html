@@ -3,29 +3,20 @@
 <meta charset="UTF-8">
 <title>Keybindings</title>
 <link rel="stylesheet" href="../colors_and_type.css">
-<style>
-  body{margin:0;padding:22px 24px;background:var(--bg);font-family:var(--font-mono);font-size:11px;color:var(--fg-faint);}
-  .label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px;}
-  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;background:rgba(11,11,22,.6);padding:8px 12px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
-  .kb{display:inline-flex;align-items:center;gap:4px;}
-  .kbd{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:16px;padding:0 5px;background:var(--bg-s3);border:1px solid var(--fg-faint);border-bottom-width:2px;border-radius:2px;font-size:10px;color:var(--fg-muted);}
-  .kbl{color:var(--fg-faint);}
-  .mode{margin-left:auto;color:var(--ac-2);}
-  .da{display:inline-flex;align-items:center;gap:5px;color:var(--fg-faint);padding:3px 10px 3px 8px;border:1px solid var(--border);border-radius:3px;font-size:11px;}
-  .da-key{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:2px;background:var(--bg-s3);border:1px solid var(--border);font-size:10px;color:var(--fg-faint);}
-  .label2{font-size:10px;text-transform:uppercase;letter-spacing:.12em;margin-top:18px;margin-bottom:10px;}
-</style></head><body>
-<div class="label">TUI keybindings bar — full strip</div>
-<div class="row">
+<link rel="stylesheet" href="../components/index.css">
+<script src="../theme-picker.js" data-ui="none"></script>
+</head><body class="pv">
+<div class="pv-label">TUI keybindings bar — full strip</div>
+<div class="kb-strip">
   <span class="kb"><span class="kbd">j</span><span class="kbd">k</span><span class="kbl">navigate</span></span>
   <span class="kb"><span class="kbd">↵</span><span class="kbl">open</span></span>
   <span class="kb"><span class="kbd">/</span><span class="kbl">filter</span></span>
   <span class="kb"><span class="kbd">tab</span><span class="kbl">focus</span></span>
   <span class="kb"><span class="kbd">?</span><span class="kbl">help</span></span>
-  <span class="mode">NORMAL</span>
+  <span class="kb-mode">NORMAL</span>
 </div>
-<div class="label2">Action chip — TUI detail panel</div>
-<div style="display:flex;gap:10px;">
+<div class="pv-label pv-label-2">Action chip — TUI detail panel</div>
+<div class="pv-row" style="gap:10px;">
   <div class="da"><span class="da-key">r</span> readme</div>
   <div class="da"><span class="da-key">c</span> case study</div>
   <div class="da"><span class="da-key">g</span> github</div>

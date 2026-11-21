@@ -1,31 +1,40 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8">
-<title>Color · Accents & Status</title>
+<title>Color · Accents and status</title>
 <link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components/index.css">
+<script src="../components/swatch.js" defer></script>
+<script src="../theme-picker.js" data-ui="none"></script>
 <style>
-  body{margin:0;padding:18px 22px;background:var(--bg);}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
-  .sw{aspect-ratio:2.6/1;border-radius:8px;border:1px solid rgba(255,255,255,.06);padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;}
-  .sw .name{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;opacity:.9;color:#04050d;}
-  .sw .hex{font-family:var(--font-mono);font-size:11px;color:#04050d;}
-  .label{font-family:var(--font-mono);font-size:10px;color:var(--fg-faint);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px;}
-  .group{margin-bottom:14px;}
-</style></head><body>
-<div class="group">
-  <div class="label">Accents — blue · purple · cyan</div>
-  <div class="grid">
-    <div class="sw" style="background:#7aa2f7;"><span class="name">ac · links + cta</span><span class="hex">#7aa2f7</span></div>
-    <div class="sw" style="background:#bb9af7;"><span class="name">ac-2 · eyebrows</span><span class="hex">#bb9af7</span></div>
-    <div class="sw" style="background:#7dcfff;"><span class="name">ac-3 · code/mono</span><span class="hex">#7dcfff</span></div>
+  body.pv{padding:14px 22px 6px;}
+  .sw-group{margin-bottom:10px;}
+  .sw-tile{aspect-ratio:3.6/1;}
+</style>
+</head><body class="pv">
+<div class="sw-group">
+  <div class="pv-label">Accent · links, focus and CTA</div>
+  <div class="sw-grid" style="--cols:4">
+    <div class="sw-tile sw-ink-bg" style="--sw:var(--color-accent)"><span class="sw-name">--color-accent</span><span class="sw-hex" data-token="--color-accent"></span></div>
+    <div class="sw-tile sw-ink-bg" style="--sw:var(--color-accent-text)"><span class="sw-name">--color-accent-text</span><span class="sw-hex" data-token="--color-accent-text"></span></div>
+    <div class="sw-tile sw-ink-bg" style="--sw:var(--color-accent-hover)"><span class="sw-name">--color-accent-hover</span><span class="sw-hex" data-token="--color-accent-hover"></span></div>
+    <div class="sw-tile sw-ink-on-accent" style="--sw:var(--color-accent-solid)"><span class="sw-name">--color-accent-solid</span><span class="sw-hex" data-token="--color-accent-solid"></span></div>
   </div>
 </div>
-<div class="group">
-  <div class="label">Status — ok · warn · danger</div>
-  <div class="grid">
-    <div class="sw" style="background:#9ece6a;"><span class="name">ok · active</span><span class="hex">#9ece6a</span></div>
-    <div class="sw" style="background:#e0af68;"><span class="name">warn · wip / version</span><span class="hex">#e0af68</span></div>
-    <div class="sw" style="background:#f7768e;"><span class="name">danger · archived</span><span class="hex">#f7768e</span></div>
+<div class="sw-group">
+  <div class="pv-label">Secondary accents · eyebrows, code, primary</div>
+  <div class="sw-grid" style="--cols:3">
+    <div class="sw-tile sw-ink-bg" style="--sw:var(--color-accent-2)"><span class="sw-name">--color-accent-2</span><span class="sw-hex" data-token="--color-accent-2"></span></div>
+    <div class="sw-tile sw-ink-bg" style="--sw:var(--color-accent-3)"><span class="sw-name">--color-accent-3</span><span class="sw-hex" data-token="--color-accent-3"></span></div>
+    <div class="sw-tile sw-ink-bg" style="--sw:var(--color-primary)"><span class="sw-name">--color-primary</span><span class="sw-hex" data-token="--color-primary"></span></div>
+  </div>
+</div>
+<div class="sw-group">
+  <div class="pv-label">Status · success, warning, danger</div>
+  <div class="sw-grid" style="--cols:3">
+    <div class="sw-tile sw-ink-bg" style="--sw:var(--color-success)"><span class="sw-name">--color-success</span><span class="sw-hex" data-token="--color-success"></span></div>
+    <div class="sw-tile sw-ink-bg" style="--sw:var(--color-warning)"><span class="sw-name">--color-warning</span><span class="sw-hex" data-token="--color-warning"></span></div>
+    <div class="sw-tile sw-ink-bg" style="--sw:var(--color-danger)"><span class="sw-name">--color-danger</span><span class="sw-hex" data-token="--color-danger"></span></div>
   </div>
 </div>
 </body></html>

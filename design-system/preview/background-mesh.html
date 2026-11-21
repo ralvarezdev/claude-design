@@ -3,26 +3,14 @@
 <meta charset="UTF-8">
 <title>Mesh gradient background</title>
 <link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components/index.css">
+<script src="../theme-picker.js" data-ui="none"></script>
 <style>
-  body{margin:0;padding:0;background:var(--bg);overflow:hidden;height:240px;position:relative;}
-  .mesh{position:absolute;inset:0;
-    background:
-      radial-gradient(ellipse 90% 70% at 50% -10%, rgba(122,162,247,.18) 0%, transparent 55%),
-      radial-gradient(ellipse 60% 50% at 85% 30%,  rgba(187,154,247,.12) 0%, transparent 45%),
-      radial-gradient(ellipse 50% 60% at 10% 60%,  rgba(125,207,255,.08) 0%, transparent 50%),
-      radial-gradient(ellipse 80% 40% at 50% 110%, rgba(122,162,247,.1)  0%, transparent 50%);
-  }
-  .mesh::after{content:'';position:absolute;inset:0;
-    background-image:
-      linear-gradient(rgba(122,162,247,.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(122,162,247,.03) 1px, transparent 1px);
-    background-size:80px 80px;
-    mask-image:radial-gradient(ellipse 90% 70% at 50% 30%, black 10%, transparent 80%);
-  }
-  .label{position:absolute;top:14px;left:18px;font-family:var(--font-mono);font-size:10px;color:var(--fg-faint);text-transform:uppercase;letter-spacing:.12em;z-index:2;}
-  .sub{position:absolute;bottom:14px;left:18px;font-family:var(--font-mono);font-size:11px;color:var(--fg-muted);max-width:75%;line-height:1.5;z-index:2;}
-</style></head><body>
+  body.pv{overflow:hidden;height:240px;position:relative;}
+  .pv-label{position:absolute;top:14px;left:18px;margin:0;z-index:2;}
+  .sub{position:absolute;bottom:14px;left:18px;font-family:var(--font-mono);font-size:11px;color:var(--color-muted);max-width:75%;line-height:1.5;z-index:2;}
+</style></head><body class="pv pv-flush">
 <div class="mesh"></div>
-<div class="label">Mesh gradient — landing / sidebar pages</div>
+<div class="pv-label">Mesh gradient — landing / sidebar pages</div>
 <div class="sub">4 radial gradients in accent colors at corners · 80 px grid masked to center · always under everything · 8–18 % alpha</div>
 </body></html>

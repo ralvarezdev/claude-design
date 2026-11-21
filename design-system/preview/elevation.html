@@ -1,37 +1,51 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8">
-<title>Elevation & shadows</title>
+<title>Elevation and shadows</title>
 <link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components/index.css">
+<script src="../components/swatch.js" defer></script>
+<script src="../theme-picker.js" data-ui="none"></script>
 <style>
-  body{margin:0;padding:24px;background:var(--bg);font-family:var(--font-mono);font-size:10px;color:var(--fg-faint);}
-  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
-  .item{display:flex;flex-direction:column;align-items:center;gap:8px;}
-  .box{width:90px;height:60px;background:var(--bg-s1);border:1px solid var(--border);border-radius:10px;}
-  .glow{background:rgba(122,162,247,.1);border-color:rgba(122,162,247,.25);}
-  .label{font-size:10px;text-transform:uppercase;letter-spacing:.08em;text-align:center;}
-  .sub{font-size:9px;color:var(--fg-faint);text-align:center;line-height:1.4;max-width:110px;}
-</style></head><body>
-<div class="grid">
-  <div class="item">
-    <div class="box" style="box-shadow:0 16px 48px rgba(0,0,0,.5);"></div>
-    <div class="label" style="color:var(--fg-muted);">card</div>
-    <div class="sub">0 16 48 / 50%</div>
+  body.pv{padding:18px 24px 6px;}
+</style>
+</head><body class="pv">
+<div class="sw-elev-grid">
+  <div class="sw-elev">
+    <div class="sw-elev-box" style="box-shadow:var(--shadow-card);"></div>
+    <div class="sw-elev-name">card</div>
+    <div class="sw-elev-sub">--shadow-card</div>
+    <div class="sw-elev-sub" data-token-raw="--shadow-card"></div>
   </div>
-  <div class="item">
-    <div class="box" style="box-shadow:0 20px 60px rgba(0,0,0,.5);transform:translateY(-3px);"></div>
-    <div class="label" style="color:var(--fg-muted);">card · hover</div>
-    <div class="sub">0 20 60 / 50%<br>translateY(−3)</div>
+  <div class="sw-elev">
+    <div class="sw-elev-box is-lift" style="box-shadow:var(--shadow-card-hi);"></div>
+    <div class="sw-elev-name">card · hover</div>
+    <div class="sw-elev-sub">--shadow-card-hi</div>
+    <div class="sw-elev-sub" data-token-raw="--shadow-card-hi"></div>
   </div>
-  <div class="item">
-    <div class="box glow" style="box-shadow:0 0 0 1px rgba(122,162,247,.3),0 8px 32px rgba(122,162,247,.25);"></div>
-    <div class="label" style="color:var(--ac);">cta · glow</div>
-    <div class="sub">double-layer<br>halo + drop</div>
+  <div class="sw-elev">
+    <div class="sw-elev-box" style="box-shadow:var(--shadow-panel);"></div>
+    <div class="sw-elev-name">panel</div>
+    <div class="sw-elev-sub">--shadow-panel</div>
+    <div class="sw-elev-sub" data-token-raw="--shadow-panel"></div>
   </div>
-  <div class="item">
-    <div class="box" style="background:rgba(8,11,24,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 32px 80px rgba(0,0,0,.7),0 0 80px rgba(122,162,247,.04);"></div>
-    <div class="label" style="color:var(--fg-muted);">terminal window</div>
-    <div class="sub">inset hi-light +<br>deep drop + ac ambient</div>
+  <div class="sw-elev">
+    <div class="sw-elev-box is-glow" style="box-shadow:var(--shadow-cta);"></div>
+    <div class="sw-elev-name">cta · halo</div>
+    <div class="sw-elev-sub">--shadow-cta</div>
+    <div class="sw-elev-sub" data-token-raw="--shadow-cta"></div>
+  </div>
+  <div class="sw-elev">
+    <div class="sw-elev-box is-glow" style="box-shadow:var(--shadow-glow);"></div>
+    <div class="sw-elev-name">glow</div>
+    <div class="sw-elev-sub">--shadow-glow</div>
+    <div class="sw-elev-sub" data-token-raw="--shadow-glow"></div>
+  </div>
+  <div class="sw-elev">
+    <div class="sw-elev-box is-term" style="box-shadow:var(--shadow-term);"></div>
+    <div class="sw-elev-name">terminal window</div>
+    <div class="sw-elev-sub">--shadow-term</div>
+    <div class="sw-elev-sub" data-token-raw="--shadow-term"></div>
   </div>
 </div>
 </body></html>

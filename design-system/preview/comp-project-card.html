@@ -3,24 +3,9 @@
 <meta charset="UTF-8">
 <title>Project card</title>
 <link rel="stylesheet" href="../colors_and_type.css">
-<style>
-  body{margin:0;padding:22px 24px;background:var(--bg);font-family:var(--font-sans);}
-  .pcard{position:relative;overflow:hidden;background:rgba(12,16,32,.5);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:24px 22px;max-width:340px;}
-  .pcard::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08) 50%,transparent);}
-  .pcard::after{content:'';position:absolute;width:180px;height:180px;border-radius:50%;top:-50px;right:-50px;background:var(--ac);opacity:.07;pointer-events:none;}
-  .pc-name{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px;color:var(--fg);}
-  .pc-tags{display:flex;gap:6px;margin-bottom:14px;}
-  .tag{font-family:var(--font-mono);font-size:11px;padding:2px 8px;border-radius:4px;border:1px solid;}
-  .tblue{color:var(--ac-3);border-color:rgba(125,207,255,.2);background:rgba(125,207,255,.06);}
-  .torange{color:var(--warn);border-color:rgba(224,175,104,.25);background:rgba(224,175,104,.06);}
-  .pc-desc{color:var(--fg-muted);font-size:14px;line-height:1.6;margin-bottom:18px;}
-  .pc-stats{display:flex;gap:18px;margin-bottom:18px;}
-  .pc-stat{font-family:var(--font-mono);font-size:12px;}
-  .pc-stat-label{color:var(--fg-faint);}
-  .pc-stat-val{color:var(--fg-muted);margin-left:4px;}
-  .pc-stat-val.ok{color:var(--ok);}
-  .pc-link{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:600;color:var(--ac);text-decoration:none;}
-</style></head><body>
+<link rel="stylesheet" href="../components/index.css">
+<script src="../theme-picker.js" data-ui="none"></script>
+</head><body class="pv">
 <div class="pcard">
   <div class="pc-name">rsk</div>
   <div class="pc-tags"><span class="tag tblue">Go</span><span class="tag tblue">CLI</span><span class="tag torange">v0.3.1</span></div>

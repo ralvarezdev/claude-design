@@ -3,28 +3,33 @@
 <meta charset="UTF-8">
 <title>Type · Body</title>
 <link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components/index.css">
+<script src="../components/swatch.js" defer></script>
+<script src="../theme-picker.js" data-ui="none"></script>
 <style>
-  body{margin:0;padding:18px 24px;background:var(--bg);}
-  .stack{display:flex;flex-direction:column;gap:10px;}
-  .stack > div{padding:6px 0;border-bottom:1px solid var(--border);}
-  .stack > div:last-child{border-bottom:none;}
-  .meta{font-family:var(--font-mono);font-size:10px;color:var(--fg-faint);margin-top:4px;}
-  .lede{font-family:var(--font-sans);font-size:17px;color:var(--fg-muted);line-height:1.7;}
-  .body{font-family:var(--font-sans);font-size:15px;color:var(--fg-muted);line-height:1.7;}
-  .body strong{color:var(--fg);font-weight:600;}
-</style></head><body>
-<div class="stack">
+  body.pv{padding:18px 24px;}
+  .tb-stack{display:flex;flex-direction:column;gap:10px;}
+  .tb-stack > div{padding:6px 0;border-bottom:1px solid var(--color-border);}
+  .tb-stack > div:last-child{border-bottom:none;}
+  .tb-meta{font-family:var(--font-mono);font-size:10px;color:var(--color-faint);margin-top:4px;}
+  .tb-lede,.tb-body{font-family:var(--font-sans);color:var(--color-muted);line-height:var(--lh-body);margin:1em 0;}
+  .tb-lede{font-size:var(--fs-body-lg);}
+  .tb-body{font-size:var(--fs-body);}
+  .tb-lede strong,.tb-body strong{color:var(--color-text);font-weight:600;}
+</style>
+</head><body class="pv">
+<div class="tb-stack">
   <div>
     <span class="eyebrow">Featured projects</span>
-    <div class="meta">JetBrains Mono 700 · 10.5px · uppercase · tracking .12em · purple</div>
+    <div class="tb-meta">JetBrains Mono 700 · 10.5px · uppercase · tracking .12em · --color-accent-2</div>
   </div>
   <div>
-    <p class="lede">Backend developer building <strong>CLI tools</strong> and <strong>developer tooling</strong>. Currently shipping <span class="inline-mono">rsk</span>.</p>
-    <div class="meta">Inter 400 · 17px lede · strong = fg primary · inline-mono = ac-3 chip</div>
+    <p class="tb-lede">Backend developer building <strong>CLI tools</strong> and <strong>developer tooling</strong>. Currently shipping <span class="inline-mono">rsk</span>.</p>
+    <div class="tb-meta">Inter 400 · 17px lede · strong = --color-text · inline-mono = --color-accent-3 chip</div>
   </div>
   <div>
-    <p class="body">A skill registry CLI for Claude Code. Cache, version, and share reusable AI skills across machines.</p>
-    <div class="meta">Inter 400 · 15px body · color = fg-muted · max-width 70ch</div>
+    <p class="tb-body">A skill registry CLI for Claude Code. Cache, version, and share reusable AI skills across machines.</p>
+    <div class="tb-meta">Inter 400 · 15px body · color = --color-muted · max-width 70ch</div>
   </div>
 </div>
 </body></html>

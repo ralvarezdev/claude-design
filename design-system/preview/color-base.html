@@ -1,32 +1,40 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8">
-<title>Color · Tokyo Night base</title>
+<title>Color · Base surfaces and text</title>
 <link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components/index.css">
+<script src="../components/swatch.js" defer></script>
+<script src="../theme-picker.js" data-ui="none"></script>
 <style>
-  body{margin:0;padding:18px 22px;background:var(--bg);}
-  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
-  .sw{aspect-ratio:2.6/1;border-radius:8px;border:1px solid rgba(255,255,255,.04);padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;}
-  .sw .name{font-family:var(--font-mono);font-size:10px;color:var(--fg-muted);text-transform:uppercase;letter-spacing:.06em;opacity:.7;}
-  .sw .hex{font-family:var(--font-mono);font-size:11px;}
-  .label{font-family:var(--font-mono);font-size:10px;color:var(--fg-faint);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px;}
-  .group{margin-bottom:14px;}
-</style></head><body>
-<div class="group">
-  <div class="label">Backgrounds — page → elev 3</div>
-  <div class="grid">
-    <div class="sw" style="background:#04050d;"><span class="name">bg</span><span class="hex" style="color:#8892c8;">#04050d</span></div>
-    <div class="sw" style="background:#080b18;"><span class="name">bg-s1</span><span class="hex" style="color:#8892c8;">#080b18</span></div>
-    <div class="sw" style="background:#0c1020;"><span class="name">bg-s2</span><span class="hex" style="color:#8892c8;">#0c1020</span></div>
-    <div class="sw" style="background:#14182a;"><span class="name">bg-s3</span><span class="hex" style="color:#8892c8;">#14182a</span></div>
+  body.pv{padding:14px 22px 6px;}
+  .sw-group{margin-bottom:10px;}
+  .sw-tile{aspect-ratio:3.6/1;}
+</style>
+</head><body class="pv">
+<div class="sw-group">
+  <div class="pv-label">Backgrounds · page to elevated</div>
+  <div class="sw-grid" style="--cols:4">
+    <div class="sw-tile" style="--sw:var(--color-bg)"><span class="sw-name">--color-bg</span><span class="sw-hex" data-token="--color-bg"></span></div>
+    <div class="sw-tile" style="--sw:var(--color-card)"><span class="sw-name">--color-card</span><span class="sw-hex" data-token="--color-card"></span></div>
+    <div class="sw-tile" style="--sw:var(--color-surface)"><span class="sw-name">--color-surface</span><span class="sw-hex" data-token="--color-surface"></span></div>
+    <div class="sw-tile" style="--sw:var(--color-elevated)"><span class="sw-name">--color-elevated</span><span class="sw-hex" data-token="--color-elevated"></span></div>
   </div>
 </div>
-<div class="group">
-  <div class="label">Foreground — primary · muted · faint</div>
-  <div class="grid" style="grid-template-columns:repeat(3,1fr);">
-    <div class="sw" style="background:#dce6ff;"><span class="name" style="color:#04050d;">fg</span><span class="hex" style="color:#04050d;">#dce6ff</span></div>
-    <div class="sw" style="background:#8892c8;"><span class="name" style="color:#04050d;">fg-muted</span><span class="hex" style="color:#04050d;">#8892c8</span></div>
-    <div class="sw" style="background:#3a3f62;"><span class="name" style="color:#dce6ff;">fg-faint</span><span class="hex" style="color:#dce6ff;">#3a3f62</span></div>
+<div class="sw-group">
+  <div class="pv-label">Borders · border · hi · strong</div>
+  <div class="sw-grid" style="--cols:3">
+    <div class="sw-tile sw-line" style="--sw:var(--color-border)"><span class="sw-name">--color-border</span><span class="sw-hex" data-token="--color-border"></span></div>
+    <div class="sw-tile sw-line" style="--sw:var(--color-border-hi)"><span class="sw-name">--color-border-hi</span><span class="sw-hex" data-token="--color-border-hi"></span></div>
+    <div class="sw-tile sw-line" style="--sw:var(--color-border-strong)"><span class="sw-name">--color-border-strong</span><span class="sw-hex" data-token="--color-border-strong"></span></div>
+  </div>
+</div>
+<div class="sw-group">
+  <div class="pv-label">Foreground · text · muted · faint</div>
+  <div class="sw-grid" style="--cols:3">
+    <div class="sw-tile sw-ink-bg" style="--sw:var(--color-text)"><span class="sw-name">--color-text</span><span class="sw-hex" data-token="--color-text"></span></div>
+    <div class="sw-tile sw-ink-bg" style="--sw:var(--color-muted)"><span class="sw-name">--color-muted</span><span class="sw-hex" data-token="--color-muted"></span></div>
+    <div class="sw-tile sw-ink-text" style="--sw:var(--color-faint)"><span class="sw-name">--color-faint</span><span class="sw-hex" data-token="--color-faint"></span></div>
   </div>
 </div>
 </body></html>

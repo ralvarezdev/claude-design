@@ -3,20 +3,27 @@
 <meta charset="UTF-8">
 <title>Type · Mono uses</title>
 <link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components/index.css">
+<script src="../components/swatch.js" defer></script>
+<script src="../theme-picker.js" data-ui="none"></script>
 <style>
-  body{margin:0;padding:18px 24px;background:var(--bg);font-family:var(--font-mono);font-size:13px;color:var(--fg-muted);line-height:1.85;}
-  .row{display:flex;align-items:center;gap:14px;padding:5px 0;border-bottom:1px solid var(--border);}
-  .row:last-child{border-bottom:none;}
-  .label{font-size:9px;color:var(--fg-faint);text-transform:uppercase;letter-spacing:.1em;min-width:120px;}
-  .ps{color:var(--ac-2);}
-  .git{color:var(--ok);}
-  .cmd{color:var(--fg);}
-  .ver{font-size:11px;padding:1px 6px;border-radius:3px;background:var(--tint-warn);color:var(--warn);border:1px solid rgba(224,175,104,.2);}
-  .repo{color:var(--ac-3);}
-  .kbd{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;background:var(--bg-s3);border:1px solid var(--fg-faint);border-bottom-width:2px;border-radius:3px;font-size:10px;color:var(--fg-muted);}
-</style></head><body>
-<div class="row"><span class="label">prompt</span><span class="ps">~/ralvarez.dev</span><span class="git">(main)</span><span style="color:var(--fg-faint);">$</span><span class="cmd">whoami</span></div>
-<div class="row"><span class="label">timestamp</span><span style="color:var(--fg-faint);">2026-05-22</span><span class="repo">rsk</span><span class="ver">v0.3.1</span></div>
-<div class="row"><span class="label">inline mono</span><span style="font-family:var(--font-sans);font-size:14px;">shipping <span class="inline-mono">rsk</span> for Claude Code</span></div>
-<div class="row"><span class="label">kbd / keys</span><span class="kbd">j</span><span class="kbd">k</span><span style="font-size:11px;color:var(--fg-faint);">navigate</span><span class="kbd">↵</span><span style="font-size:11px;color:var(--fg-faint);">open</span></div>
+  body.pv{padding:18px 24px;font-family:var(--font-mono);font-size:13px;color:var(--color-muted);line-height:var(--lh-mono);}
+  .tm-row{display:flex;align-items:center;gap:14px;padding:5px 0;border-bottom:1px solid var(--color-border);}
+  .tm-row:last-child{border-bottom:none;}
+  .tm-label{font-size:9px;color:var(--color-faint);text-transform:uppercase;letter-spacing:.1em;min-width:120px;}
+  .tm-ps{color:var(--color-accent-2);}
+  .tm-git{color:var(--color-success);}
+  .tm-cmd{color:var(--color-text);}
+  .tm-faint{color:var(--color-faint);}
+  .tm-hint{font-size:11px;color:var(--color-faint);}
+  .tm-sans{font-family:var(--font-sans);font-size:14px;}
+  .tm-repo{color:var(--color-accent-3);}
+  .tm-ver{font-size:11px;padding:1px 6px;border-radius:var(--radius-xs);background:var(--tint-warn);color:var(--color-warning);border:1px solid color-mix(in srgb,var(--color-warning) 20%,transparent);}
+  .tm-kbd{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;background:var(--color-elevated);border:1px solid var(--color-faint);border-bottom-width:2px;border-radius:var(--radius-xs);font-size:10px;color:var(--color-muted);}
+</style>
+</head><body class="pv">
+<div class="tm-row"><span class="tm-label">prompt</span><span class="tm-ps">~/ralvarez.dev</span><span class="tm-git">(main)</span><span class="tm-faint">$</span><span class="tm-cmd">whoami</span></div>
+<div class="tm-row"><span class="tm-label">timestamp</span><span class="tm-faint">2026-05-22</span><span class="tm-repo">rsk</span><span class="tm-ver">v0.3.1</span></div>
+<div class="tm-row"><span class="tm-label">inline mono</span><span class="tm-sans">shipping <span class="inline-mono">rsk</span> for Claude Code</span></div>
+<div class="tm-row"><span class="tm-label">kbd / keys</span><span class="tm-kbd">j</span><span class="tm-kbd">k</span><span class="tm-hint">navigate</span><span class="tm-kbd">↵</span><span class="tm-hint">open</span></div>
 </body></html>
