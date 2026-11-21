@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<title>Style · Calm (ralvafi)</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components/index.css">
+<script src="../components/swatch.js" defer></script>
+<script src="../theme-picker.js" data-ui="none"></script>
+<style>
+  body.pv{padding:14px 22px 6px;}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .pair > div{padding:12px;background:var(--color-bg);color:var(--color-text);border:1px solid var(--color-border);}
+  .sw-group{margin-bottom:8px;}
+  .sw-tile{aspect-ratio:3.6/1;}
+</style>
+</head><body class="pv">
+<div class="pair">
+<div data-style="calm">
+  <div class="pv-label">calm · radius and elevation</div>
+  <div class="sw-grid" style="--cols:3">
+    <div class="sw-tile sw-line" style="--sw:var(--color-card);border-radius:var(--radius-card)"><span class="sw-name">--radius-card</span><span class="sw-hex" data-token="--radius-card"></span></div>
+    <div class="sw-tile sw-line" style="--sw:var(--color-card);border-radius:var(--radius-control)"><span class="sw-name">--radius-control</span><span class="sw-hex" data-token="--radius-control"></span></div>
+    <div class="sw-tile sw-line" style="--sw:var(--color-card);border-radius:var(--radius-chip)"><span class="sw-name">--radius-chip</span><span class="sw-hex" data-token="--radius-chip"></span></div>
+  </div>
+</div>
+<div data-style="soft">
+  <div class="pv-label">soft (reference) · same values</div>
+  <div class="sw-grid" style="--cols:3">
+    <div class="sw-tile sw-line" style="--sw:var(--color-card);border-radius:var(--radius-card)"><span class="sw-name">--radius-card</span><span class="sw-hex" data-token="--radius-card"></span></div>
+    <div class="sw-tile sw-line" style="--sw:var(--color-card);border-radius:var(--radius-control)"><span class="sw-name">--radius-control</span><span class="sw-hex" data-token="--radius-control"></span></div>
+    <div class="sw-tile sw-line" style="--sw:var(--color-card);border-radius:var(--radius-chip)"><span class="sw-name">--radius-chip</span><span class="sw-hex" data-token="--radius-chip"></span></div>
+  </div>
+</div>
+</div>
+</body></html>
