@@ -5,9 +5,9 @@
    polish) and pick a flavour with attributes on <html>. Every axis
    is independent; each has a default so no attribute is required.
 
-     data-palette  tokyo-night (default) | teal | ink | graphite | zinc
+     data-palette  tokyo-night (default) | teal | ink | graphite | zinc | magnesio | edge
      data-theme    dark (default) | light
-     data-style    site (default) | soft | sharp
+     data-style    site (default) | soft | sharp | calm
      data-accent   (none) | rose | sky | sky-lighter
      data-density  comfortable (default) | compact
      data-roles    (none) | finance | delivery   (space separated)
@@ -40,10 +40,13 @@
 @import url('tokens/palettes/ink.css');
 @import url('tokens/palettes/graphite.css');
 @import url('tokens/palettes/zinc.css');
+@import url('tokens/palettes/magnesio.css');
+@import url('tokens/palettes/edge.css');
 
 @import url('tokens/styles/site.css');
 @import url('tokens/styles/soft.css');
 @import url('tokens/styles/sharp.css');
+@import url('tokens/styles/calm.css');
 
 @import url('tokens/accents/accents.css');
 @import url('tokens/density.css');

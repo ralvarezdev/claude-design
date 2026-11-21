@@ -1,0 +1,78 @@
+/* ============================================================
+   Palette: magnesio — ralvagym (ADR 0003). Olive-black surfaces, lime
+   accent (#c5f03a dark, #507200 light), coral record colour kept in
+   the app's own roles, not here. Status from the ralvagym tokens.
+   Source: ralvagym site/src/styles/tokens.css (the :root[data-style=
+   'sharp'] Magnesio overrides, light and dark).
+   Derived, not in the source (review in the backlog): --color-accent-tint,
+   --color-field, --color-elevated, --color-faint, --color-accent-hover
+   light, --color-accent-2, --color-status base colours, --color-overlay.
+   data-palette="magnesio"; light with data-theme="light".
+   ============================================================ */
+
+[data-palette="magnesio"]{
+  color-scheme: dark;
+
+  --color-bg:        #0d0f0b;
+  --color-surface:   #13160f;
+  --color-card:      #191d14;
+  --color-elevated:  #191d14;
+  --color-field:     #13160f;
+  --color-border:    #272c1f;
+  --color-card-border: #272c1f;
+  --color-border-strong: #6f7960;
+
+  --color-text:   #eff3e6;
+  --color-muted:  #9aa28b;
+  --color-faint:  #828b73;
+
+  --color-accent:       #c5f03a;
+  --color-accent-text:  #c5f03a;
+  --color-accent-hover: #d2f365;
+  --color-accent-tint:  #232a11;
+  --color-accent-solid: #c5f03a;
+  --color-on-accent:    #07090c;
+  --color-primary:      #c5f03a;
+  --color-on-primary:   #07090c;
+  --color-accent-2:     var(--color-muted);
+  --color-accent-3:     #c5f03a;
+
+  --color-success: #4fd9a0;  --color-success-text: #4fd9a0;
+  --color-warning: #f0c040;  --color-warning-text: #f0c040;
+  --color-danger:  #ff7b6b;  --color-danger-text:  #ff7b6b;
+  --color-overlay: rgba(0,0,0,.7);
+
+  --gradient-display: linear-gradient(160deg, var(--color-text), var(--color-muted));
+}
+
+[data-palette="magnesio"][data-theme="light"]{
+  color-scheme: light;
+
+  --color-bg:        #f6f7f0;
+  --color-surface:   #eaecdf;
+  --color-card:      #ffffff;
+  --color-elevated:  #ffffff;
+  --color-field:     #ffffff;
+  --color-border:    #d9dccb;
+  --color-card-border: #d9dccb;
+  --color-border-strong: #6b715c;
+
+  --color-text:   #14170d;
+  --color-muted:  #545a46;
+  --color-faint:  #6b715c;
+
+  --color-accent:       #507200;
+  --color-accent-text:  #507200;
+  --color-accent-hover: #425d00;
+  --color-accent-tint:  #eaeee0;
+  --color-accent-solid: #507200;
+  --color-on-accent:    #ffffff;
+  --color-primary:      #14170d;
+  --color-on-primary:   #ffffff;
+  --color-accent-3:     #507200;
+
+  --color-success: #1a6a45;  --color-success-text: #1a6a45;
+  --color-warning: #7a5a00;  --color-warning-text: #7a5a00;
+  --color-danger:  #b3261e;  --color-danger-text:  #b3261e;
+  --color-overlay: rgba(20,23,13,.45);
+}

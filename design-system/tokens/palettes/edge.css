@@ -1,0 +1,76 @@
+/* ============================================================
+   Palette: edge — repuestos-edge. Deep green surfaces, green accent
+   (#4db98a family dark, #14573a light). Status and the info/accent2
+   tones from the app's direction-A sheet.
+   Source: repuestos-edge-insiders web/src/styles/app-tokens.css (the
+   @theme static dark block and the :root[data-theme="light"] block).
+   Derived, not in the source (review in the backlog): --color-accent-3
+   (taken from the info tone), --color-overlay light.
+   data-palette="edge"; light with data-theme="light".
+   ============================================================ */
+
+[data-palette="edge"]{
+  color-scheme: dark;
+
+  --color-bg:        #0b1612;
+  --color-surface:   #12211a;
+  --color-card:      #12211a;
+  --color-elevated:  #16251d;
+  --color-field:     #0b1612;
+  --color-border:    #22382d;
+  --color-card-border: #22382d;
+  --color-border-strong: #2e4a3c;
+
+  --color-text:   #e6f0ea;
+  --color-muted:  #9fb5a9;
+  --color-faint:  #7f9488;
+
+  --color-accent:       #4db98a;
+  --color-accent-text:  #6ccfa2;
+  --color-accent-hover: #6ccfa2;
+  --color-accent-tint:  #172a21;
+  --color-accent-solid: #3fa374;
+  --color-on-accent:    #05200f;
+  --color-primary:      #4db98a;
+  --color-on-primary:   #05200f;
+  --color-accent-2:     #b6aef2;
+  --color-accent-3:     #8dbdf7;
+
+  --color-success: #6fddb6;  --color-success-text: #6fddb6;
+  --color-warning: #f0b545;  --color-warning-text: #f0b545;
+  --color-danger:  #f59a92;  --color-danger-text:  #f59a92;
+  --color-overlay: rgb(0 0 0 / 0.6);
+}
+
+[data-palette="edge"][data-theme="light"]{
+  color-scheme: light;
+
+  --color-bg:        #f4f8f5;
+  --color-surface:   #ffffff;
+  --color-card:      #ffffff;
+  --color-elevated:  #f8fbf9;
+  --color-field:     #ffffff;
+  --color-border:    #d9e3dd;
+  --color-card-border: #d9e3dd;
+  --color-border-strong: #cbd8d0;
+
+  --color-text:   #0e1f17;
+  --color-muted:  #55655c;
+  --color-faint:  #5f6f66;
+
+  --color-accent:       #14573a;
+  --color-accent-text:  #14573a;
+  --color-accent-hover: #0e3f29;
+  --color-accent-tint:  #eef6f1;
+  --color-accent-solid: #14573a;
+  --color-on-accent:    #ffffff;
+  --color-primary:      #14573a;
+  --color-on-primary:   #ffffff;
+  --color-accent-2:     #4b3fa6;
+  --color-accent-3:     #1b4f9c;
+
+  --color-success: #0f6034;  --color-success-text: #0f6034;
+  --color-warning: #7a4700;  --color-warning-text: #7a4700;
+  --color-danger:  #a12520;  --color-danger-text:  #a12520;
+  --color-overlay: rgb(11 42 30 / 0.4);
+}
