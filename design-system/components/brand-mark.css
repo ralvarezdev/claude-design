@@ -1,0 +1,45 @@
+/* ============================================================
+   Brand mark — the canonical 0xRA · ralvarez.dev lockup.
+   Inline; reads as a hex memory address ("pointer to ramón").
+   Use everywhere a logo would go.
+
+   Usage:
+     <span class="brand-mark">
+       <span class="bm-0x">0x</span><span class="bm-ra">RA</span><span class="bm-tail">ralvarez.dev</span>
+     </span>
+
+   Modifiers:
+     .tight   hide the .bm-tail (icon-only mark — favicon, social corners)
+     .lg      40px hero-scale lockup
+   ============================================================ */
+.brand-mark{
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: .01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand-mark .bm-0x{ color: var(--fg-faint); font-weight: 500; }
+.brand-mark .bm-ra{ color: var(--ac-3); }
+.brand-mark .bm-tail{
+  color: var(--fg-muted);
+  font-weight: 500;
+  font-size: .82em;
+  letter-spacing: .02em;
+  margin-left: .55em;
+}
+.brand-mark .bm-tail::before{
+  content: "·";
+  color: var(--fg-faint);
+  margin-right: .55em;
+}
+.brand-mark.tight .bm-tail{ display: none; }
+.brand-mark.lg{ font-size: 22px; }
+.brand-mark.lg .bm-tail{ font-size: .68em; }
+
+/* Nav-style: tail same size as mark, no separator dot — for tight nav strips */
+.brand-mark.nav .bm-tail{ font-size: 1em; }
+.brand-mark.nav .bm-tail::before{ content: ""; margin-right: .4em; }

@@ -1,0 +1,60 @@
+/* ============================================================
+   Component: input — search field (icon) and mono filter field.
+   Markup:  <label class="input-search"><input class="input" placeholder="Search…"></label>
+            <input class="input filter" placeholder="Filter projects…">
+            .focus forces the focus look on a static card.
+   Reads: --color-field, --color-border, --color-muted, --color-text,
+          --color-faint, --color-focus, --radius-control, --font-sans,
+          --font-mono.
+   The search icon is a mask painted with --color-faint (no hard-coded stroke).
+   ============================================================ */
+
+.input-search{
+  position: relative;
+  display: inline-block;
+}
+.input-search::before{
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  background: var(--color-faint);
+  pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.input{
+  box-sizing: content-box;
+  width: 240px;
+  padding: 7px 10px 7px 30px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: var(--color-muted);
+  background: var(--color-field);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  outline: none;
+}
+.input::placeholder{ color: var(--color-faint); }
+.input:focus,
+.input.focus{
+  border-color: color-mix(in srgb, var(--color-focus) 40%, transparent);
+  color: var(--color-text);
+}
+.input:focus-visible{
+  border-color: var(--color-focus);
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+.input.filter{
+  width: 200px;
+  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  border-radius: calc(var(--radius-control) * .83);
+}

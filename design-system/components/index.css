@@ -1,0 +1,20 @@
+/* ============================================================
+   Components — every module, in one import.
+   Each module is also importable alone. All read tokens only, so
+   they follow data-palette / data-style / data-accent / data-density.
+   Global components (text, brand-mark) load from colors_and_type.css.
+   Add a module: create components/<name>.css, import it here, and
+   list it under `module` for its cards in registry.js.
+   ============================================================ */
+@import url('preview.css');
+@import url('button.css');
+@import url('badge.css');
+@import url('status.css');
+@import url('input.css');
+@import url('kbd.css');
+@import url('nav.css');
+@import url('tree.css');
+@import url('terminal.css');
+@import url('card.css');
+@import url('mesh.css');
+@import url('swatch.css');

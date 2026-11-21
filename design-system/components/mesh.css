@@ -1,0 +1,44 @@
+/* ============================================================
+   Component: mesh — accent-trio gradient wash + masked grid overlay.
+   Markup:  <div class="mesh"></div>            (absolute, fills its parent)
+            <div class="mesh mesh-fixed"></div> (viewport-fixed page backdrop)
+            <div class="mesh mesh-soft"></div>  (two washes, lower alpha)
+   Parent needs position: relative (or use .mesh-fixed).
+   Reads: --color-accent, --color-accent-2, --color-accent-3.
+   Washes are color-mix tints, so the mesh follows palette, accent and
+   light/dark with no per-theme override.
+   ============================================================ */
+
+.mesh{
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% -10%, color-mix(in srgb, var(--color-accent)   18%, transparent) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 85% 30%,  color-mix(in srgb, var(--color-accent-2) 12%, transparent) 0%, transparent 45%),
+    radial-gradient(ellipse 50% 60% at 10% 60%,  color-mix(in srgb, var(--color-accent-3)  8%, transparent) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 40% at 50% 110%, color-mix(in srgb, var(--color-accent)    10%, transparent) 0%, transparent 50%);
+}
+.mesh::after{
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-accent) 3%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 3%, transparent) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, black 10%, transparent 80%);
+}
+
+.mesh-fixed{
+  position: fixed;
+  z-index: 0;
+}
+
+/* Quiet variant for dense pages: two washes, no grid */
+.mesh-soft{
+  background:
+    radial-gradient(ellipse 90% 70% at 50% -10%, color-mix(in srgb, var(--color-accent)   10%, transparent) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 85% 60%,  color-mix(in srgb, var(--color-accent-2)  7%, transparent) 0%, transparent 45%);
+}
+.mesh-soft::after{ content: none; }

@@ -1,0 +1,31 @@
+/* ============================================================
+   Component: status — project status: one Unicode glyph + lowercase label.
+   Markup:  <div class="st-item"><span class="st-glyph st-active">●</span>
+              <span class="st-active">active</span><span class="st-name">rsk</span></div>
+            glyphs: ● active (success) · ◐ wip (warning) · ○ archived (faint)
+   Reads: --color-success, --color-warning, --color-faint, --color-text,
+          --color-muted, --font-mono.
+   ============================================================ */
+
+.st-row{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-muted);
+}
+.st-item{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.st-glyph{ font-size: 12px; }
+.st-active{ color: var(--color-success); }
+.st-wip{ color: var(--color-warning); }
+.st-arch{ color: var(--color-faint); }
+.st-name{
+  color: var(--color-text);
+  margin-left: 6px;
+}

@@ -1,0 +1,77 @@
+/* ============================================================
+   Component: badge — hero pill, sidebar status chip, version tags.
+   Markup:  <div class="badge-hero"><span class="badge-dot"></span>open to work</div>
+            <div class="status-chip"><span class="d"></span>Shipping rsk v1.0</div>
+            <span class="ver">v0.3.1</span>   (warning)
+            <span class="rel">v0.3.0</span>   (success)
+            <span class="com">commit</span>   (accent)
+   Reads: --color-accent(-2), --color-success, --color-warning, --color-card,
+          --color-border, --color-muted, --font-mono, --radius-badge,
+          --radius-md, --radius-chip, --tracking-kbd.
+   Tints and glows are color-mix of the role colour, so every palette,
+   accent and style flavour recolours them.
+   ============================================================ */
+
+.badge-hero{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: var(--tracking-kbd);
+  padding: 5px 14px;
+  border-radius: var(--radius-badge);
+  color: var(--color-accent-2);
+  background: color-mix(in srgb, var(--color-accent-2) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent-2) 20%, transparent);
+}
+.badge-dot{
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-accent-2);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--color-accent-2) 80%, transparent);
+}
+
+.status-chip{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: calc(var(--radius-md) * .8);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  color: var(--color-muted);
+}
+.status-chip .d{
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-success);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--color-success) 40%, transparent);
+}
+
+.ver,
+.rel,
+.com{
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: var(--radius-chip);
+}
+.ver{
+  background: color-mix(in srgb, var(--color-warning) 8%, transparent);
+  color: var(--color-warning);
+  border: 1px solid color-mix(in srgb, var(--color-warning) 20%, transparent);
+}
+.rel{
+  background: color-mix(in srgb, var(--color-success) 8%, transparent);
+  color: var(--color-success);
+  border: 1px solid color-mix(in srgb, var(--color-success) 18%, transparent);
+}
+.com{
+  background: color-mix(in srgb, var(--color-accent) 7%, transparent);
+  color: var(--color-accent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 15%, transparent);
+}

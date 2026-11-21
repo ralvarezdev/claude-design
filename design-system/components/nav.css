@@ -1,0 +1,54 @@
+/* ============================================================
+   Component: nav — glass top bar: logo, links, CTA.
+   Markup:  <nav class="site-nav">
+              <div class="nav-logo">ralvarez.dev</div>
+              <div class="nav-links"><a href="#">projects</a>…</div>
+              <a class="btn-nav" href="#">say hello →</a>   (button.css)
+            </nav>
+   Modifier: .site-nav-fixed pins it to the viewport.
+   Reads: --color-bg, --color-accent(-text), --color-text, --color-faint,
+          --color-muted, --radius-control, --color-focus, --font-mono.
+   Sits over a .mesh (mesh.css); backdrop blur shows the wash through.
+   ============================================================ */
+
+.site-nav{
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: 60px;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: color-mix(in srgb, var(--color-bg) 70%, transparent);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 8%, transparent);
+}
+.site-nav-fixed{ position: fixed; }
+
+.nav-logo{
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-accent-text);
+  text-decoration: none;
+}
+
+.nav-links{ display: flex; gap: 6px; }
+.nav-links a{
+  color: var(--color-faint);
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: var(--radius-control);
+  text-decoration: none;
+  transition: color var(--t-base), background var(--t-base);
+}
+.nav-links a:hover{
+  color: var(--color-muted);
+  background: color-mix(in srgb, var(--color-text) 4%, transparent);
+}
+.nav-logo:focus-visible,
+.nav-links a:focus-visible{
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}

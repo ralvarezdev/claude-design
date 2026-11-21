@@ -1,0 +1,102 @@
+/* ============================================================
+   Component: tree — sidebar file tree: group, category, file rows.
+   Markup:  <div class="tree">
+              <div class="group-head g-active"><span class="gh-arr">▾</span>active<span class="badge">12</span></div>
+              <div class="cat-head"><span>▾</span>cli-tools</div>
+              <div class="file active" tabindex="0"><span class="fi fi-go">●</span>rsk.go</div>
+            </div>
+   Group states: .g-active (success badge), .g-wip (warning badge).
+   Language dots: .fi-go .fi-ts .fi-py .fi-yaml .fi-astro .fi-rs .fi-sh .fi-md
+   Reads: --color-muted/-faint/-text/-accent/-success/-warning,
+          --lang-* , --radius-chip, --color-focus, --tracking-caps.
+   .badge here is scoped to .tree so it never clashes with badge.css.
+   ============================================================ */
+
+.tree{
+  max-width: 260px;
+  margin: 0 auto;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--color-muted);
+}
+
+.tree .group-head{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px 2px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-faint);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+}
+.tree .gh-arr{ font-size: 9px; }
+
+.tree .badge{
+  margin-left: auto;
+  padding: 1px 5px;
+  border-radius: var(--radius-chip);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.tree .g-active .badge{
+  background: color-mix(in srgb, var(--color-success) 10%, transparent);
+  color: var(--color-success-text);
+  border: 1px solid color-mix(in srgb, var(--color-success) 20%, transparent);
+}
+.tree .g-wip .badge{
+  background: color-mix(in srgb, var(--color-warning) 10%, transparent);
+  color: var(--color-warning-text);
+  border: 1px solid color-mix(in srgb, var(--color-warning) 20%, transparent);
+}
+
+.tree .cat-head{
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 12px 2px 24px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: var(--color-faint);
+}
+
+.tree .file{
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 12px 3px 36px;
+  font-size: 12.5px;
+  color: var(--color-muted);
+  border-left: 2px solid transparent;
+  cursor: pointer;
+  transition: background var(--t-base), color var(--t-base);
+}
+.tree .file:hover{
+  background: color-mix(in srgb, var(--color-text) 4%, transparent);
+  color: var(--color-text);
+}
+.tree .file.active{
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  color: var(--color-text);
+  border-left-color: var(--color-accent);
+}
+.tree .file:focus-visible,
+.tree .group-head:focus-visible,
+.tree .cat-head:focus-visible{
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.tree .fi{ font-size: 10px; }
+.tree .fi-go{ color: var(--lang-go); }
+.tree .fi-ts{ color: var(--lang-ts); }
+.tree .fi-py{ color: var(--lang-py); }
+.tree .fi-rs{ color: var(--lang-rs); }
+.tree .fi-astro{ color: var(--lang-astro); }
+.tree .fi-yaml{ color: var(--lang-yaml); }
+.tree .fi-sh{ color: var(--lang-sh); }
+.tree .fi-md{ color: var(--lang-md); }

@@ -1,0 +1,143 @@
+/* ============================================================
+   Component: card — project card (.pcard) and feature card (.feat).
+   Markup:  <div class="pcard [purple|cyan]">
+              <div class="pc-name">rsk</div>
+              <div class="pc-tags"><span class="tag tblue">Go</span><span class="tag torange">v0.3.1</span></div>
+              <p class="pc-desc">…</p>
+              <div class="pc-stats"><div class="pc-stat"><span class="pc-stat-label">stars</span>
+                <span class="pc-stat-val ok">42</span></div></div>
+              <a class="pc-link" href="#">Read case study →</a>   (button.css)
+            </div>
+            <div class="feat-grid">
+              <div class="feat"><div class="feat-icon fi-blue">⬡</div>
+                <div class="feat-title">CLI Tools</div><div class="feat-desc">…</div></div>
+            </div>
+   Icon tiles: .fi-blue (accent) .fi-purple (accent-2) .fi-cyan (accent-3).
+   Reads: --color-surface, --color-text/-muted/-faint, --color-accent,
+          --color-accent-2/-3, --color-success, --color-warning,
+          --radius-card, --radius-xs, --radius-md, --shadow-card-hi,
+          --tracking-tight, --color-focus.
+   ============================================================ */
+
+.pcard,
+.feat{
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-text) 6%, transparent);
+  transition: border-color var(--t-slow), box-shadow var(--t-slow), transform var(--t-slow);
+}
+/* top hairline highlight */
+.pcard::before,
+.feat::before{
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-text) 8%, transparent) 50%, transparent);
+}
+.pcard:focus-within,
+.feat:focus-within{ outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* ---- project card ---- */
+.pcard{
+  max-width: 340px;
+  padding: 24px 22px;
+  background: color-mix(in srgb, var(--color-surface) 50%, transparent);
+  border-radius: var(--radius-card);
+}
+/* corner glow */
+.pcard::after{
+  content: '';
+  position: absolute;
+  width: 180px; height: 180px;
+  top: -50px; right: -50px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-accent) 7%, transparent);
+  pointer-events: none;
+}
+.pcard.purple::after{ background: color-mix(in srgb, var(--color-accent-2) 7%, transparent); }
+.pcard.cyan::after{ background: color-mix(in srgb, var(--color-accent-3) 7%, transparent); }
+.pcard:hover{
+  border-color: color-mix(in srgb, var(--color-accent) 15%, transparent);
+  box-shadow: var(--shadow-card-hi);
+}
+
+.pc-name{
+  margin-bottom: 8px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text);
+}
+.pc-tags{ display: flex; gap: 6px; margin-bottom: 14px; }
+.pcard .tag{
+  padding: 2px 8px;
+  border: 1px solid;
+  border-radius: calc(var(--radius-xs) * 1.33);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.pcard .tblue{
+  color: var(--color-accent-3);
+  border-color: color-mix(in srgb, var(--color-accent-3) 20%, transparent);
+  background: color-mix(in srgb, var(--color-accent-3) 6%, transparent);
+}
+.pcard .torange{
+  color: var(--color-warning-text);
+  border-color: color-mix(in srgb, var(--color-warning) 25%, transparent);
+  background: color-mix(in srgb, var(--color-warning) 6%, transparent);
+}
+.pc-desc{
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+.pc-stats{ display: flex; gap: 18px; margin-bottom: 18px; }
+.pc-stat{ font-family: var(--font-mono); font-size: 12px; }
+.pc-stat-label{ color: var(--color-faint); }
+.pc-stat-val{ margin-left: 4px; color: var(--color-muted); }
+.pc-stat-val.ok{ color: var(--color-success-text); }
+
+/* ---- feature card ---- */
+.feat-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.feat{
+  padding: 20px 18px;
+  background: color-mix(in srgb, var(--color-surface) 60%, transparent);
+  border-radius: calc(var(--radius-card) * .875);
+}
+.feat:hover{
+  border-color: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  box-shadow: var(--shadow-card-hi);
+}
+.feat-icon{
+  width: 34px; height: 34px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(var(--radius-md) * .9);
+  border: 1px solid;
+  font-size: 16px;
+}
+.fi-blue{
+  color: var(--color-accent-text);
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  border-color: color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+.fi-purple{
+  color: var(--color-accent-2);
+  background: color-mix(in srgb, var(--color-accent-2) 10%, transparent);
+  border-color: color-mix(in srgb, var(--color-accent-2) 20%, transparent);
+}
+.fi-cyan{
+  color: var(--color-accent-3);
+  background: color-mix(in srgb, var(--color-accent-3) 10%, transparent);
+  border-color: color-mix(in srgb, var(--color-accent-3) 20%, transparent);
+}
+.feat-title{ margin-bottom: 6px; font-size: 15px; font-weight: 700; color: var(--color-text); }
+.feat-desc{ font-size: 12.5px; line-height: 1.55; color: var(--color-muted); }

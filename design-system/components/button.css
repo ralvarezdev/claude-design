@@ -1,0 +1,68 @@
+/* ============================================================
+   Component: button — CTA, secondary, nav pill, arrow link.
+   Markup:  <button class="btn-primary">…</button>
+            <button class="btn-secondary">…</button>
+            <a class="btn-nav" href="#">say hello →</a>
+            <a class="pc-link" href="#">Case study →</a>
+   Reads: --color-primary/-on-primary, --color-accent(-text), --color-text,
+          --color-muted, --radius-md, --shadow-cta, --color-focus.
+   Radii use calc() on --radius-md so site keeps 10/8 and sharp gives 0.
+   ============================================================ */
+
+.btn-primary,
+.btn-secondary,
+.btn-nav,
+.pc-link{
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.btn-nav:focus-visible,
+.pc-link:focus-visible{
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.btn-primary{
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 26px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--color-primary), color-mix(in srgb, var(--color-primary) 85%, transparent));
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-cta);
+}
+
+.btn-secondary{
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 26px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-text) 4%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  color: var(--color-muted);
+}
+
+.btn-nav{
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 18px;
+  border-radius: calc(var(--radius-md) * .8);
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 25%, transparent);
+  color: var(--color-accent-text);
+}
+
+.pc-link{
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-accent-text);
+}

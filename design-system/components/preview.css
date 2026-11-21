@@ -1,0 +1,53 @@
+/* ============================================================
+   Component: preview scaffolding — the page chrome every
+   preview card repeated inline (body padding, mono label, row).
+   Use on a card:
+     <body class="pv">
+       <div class="pv-label">Primary &amp; secondary</div>
+       <div class="pv-row"> … </div>
+   Variants: .pv-flush (no body padding), .pv-label-2 (extra top gap),
+   .pv-note (small faint caption), .pv-grid (auto-fit grid).
+   Reads tokens only.
+   ============================================================ */
+
+body.pv{
+  margin: 0;
+  padding: 22px 24px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+body.pv.pv-flush{ padding: 0; }
+
+.pv-label{
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-faint);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-eyebrow);
+  margin: 14px 0 10px;
+}
+.pv-label:first-child{ margin-top: 0; }
+.pv-label-2{ margin-top: 18px; }
+
+.pv-row{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.pv-row + .pv-row{ margin-top: 18px; }
+
+.pv-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.pv-note{
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--color-faint);
+  margin-top: 14px;
+}
