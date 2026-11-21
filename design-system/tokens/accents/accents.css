@@ -1,0 +1,86 @@
+/* ============================================================
+   Accents — the brand-kit accent themes as an optional layer.
+   data-accent="rose" | "sky" | "sky-lighter". Repaints only the
+   action/accent roles of whatever palette is active; surfaces, text
+   and status stay with the palette.
+
+   Source hexes: ralvarez-brand-kit README (rose #FF7A9A, sky #9CBBFF,
+   sky-lighter #C4D6FF; ink #0E1726 for labels on a filled accent).
+   Light mode deepens each hue by mixing 45–55% of it into the brand ink
+   #0E1726 so text and fills stay AA on paper.
+
+   Specificity: each block is (0,2,0) dark / (0,3,0) light so it beats the
+   palette it sits on, and is imported after the palettes.
+   ============================================================ */
+
+/* ---- rose (default brand accent) ---- */
+:root[data-accent="rose"],
+[data-accent="rose"][data-palette]{
+  --color-accent: #ff7a9a;
+  --color-accent-text: #ff7a9a;
+  --color-accent-hover: #ff9db3;
+  --color-accent-tint: rgba(255,122,154,.14);
+  --color-accent-solid: #d6486f;
+  --color-on-accent: #ffffff;
+  --color-primary: #ff7a9a;
+  --color-on-primary: #0e1726;
+}
+:root[data-accent="rose"][data-theme="light"],
+[data-accent="rose"][data-palette][data-theme="light"]{
+  --color-accent: color-mix(in srgb, #ff7a9a 55%, #0e1726);
+  --color-accent-text: var(--color-accent);
+  --color-accent-hover: color-mix(in srgb, #ff7a9a 40%, #0e1726);
+  --color-accent-tint: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  --color-accent-solid: var(--color-accent);
+  --color-on-accent: #ffffff;
+  --color-primary: var(--color-accent);
+  --color-on-primary: #ffffff;
+}
+
+/* ---- sky ---- */
+:root[data-accent="sky"],
+[data-accent="sky"][data-palette]{
+  --color-accent: #9cbbff;
+  --color-accent-text: #9cbbff;
+  --color-accent-hover: #bfd2ff;
+  --color-accent-tint: rgba(156,187,255,.14);
+  --color-accent-solid: #4a6fc4;
+  --color-on-accent: #ffffff;
+  --color-primary: #9cbbff;
+  --color-on-primary: #0e1726;
+}
+:root[data-accent="sky"][data-theme="light"],
+[data-accent="sky"][data-palette][data-theme="light"]{
+  --color-accent: color-mix(in srgb, #9cbbff 45%, #0e1726);
+  --color-accent-text: var(--color-accent);
+  --color-accent-hover: color-mix(in srgb, #9cbbff 32%, #0e1726);
+  --color-accent-tint: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  --color-accent-solid: var(--color-accent);
+  --color-on-accent: #ffffff;
+  --color-primary: var(--color-accent);
+  --color-on-primary: #ffffff;
+}
+
+/* ---- sky-lighter ---- */
+:root[data-accent="sky-lighter"],
+[data-accent="sky-lighter"][data-palette]{
+  --color-accent: #c4d6ff;
+  --color-accent-text: #c4d6ff;
+  --color-accent-hover: #dce6ff;
+  --color-accent-tint: rgba(196,214,255,.14);
+  --color-accent-solid: #5c7bbd;
+  --color-on-accent: #ffffff;
+  --color-primary: #c4d6ff;
+  --color-on-primary: #0e1726;
+}
+:root[data-accent="sky-lighter"][data-theme="light"],
+[data-accent="sky-lighter"][data-palette][data-theme="light"]{
+  --color-accent: color-mix(in srgb, #c4d6ff 45%, #0e1726);
+  --color-accent-text: var(--color-accent);
+  --color-accent-hover: color-mix(in srgb, #c4d6ff 32%, #0e1726);
+  --color-accent-tint: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  --color-accent-solid: var(--color-accent);
+  --color-on-accent: #ffffff;
+  --color-primary: var(--color-accent);
+  --color-on-primary: #ffffff;
+}

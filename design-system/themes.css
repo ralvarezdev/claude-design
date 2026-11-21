@@ -1,161 +1,97 @@
 /* ============================================================
-   ralvarez.dev — Theme overrides (light mode only)
-   Default = Tokyo Night (set in colors_and_type.css).
-   Light variant activated by <html data-theme="light">.
+   ralvarez design system — component polish for light mode.
+
+   The palettes (tokens/palettes/*.css) already carry the light
+   colour roles. This file only rebalances the components that were
+   drawn for dark (mesh background, terminal blocks, glass nav, CTA)
+   and is palette-agnostic: it reads tokens, never hex values, so it
+   follows data-palette, data-accent and data-style.
+
+   Load after colors_and_type.css. Scope: data-theme="light".
    ============================================================ */
 
-html[data-theme="light"]{
-  /* Backgrounds — warm paper, progressively softer */
-  --bg:        #ebebef;   /* page bg */
-  --bg-s1:     #f5f5f9;   /* elev 1 — cards */
-  --bg-s2:     #ffffff;   /* elev 2 — header strip, inputs */
-  --bg-s3:     #dfe0e6;   /* elev 3 — hover surface */
-
-  /* Foreground */
-  --fg:        #1a1c2e;
-  --fg-muted:  #4a5078;
-  --fg-faint:  #8e94b5;
-
-  /* Borders */
-  --border:        #c8cad6;
-  --border-strong: #a8acbe;
-
-  /* Accents — Tokyo Day adapted for higher contrast */
-  --ac:        #2e4d8c;   /* deep blue — links/CTA */
-  --ac-2:      #5a4a8c;   /* muted purple — eyebrows */
-  --ac-3:      #136877;   /* teal — code/mono */
-
-  /* Status */
-  --ok:        #485e30;   /* olive green */
-  --warn:      #8f5e15;   /* burnt amber */
-  --danger:    #8c4351;   /* muted crimson */
-
-  /* Tinted backgrounds — darker alpha because they sit on light */
-  --tint-ac:     rgba(46,77,140,.07);
-  --tint-ac-2:   rgba(90,74,140,.08);
-  --tint-ac-3:   rgba(19,104,119,.07);
-  --tint-ok:     rgba(72,94,48,.08);
-  --tint-warn:   rgba(143,94,21,.08);
-  --tint-danger: rgba(140,67,81,.08);
-
-  /* Brand mark — re-tone for light bg (white bg under 0x prefix is too faint) */
-}
-
-/* Light-mode shadow recipes — flatter, less drop */
-html[data-theme="light"]{
-  --shadow-card:    0 8px 24px rgba(20,24,40,.07);
-  --shadow-card-hi: 0 16px 36px rgba(20,24,40,.10);
-  --shadow-term:    inset 0 1px 0 rgba(255,255,255,.6), 0 16px 40px rgba(20,24,40,.10);
-  --shadow-glow-ac: 0 0 24px rgba(46,77,140,.10);
-  --shadow-cta:     0 0 0 1px rgba(46,77,140,.2), 0 6px 20px rgba(46,77,140,.20);
-}
-
-/* ============================================================
-   Per-component light-mode polish
-   The mesh background, terminal blocks, and code panes were
-   tuned for dark — they need slight rebalancing on light.
-   ============================================================ */
-
+/* Mesh background — accent trio washes, softer on light */
 html[data-theme="light"] .mesh{
   background:
-    radial-gradient(ellipse 90% 70% at 50% -10%, rgba(46,77,140,.12)  0%, transparent 55%),
-    radial-gradient(ellipse 60% 50% at 85% 30%,  rgba(90,74,140,.10)  0%, transparent 45%),
-    radial-gradient(ellipse 50% 60% at 10% 60%,  rgba(19,104,119,.08) 0%, transparent 50%),
-    radial-gradient(ellipse 80% 40% at 50% 110%, rgba(46,77,140,.08)  0%, transparent 50%);
+    radial-gradient(ellipse 90% 70% at 50% -10%, color-mix(in srgb, var(--color-accent)   12%, transparent) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 85% 30%,  color-mix(in srgb, var(--color-accent-2) 10%, transparent) 0%, transparent 45%),
+    radial-gradient(ellipse 50% 60% at 10% 60%,  color-mix(in srgb, var(--color-accent-3)  8%, transparent) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 40% at 50% 110%, color-mix(in srgb, var(--color-accent)    8%, transparent) 0%, transparent 50%);
 }
 html[data-theme="light"] .mesh::after{
   background-image:
-    linear-gradient(rgba(46,77,140,.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(46,77,140,.04) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--color-accent) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 4%, transparent) 1px, transparent 1px);
 }
 
-/* Brand mark — 0x is darker on light bg so it still reads as faint without disappearing */
-html[data-theme="light"] .brand-mark .bm-0x,
-html[data-theme="light"] .nav-logo .bm-0x,
-html[data-theme="light"] .sb-logo .bm-0x,
-html[data-theme="light"] .topnav .logo .bm-0x,
-html[data-theme="light"] .tt-name .bm-0x,
-html[data-theme="light"] .logo .bm-0x{
-  color:#8e94b5;
-}
-
-/* Gradient display headline — needs different highlight stops on light */
-html[data-theme="light"] .gradient-display,
-html[data-theme="light"] .hero-name{
-  background:linear-gradient(160deg, #0d1024 0%, #2e4d8c 60%, #5a4a8c 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-}
-
-/* Terminal block — light card with subtle inner shadow */
+/* Terminal block — light card */
 html[data-theme="light"] .term,
 html[data-theme="light"] .win{
-  background:#fafbfd !important;
-  border-color:var(--border) !important;
+  background: var(--color-card) !important;
+  border-color: var(--color-border) !important;
 }
 html[data-theme="light"] .tb,
 html[data-theme="light"] .win-tb{
-  background:#ebebef !important;
-  border-bottom-color:var(--border) !important;
+  background: var(--color-bg) !important;
+  border-bottom-color: var(--color-border) !important;
 }
+html[data-theme="light"] .ttl,
+html[data-theme="light"] .win-title{ color: var(--color-faint) !important; }
 
-/* Primary CTA — solid blue with white text on light */
+/* Primary CTA — solid primary with its own label colour */
 html[data-theme="light"] .btn-primary{
-  background:linear-gradient(135deg, var(--ac), #1a3970) !important;
-  color:#ffffff !important;
+  background: linear-gradient(135deg, var(--color-primary), color-mix(in srgb, var(--color-primary) 72%, black)) !important;
+  color: var(--color-on-primary) !important;
 }
 html[data-theme="light"] .btn-primary:hover{
-  background:linear-gradient(135deg, #1a3970, #122a52) !important;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 72%, black), color-mix(in srgb, var(--color-primary) 52%, black)) !important;
 }
 
-/* Secondary CTA */
+/* Secondary CTA — neutral wash */
 html[data-theme="light"] .btn-secondary{
-  background:rgba(0,0,0,.03) !important;
-  border-color:rgba(0,0,0,.12) !important;
-  color:var(--fg-muted) !important;
+  background: rgba(0,0,0,.03) !important;
+  border-color: rgba(0,0,0,.12) !important;
+  color: var(--color-muted) !important;
 }
 html[data-theme="light"] .btn-secondary:hover{
-  background:rgba(0,0,0,.06) !important;
-  border-color:rgba(0,0,0,.2) !important;
-  color:var(--fg) !important;
+  background: rgba(0,0,0,.06) !important;
+  border-color: rgba(0,0,0,.2) !important;
+  color: var(--color-text) !important;
 }
 
 /* Nav backdrop */
 html[data-theme="light"] nav{
-  background:rgba(235,235,239,.7) !important;
-  border-bottom-color:rgba(46,77,140,.12) !important;
+  background: color-mix(in srgb, var(--color-bg) 70%, transparent) !important;
+  border-bottom-color: color-mix(in srgb, var(--color-accent) 12%, transparent) !important;
 }
 
-/* Project card */
+/* Cards */
 html[data-theme="light"] .pcard,
 html[data-theme="light"] .feat{
-  background:rgba(255,255,255,.7) !important;
-  border-color:rgba(0,0,0,.08) !important;
+  background: rgba(255,255,255,.7) !important;
+  border-color: rgba(0,0,0,.08) !important;
 }
 html[data-theme="light"] .pcard:hover,
 html[data-theme="light"] .feat:hover{
-  border-color:rgba(46,77,140,.2) !important;
-  box-shadow:0 16px 40px rgba(20,24,40,.10) !important;
+  border-color: color-mix(in srgb, var(--color-accent) 20%, transparent) !important;
+  box-shadow: var(--shadow-card-hi) !important;
 }
 
-/* Feature icon tiles */
-html[data-theme="light"] .fi-blue{background:rgba(46,77,140,.08);border-color:rgba(46,77,140,.18);}
-html[data-theme="light"] .fi-purple{background:rgba(90,74,140,.08);border-color:rgba(90,74,140,.18);}
-html[data-theme="light"] .fi-cyan{background:rgba(19,104,119,.08);border-color:rgba(19,104,119,.18);}
+/* Feature icon tiles — one per accent role */
+html[data-theme="light"] .fi-blue  { background: color-mix(in srgb, var(--color-accent)   8%, transparent); border-color: color-mix(in srgb, var(--color-accent)   18%, transparent); }
+html[data-theme="light"] .fi-purple{ background: color-mix(in srgb, var(--color-accent-2) 8%, transparent); border-color: color-mix(in srgb, var(--color-accent-2) 18%, transparent); }
+html[data-theme="light"] .fi-cyan  { background: color-mix(in srgb, var(--color-accent-3) 8%, transparent); border-color: color-mix(in srgb, var(--color-accent-3) 18%, transparent); }
 
-/* Terminal text re-tone */
-html[data-theme="light"] .ttl,
-html[data-theme="light"] .win-title{color:var(--fg-faint) !important;}
-
-/* Sidebar avatar in light mode */
+/* Sidebar avatar */
 html[data-theme="light"] .sb-avatar{
-  background:linear-gradient(135deg, var(--ac-2), var(--ac));
-  color:#ffffff;
+  background: linear-gradient(135deg, var(--color-accent-2), var(--color-accent));
+  color: var(--color-on-accent);
 }
 
-/* NotFound scanline + glow — dial back on light */
+/* NotFound scanline + glow — dial back */
 html[data-theme="light"] body::before{
-  background:repeating-linear-gradient(0deg, rgba(0,0,0,.02) 0px, rgba(0,0,0,.02) 1px, transparent 1px, transparent 3px) !important;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.02) 0px, rgba(0,0,0,.02) 1px, transparent 1px, transparent 3px) !important;
 }
 html[data-theme="light"] body::after{
-  background:radial-gradient(ellipse 55% 45% at 0% 0%, rgba(46,77,140,.08) 0%, transparent 60%) !important;
+  background: radial-gradient(ellipse 55% 45% at 0% 0%, color-mix(in srgb, var(--color-accent) 8%, transparent) 0%, transparent 60%) !important;
 }

@@ -1,0 +1,72 @@
+/* ============================================================
+   Palette: teal — the @ralvarez-ts/tokens default.
+   Neutral ladder with a cyan accent. Used by the kit as shipped and
+   by ralvadocket (brand #0090ab). Source: tokens/src/tokens.css.
+   data-palette="teal"; light with data-theme="light".
+   ============================================================ */
+
+[data-palette="teal"]{
+  color-scheme: dark;
+
+  --color-bg:        #0b0c0d;
+  --color-surface:   #101112;
+  --color-card:      #141516;
+  --color-elevated:  #1a1b1d;
+  --color-field:     #1a1b1d;
+  --color-border:    #232527;
+  --color-card-border: #232527;
+  --color-border-strong: #5c6065;
+
+  --color-text:   #d6d8da;
+  --color-muted:  #9a9ea3;
+  --color-faint:  #868a90;
+
+  --color-accent:       #0090ab;
+  --color-accent-text:  #27b5d0;
+  --color-accent-hover: #4fc7de;
+  --color-accent-tint:  rgba(0,144,171,.16);
+  --color-accent-solid: #007d94;   /* 4.8:1 behind white text */
+  --color-on-accent:    #ffffff;
+  --color-primary:      #007d94;
+  --color-on-primary:   #ffffff;
+  --color-accent-2:     var(--color-muted);
+  --color-accent-3:     var(--color-accent-text);
+
+  --color-success: #1f9e5c;  --color-success-text: #4cc789;
+  --color-warning: #b8860f;  --color-warning-text: #e0b04a;
+  --color-danger:  #f04b42;  --color-danger-text:  #ff8a83;
+  --color-overlay: rgba(0,0,0,.7);
+
+  --gradient-display: linear-gradient(160deg, var(--color-text), var(--color-accent-text));
+}
+
+[data-palette="teal"][data-theme="light"]{
+  color-scheme: light;
+
+  --color-bg:        #f1f2f3;
+  --color-surface:   #e8e9ea;
+  --color-card:      #ffffff;
+  --color-elevated:  #f6f7f8;
+  --color-field:     #ffffff;
+  --color-border:    #d9dbdd;
+  --color-card-border: #d9dbdd;
+  --color-border-strong: #7a7e83;
+
+  --color-text:   #1b1d1f;
+  --color-muted:  #4f5358;
+  --color-faint:  #5d6166;
+
+  --color-accent:       #007085;
+  --color-accent-text:  #005566;
+  --color-accent-hover: #005566;
+  --color-accent-tint:  rgba(0,112,133,.12);
+  --color-accent-solid: #007085;
+  --color-on-accent:    #ffffff;
+  --color-primary:      #007085;
+  --color-on-primary:   #ffffff;
+
+  --color-success: #166e40;  --color-success-text: #135c36;
+  --color-warning: #7c5a0b;  --color-warning-text: #6b4d08;
+  --color-danger:  #ae322b;  --color-danger-text:  #9d2a24;
+  --color-overlay: rgba(27,29,31,.45);
+}

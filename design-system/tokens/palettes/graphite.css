@@ -1,0 +1,73 @@
+/* ============================================================
+   Palette: graphite — ralvapass. Pure neutral greys, ink action colour,
+   status from the kit. The only hue is the data/preview teal.
+   Source: ralvapass web/src/styles/theme/console.css and styles.css.
+   data-palette="graphite"; light with data-theme="light".
+   ============================================================ */
+
+[data-palette="graphite"]{
+  color-scheme: dark;
+
+  --color-bg:        #0b0b0b;
+  --color-surface:   #0b0b0b;
+  --color-card:      #111111;
+  --color-elevated:  #161616;
+  --color-field:     #111111;
+  --color-border:    #242424;
+  --color-card-border: #242424;
+  --color-border-strong: #636363;
+
+  --color-text:   #ededed;
+  --color-muted:  #a3a3a3;
+  --color-faint:  #8a8a8a;
+
+  --color-accent:       #ededed;
+  --color-accent-text:  #ededed;
+  --color-accent-hover: #ffffff;
+  --color-accent-tint:  #1c1c1c;
+  --color-accent-solid: #707070;
+  --color-on-accent:    #0b0b0b;
+  --color-primary:      #ededed;
+  --color-on-primary:   #0b0b0b;
+  --color-accent-2:     var(--color-muted);
+  --color-accent-3:     #35b4cc;
+
+  --color-success: #1f9e5c;  --color-success-text: #4cc789;
+  --color-warning: #b8860f;  --color-warning-text: #e0b04a;
+  --color-danger:  #f04b42;  --color-danger-text:  #ff8a83;
+  --color-overlay: rgba(0,0,0,.7);
+
+  --gradient-display: linear-gradient(160deg, var(--color-text), var(--color-muted));
+}
+
+[data-palette="graphite"][data-theme="light"]{
+  color-scheme: light;
+
+  --color-bg:        #f3f3f3;
+  --color-surface:   #f3f3f3;
+  --color-card:      #fbfbfb;
+  --color-elevated:  #fbfbfb;
+  --color-field:     #ffffff;
+  --color-border:    #dadada;
+  --color-card-border: #dadada;
+  --color-border-strong: #7a7a7a;
+
+  --color-text:   #161616;
+  --color-muted:  #505050;
+  --color-faint:  #6b6b6b;
+
+  --color-accent:       #161616;
+  --color-accent-text:  #161616;
+  --color-accent-hover: #3a3a3a;
+  --color-accent-tint:  #ececec;
+  --color-accent-solid: #4a4a4a;
+  --color-on-accent:    #ffffff;
+  --color-primary:      #161616;
+  --color-on-primary:   #ffffff;
+  --color-accent-3:     #0d7c91;
+
+  --color-success: #166e40;  --color-success-text: #135c36;
+  --color-warning: #7c5a0b;  --color-warning-text: #6b4d08;
+  --color-danger:  #ae322b;  --color-danger-text:  #9d2a24;
+  --color-overlay: rgba(22,22,22,.45);
+}

@@ -1,0 +1,65 @@
+/* ============================================================
+   Foundation — everything that is NOT a colour role or a style.
+   Type families and scale, spacing, motion, language colours.
+   Palettes, styles, accents, density and roles layer on top.
+   ============================================================ */
+
+:root{
+  /* Type families */
+  --font-sans:  'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:  'JetBrains Mono', ui-monospace, 'Courier New', monospace;
+  /* Numeric/value text. Mono on the site; the soft and sharp styles switch it to sans. */
+  --font-values: var(--font-mono);
+
+  /* Marketing scale (ralvarez.dev pages) */
+  --fs-hero:    clamp(72px, 10vw, 120px);
+  --fs-display: 48px;
+  --fs-h1:      36px;
+  --fs-h2:      24px;
+  --fs-h3:      18px;
+  --fs-body-lg: 17px;
+  --fs-body:    15px;
+  --fs-sm:      13.5px;
+  --fs-xs:      12px;
+  --fs-micro:   10.5px;
+
+  --lh-tight:   .9;
+  --lh-snug:    1.4;
+  --lh-body:    1.7;
+  --lh-mono:    1.85;
+
+  --tracking-display: -.04em;
+  --tracking-tight:   -.02em;
+  --tracking-eyebrow: .12em;
+  --tracking-kbd:     .04em;
+  --tracking-label:   .02em;
+  --tracking-caps:    .06em;
+
+  /* Spacing scale (4 px base) */
+  --sp-1: 4px;   --sp-2: 8px;   --sp-3: 12px;  --sp-4: 16px;
+  --sp-5: 20px;  --sp-6: 24px;  --sp-8: 32px;  --sp-10: 40px;
+  --sp-12: 48px; --sp-16: 64px; --sp-20: 80px; --sp-24: 96px;
+
+  /* Motion */
+  --ease:      cubic-bezier(.4,0,.2,1);
+  --ease-out:  cubic-bezier(.16,1,.3,1);
+  --t-fast:    .1s var(--ease);
+  --t-base:    .15s var(--ease);
+  --t-slow:    .2s var(--ease);
+  --duration-fast: 100ms;
+  --duration-base: 150ms;
+  --duration-slow: 250ms;
+
+  /* Stacking */
+  --z-sticky: 10; --z-overlay: 40; --z-modal: 50; --z-dropdown: 60; --z-toast: 70;
+
+  /* Language tag colours — sourced from project logos (palette independent) */
+  --lang-go:    #00acd7;
+  --lang-ts:    #3178c6;
+  --lang-py:    #f7c948;
+  --lang-rs:    #ce422b;
+  --lang-astro: #ff5d01;
+  --lang-yaml:  var(--color-warning);
+  --lang-sh:    var(--color-success);
+  --lang-md:    var(--color-muted);
+}

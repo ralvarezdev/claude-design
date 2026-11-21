@@ -1,0 +1,42 @@
+/* ============================================================
+   Style: sharp — square, flat, hairline (@ralvarez-ts/tokens sharp layer).
+   Zero radius, no elevation, sentence-case labels, ink focus ring.
+   Pair with an ink-primary palette (ink, graphite, zinc) for the shipped
+   consoles; it also works over teal and tokyo-night.
+   data-style="sharp". Source: tokens/src/sharp.css.
+   ============================================================ */
+
+[data-style="sharp"]{
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-pill: 0;
+  --radius-card: 0;
+  --radius-control: 0;
+  --radius-chip: 0;
+  --radius-badge: 0;
+
+  --shadow-card: none;
+  --shadow-card-hi: none;
+  --shadow-panel: none;
+  --shadow-term: none;
+  --shadow-glow: none;
+  --shadow-inset-glow: none;
+  --shadow-cta: none;
+
+  --text-3xs:  .75rem;
+  --text-2xs:  .75rem;
+  --text-caps: .75rem;
+  --text-body: .9375rem;
+  --text-kpi:  1.375rem;
+  --text-title: 1.375rem;
+  --text-hero: 2.5rem;
+
+  --font-values: var(--font-sans);
+  --label-transform: none;
+  --color-focus: var(--color-text);
+  --seg-track: transparent;
+  --seg-thumb: var(--color-text);
+}

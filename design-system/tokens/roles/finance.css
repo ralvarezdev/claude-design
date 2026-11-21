@@ -1,0 +1,40 @@
+/* ============================================================
+   Roles: finance — ralvafi money semantics. data-roles="finance".
+   A closed set; net is neutral text. Each role has a fill and a text
+   tone. Chart slot 1 is the data hue, deliberately not the action
+   accent. Mono amounts are kept even under sharp/soft.
+   Source: ralvafi web/src/styles/finance-tokens.css.
+   Add data-roles to the same element as data-palette/data-theme.
+   ============================================================ */
+
+[data-roles~="finance"]{
+  --color-income: #5fd08f;   --color-income-text: #5fd08f;
+  --color-expense: #ff8479;  --color-expense-text: #ff8479;
+  --color-pending: #e0b54a;  --color-pending-text: #e0b54a;
+  --color-partial: #5a8cff;  --color-partial-text: #8db0ff;
+  --color-draft: #a665c4;    --color-draft-text: #c48ae0;
+  --color-invest: #8269ff;   --color-invest-text: #a493ff;
+  --color-net: var(--color-text);
+  --color-bull: var(--color-income);
+  --color-bear: var(--color-expense);
+
+  --chart-1: var(--color-accent-3);
+  --chart-2: var(--color-income);
+  --chart-3: var(--color-pending);
+  --chart-4: var(--color-expense);
+  --chart-5: var(--color-partial);
+  --chart-6: var(--color-muted);
+  --chart-heat-negative: var(--color-expense);
+  --chart-heat-positive: var(--color-income);
+
+  --font-values: var(--font-mono);
+}
+
+[data-roles~="finance"][data-theme="light"]{
+  --color-income: #1b6a3e;   --color-income-text: #1b6a3e;
+  --color-expense: #a3302a;  --color-expense-text: #a3302a;
+  --color-pending: #7a5809;  --color-pending-text: #7a5809;
+  --color-partial: #2f56b5;  --color-partial-text: #2f56b5;
+  --color-draft: #85519d;    --color-draft-text: #85519d;
+  --color-invest: #6550d1;   --color-invest-text: #6550d1;
+}

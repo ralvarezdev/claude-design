@@ -1,0 +1,57 @@
+/* ============================================================
+   Style: site — the ralvarez.dev look (default).
+   Rounded 6/10/16, deep shadows and accent glow, mono values,
+   uppercase mono labels. Applies with no data-style attribute,
+   or data-style="site".
+
+   A style owns geometry, elevation, reading sizes and focus.
+   It never sets a colour role; palettes do. Shadows derive from
+   --color-accent so they follow whatever palette is active.
+   ============================================================ */
+
+:root:not([data-style]),
+[data-style="site"]{
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 20px;
+  --radius-card: 16px;
+  --radius-control: 6px;
+  --radius-chip: 3px;
+  --radius-badge: 20px;
+
+  --shadow-card:    0 16px 48px rgba(0,0,0,.5);
+  --shadow-card-hi: 0 20px 60px rgba(0,0,0,.5);
+  --shadow-panel:   0 4px 16px rgba(0,0,0,.5);
+  --shadow-term:    inset 0 1px 0 rgba(255,255,255,.05), 0 32px 80px rgba(0,0,0,.7), 0 0 80px color-mix(in srgb, var(--color-accent) 4%, transparent);
+  --shadow-glow:    0 0 24px color-mix(in srgb, var(--color-accent) 15%, transparent);
+  --shadow-inset-glow: inset 0 0 20px color-mix(in srgb, var(--color-accent) 8%, transparent);
+  --shadow-cta:     0 0 0 1px color-mix(in srgb, var(--color-accent) 30%, transparent), 0 8px 32px color-mix(in srgb, var(--color-accent) 25%, transparent);
+
+  --text-3xs:  .6875rem;
+  --text-2xs:  .6875rem;
+  --text-caps: .6875rem;
+  --text-body: .8125rem;
+  --text-kpi:  1.125rem;
+  --text-title: 1.25rem;
+  --text-hero: 2.375rem;
+
+  --font-values: var(--font-mono);
+  --label-transform: uppercase;
+  --color-focus: var(--color-accent);
+  --seg-track: var(--color-surface);
+  --seg-thumb: var(--color-accent-tint);
+}
+
+:root:not([data-style])[data-theme="light"],
+[data-style="site"][data-theme="light"]{
+  --shadow-card:    0 8px 24px rgba(20,24,40,.07);
+  --shadow-card-hi: 0 16px 36px rgba(20,24,40,.10);
+  --shadow-panel:   0 4px 16px rgba(20,24,40,.14);
+  --shadow-term:    inset 0 1px 0 rgba(255,255,255,.6), 0 16px 40px rgba(20,24,40,.10);
+  --shadow-glow:    0 0 24px color-mix(in srgb, var(--color-accent) 10%, transparent);
+  --shadow-inset-glow: inset 0 0 20px color-mix(in srgb, var(--color-accent) 6%, transparent);
+  --shadow-cta:     0 0 0 1px color-mix(in srgb, var(--color-accent) 20%, transparent), 0 6px 20px color-mix(in srgb, var(--color-accent) 20%, transparent);
+}

@@ -1,232 +1,57 @@
 /* ============================================================
-   ralvarez.dev — Design Tokens
-   Tokyo Night palette + Inter / JetBrains Mono
+   ralvarez design system — entry point.
+
+   Modular: link this one file (plus themes.css for the component
+   polish) and pick a flavour with attributes on <html>. Every axis
+   is independent; each has a default so no attribute is required.
+
+     data-palette  tokyo-night (default) | teal | ink | graphite | zinc
+     data-theme    dark (default) | light
+     data-style    site (default) | soft | sharp
+     data-accent   (none) | rose | sky | sky-lighter
+     data-density  comfortable (default) | compact
+     data-roles    (none) | finance | delivery   (space separated)
+
+   Layers, in cascade order:
+     tokens/foundation.css   type, spacing, motion, language colours
+     tokens/palettes/*.css   surfaces, text, accent, status (dark + light)
+     tokens/styles/*.css     radius, elevation, reading size, focus
+     tokens/accents/*.css    brand-kit accent override
+     tokens/density.css      row / control / card sizes
+     tokens/roles/*.css      domain semantics (finance, delivery)
+     tokens/aliases.css      legacy --bg / --ac names + derived tints
+     base.css                element defaults
+     components/text.css, brand-mark.css   global utilities (eyebrow, mono, mark)
+
+   Shared components are NOT in this file: link components/index.css
+   (or one module) as well.
+
+   Add a palette: copy a file in tokens/palettes/, rename the selector,
+   import it below, and add it to PALETTES in theme-picker.js.
    ============================================================ */
 
 /* --- Web fonts (Google Fonts) ------------------------------- */
 @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
-:root{
-  /* --------------------------------------------------------
-     Color — Tokyo Night (default theme)
-     Backgrounds get progressively lighter (s1, s2);
-     fg = primary text · fgm = muted · fgf = faint/metadata.
-     -------------------------------------------------------- */
+@import url('tokens/foundation.css');
 
-  /* Backgrounds */
-  --bg:        #04050d;   /* page bg — deeper than canonical TN for contrast */
-  --bg-s1:     #080b18;   /* elev 1 — cards, terminal blocks */
-  --bg-s2:     #0c1020;   /* elev 2 — header strip, inputs */
-  --bg-s3:     #14182a;   /* elev 3 — hover surface */
+@import url('tokens/palettes/tokyo-night.css');
+@import url('tokens/palettes/teal.css');
+@import url('tokens/palettes/ink.css');
+@import url('tokens/palettes/graphite.css');
+@import url('tokens/palettes/zinc.css');
 
-  /* Foreground */
-  --fg:        #dce6ff;   /* primary text */
-  --fg-muted:  #8892c8;   /* secondary text */
-  --fg-faint:  #3a3f62;   /* timestamps · dividers · metadata */
+@import url('tokens/styles/site.css');
+@import url('tokens/styles/soft.css');
+@import url('tokens/styles/sharp.css');
 
-  /* Borders */
-  --border:        #181d35;
-  --border-strong: #232a4d;
+@import url('tokens/accents/accents.css');
+@import url('tokens/density.css');
 
-  /* Accents (the TN trio) */
-  --ac:        #7aa2f7;   /* blue — links, primary CTA, focus */
-  --ac-2:      #bb9af7;   /* purple — section heads, prompt sigils */
-  --ac-3:      #7dcfff;   /* cyan — code, inline mono, language tags */
+@import url('tokens/roles/finance.css');
+@import url('tokens/roles/delivery.css');
 
-  /* Status */
-  --ok:        #9ece6a;   /* green — active, success, release */
-  --warn:      #e0af68;   /* yellow — wip, current, version pill */
-  --danger:    #f7768e;   /* red — archived, error */
-
-  /* Tinted backgrounds (alpha overlays of accents) */
-  --tint-ac:     rgba(122,162,247,.07);
-  --tint-ac-2:   rgba(187,154,247,.08);
-  --tint-ac-3:   rgba(125,207,255,.06);
-  --tint-ok:     rgba(158,206,106,.07);
-  --tint-warn:   rgba(224,175,104,.08);
-  --tint-danger: rgba(247,118,142,.08);
-
-  /* Language tag colors — sourced from project logos */
-  --lang-go:    #00acd7;
-  --lang-ts:    #3178c6;
-  --lang-py:    #f7c948;
-  --lang-rs:    #ce422b;
-  --lang-astro: #ff5d01;
-  --lang-yaml:  var(--warn);
-  --lang-sh:    var(--ok);
-  --lang-md:    var(--fg-muted);
-
-  /* --------------------------------------------------------
-     Type — Inter (sans) + JetBrains Mono (display + code)
-     -------------------------------------------------------- */
-  --font-sans:  'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono:  'JetBrains Mono', ui-monospace, 'Courier New', monospace;
-
-  /* Type scale — modest, no monster heroes */
-  --fs-hero:    clamp(72px, 10vw, 120px);  /* /  display name */
-  --fs-display: 48px;     /* footer cta · large headings */
-  --fs-h1:      36px;     /* section titles */
-  --fs-h2:      24px;     /* card titles */
-  --fs-h3:      18px;     /* sub-heads */
-  --fs-body-lg: 17px;     /* lede paragraph */
-  --fs-body:    15px;     /* default body */
-  --fs-sm:      13.5px;   /* terminal body · mono ui */
-  --fs-xs:      12px;     /* mono labels */
-  --fs-micro:   10.5px;   /* uppercase eyebrows */
-
-  --lh-tight:   .9;
-  --lh-snug:    1.4;
-  --lh-body:    1.7;
-  --lh-mono:    1.85;
-
-  /* Letter spacing */
-  --tracking-display: -.04em;  /* display + h1 */
-  --tracking-tight:   -.02em;  /* h2/h3 */
-  --tracking-eyebrow: .12em;   /* uppercase labels */
-  --tracking-kbd:     .04em;   /* mono ui labels */
-
-  /* Spacing scale (4 px base) */
-  --sp-1: 4px;
-  --sp-2: 8px;
-  --sp-3: 12px;
-  --sp-4: 16px;
-  --sp-5: 20px;
-  --sp-6: 24px;
-  --sp-8: 32px;
-  --sp-10: 40px;
-  --sp-12: 48px;
-  --sp-16: 64px;
-  --sp-20: 80px;
-  --sp-24: 96px;
-
-  /* Radii */
-  --radius-xs: 3px;     /* mono pills · version tags */
-  --radius-sm: 6px;     /* buttons · inputs */
-  --radius-md: 10px;    /* feature icons · primary buttons */
-  --radius-lg: 12px;    /* terminal windows */
-  --radius-xl: 16px;    /* hero / project cards */
-  --radius-pill: 20px;  /* status badge */
-
-  /* Shadow / elevation */
-  --shadow-card:    0 16px 48px rgba(0,0,0,.5);
-  --shadow-card-hi: 0 20px 60px rgba(0,0,0,.5);
-  --shadow-term:    inset 0 1px 0 rgba(255,255,255,.05), 0 32px 80px rgba(0,0,0,.7), 0 0 80px rgba(122,162,247,.04);
-  --shadow-glow-ac: 0 0 24px rgba(122,162,247,.15);
-  --shadow-cta:     0 0 0 1px rgba(122,162,247,.3), 0 8px 32px rgba(122,162,247,.25);
-
-  /* Transitions */
-  --ease:      cubic-bezier(.4,0,.2,1);
-  --t-fast:    .1s var(--ease);
-  --t-base:    .15s var(--ease);
-  --t-slow:    .2s var(--ease);
-}
-
-/* ============================================================
-   Semantic element styles — drop-in defaults
-   ============================================================ */
-*, *::before, *::after{ box-sizing: border-box; }
-
-body{
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-sans);
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
-  -webkit-font-smoothing: antialiased;
-}
-
-h1{ font-size: var(--fs-h1); font-weight: 800; letter-spacing: var(--tracking-display); line-height: 1.1; }
-h2{ font-size: var(--fs-h2); font-weight: 700; letter-spacing: var(--tracking-tight); line-height: 1.2; }
-h3{ font-size: var(--fs-h3); font-weight: 700; letter-spacing: var(--tracking-tight); line-height: 1.3; }
-p{ color: var(--fg-muted); max-width: 70ch; }
-
-a{ color: var(--ac); text-decoration: none; transition: color var(--t-base); }
-a:hover{ color: #a8c4ff; }
-
-code, kbd, pre, .mono{ font-family: var(--font-mono); }
-
-/* The eyebrow — uppercase label above a section title */
-.eyebrow{
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-eyebrow);
-  color: var(--ac-2);
-}
-
-/* Inline mono — used to call out command names, repo names, versions in prose */
-.inline-mono{
-  font-family: var(--font-mono);
-  font-size: .9em;
-  color: var(--ac-3);
-  background: var(--tint-ac-3);
-  padding: 1px 6px;
-  border-radius: var(--radius-xs);
-}
-
-/* Gradient display headline — used on hero name only */
-.gradient-display{
-  background: linear-gradient(160deg, #ffffff 0%, #dce6ff 30%, #a8c4ff 65%, var(--ac) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Blinking caret — only in terminal contexts */
-.caret{
-  display: inline-block;
-  width: 8px; height: 14px;
-  background: var(--ac);
-  border-radius: 1px;
-  vertical-align: middle;
-  margin-left: 3px;
-  animation: caret-blink 1.1s step-end infinite;
-}
-@keyframes caret-blink{ 0%,100%{ opacity: 1; } 50%{ opacity: 0; } }
-
-/* ============================================================
-   Brand mark — the canonical 0xRA · ralvarez.dev lockup.
-   Inline; reads as a hex memory address ("pointer to ramón").
-   Use everywhere a logo would go.
-
-   Usage:
-     <span class="brand-mark">
-       <span class="bm-0x">0x</span><span class="bm-ra">RA</span><span class="bm-tail">ralvarez.dev</span>
-     </span>
-
-   Modifiers:
-     .tight   hide the .bm-tail (icon-only mark — favicon, social corners)
-     .lg      40px hero-scale lockup
-   ============================================================ */
-.brand-mark{
-  display: inline-flex;
-  align-items: baseline;
-  font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: 14px;
-  letter-spacing: .01em;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.brand-mark .bm-0x{ color: var(--fg-faint); font-weight: 500; }
-.brand-mark .bm-ra{ color: var(--ac-3); }
-.brand-mark .bm-tail{
-  color: var(--fg-muted);
-  font-weight: 500;
-  font-size: .82em;
-  letter-spacing: .02em;
-  margin-left: .55em;
-}
-.brand-mark .bm-tail::before{
-  content: "·";
-  color: var(--fg-faint);
-  margin-right: .55em;
-}
-.brand-mark.tight .bm-tail{ display: none; }
-.brand-mark.lg{ font-size: 22px; }
-.brand-mark.lg .bm-tail{ font-size: .68em; }
-
-/* Nav-style: tail same size as mark, no separator dot — for tight nav strips */
-.brand-mark.nav .bm-tail{ font-size: 1em; }
-.brand-mark.nav .bm-tail::before{ content: ""; margin-right: .4em; }
+@import url('tokens/aliases.css');
+@import url('base.css');
+@import url('components/text.css');
+@import url('components/brand-mark.css');

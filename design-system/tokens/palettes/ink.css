@@ -1,0 +1,76 @@
+/* ============================================================
+   Palette: ink — ralvafi. Ink on paper: warm neutral ladder where the
+   action colour is ink, the data hue is teal, and status carries the only
+   other hue. Source: ralvafi web/src/styles/finance-tokens.css.
+   data-palette="ink"; light ("paper") with data-theme="light".
+   Money roles live in roles/finance.css, not here.
+   ============================================================ */
+
+[data-palette="ink"]{
+  color-scheme: dark;
+
+  --color-bg:        #131311;
+  --color-surface:   #1b1b18;
+  --color-card:      #1f1f1c;
+  --color-elevated:  #282724;
+  --color-field:     #1f1f1c;
+  --color-border:    #2c2b26;
+  --color-card-border: #2c2b26;
+  --color-border-strong: #77735f;
+
+  --color-text:   #efebe0;
+  --color-muted:  #a39e90;
+  --color-faint:  #979284;
+
+  --color-accent:       #efebe0;
+  --color-accent-text:  #efebe0;
+  --color-accent-hover: #ffffff;
+  --color-accent-tint:  rgba(239,235,224,.12);
+  --color-accent-solid: #efebe0;
+  --color-on-accent:    #131311;
+  --color-primary:      #efebe0;
+  --color-on-primary:   #131311;
+  --color-accent-2:     var(--color-muted);
+  --color-accent-3:     #0090ab;   /* the data hue */
+  --color-brand:        #0090ab;
+
+  --color-success: #5fd08f;  --color-success-text: #5fd08f;
+  --color-warning: #e0b54a;  --color-warning-text: #e0b54a;
+  --color-danger:  #ff8479;  --color-danger-text:  #ff8479;
+  --color-overlay: rgba(0,0,0,.7);
+
+  --gradient-display: linear-gradient(160deg, var(--color-text), var(--color-muted));
+}
+
+[data-palette="ink"][data-theme="light"]{
+  color-scheme: light;
+
+  --color-bg:        #f3efe6;
+  --color-surface:   #fbf9f4;
+  --color-card:      #fbf9f4;
+  --color-elevated:  #e8e3d6;
+  --color-field:     #fbf9f4;
+  --color-border:    #d8d2c2;
+  --color-card-border: #d8d2c2;
+  --color-border-strong: #85806f;
+
+  --color-text:   #16150f;
+  --color-muted:  #575346;
+  --color-faint:  #665f50;
+
+  --color-accent:       #16150f;
+  --color-accent-text:  #16150f;
+  --color-accent-hover: #3a382c;
+  --color-accent-tint:  rgba(22,21,15,.08);
+  --color-accent-solid: #16150f;
+  --color-on-accent:    #f3efe6;
+  --color-primary:      #16150f;
+  --color-on-primary:   #f3efe6;
+  --color-accent-3:     #00758c;
+  --color-brand:        #00758c;
+
+  --color-success: #1b6a3e;  --color-success-text: #1b6a3e;
+  --color-warning: #7a5809;  --color-warning-text: #7a5809;
+  --color-danger:  #a3302a;  --color-danger-text:  #a3302a;
+  --color-overlay: rgba(22,21,15,.45);
+}
