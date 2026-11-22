@@ -55,6 +55,7 @@ window.DS_REGISTRY = {
     {"id": "color-language", "title": "Color · Language tags", "group": "foundations", "type": "card", "path": "preview/color-language.html", "modules": ["swatch"], "status": "ready", "flavours": "all", "h": 225},
     {"id": "palette-magnesio", "title": "Palette · Magnesio (ralvagym)", "group": "foundations", "type": "card", "path": "preview/palette-magnesio.html", "modules": ["swatch"], "status": "ready", "flavours": "none", "h": 520},
     {"id": "palette-edge", "title": "Palette · Edge (repuestos-edge)", "group": "foundations", "type": "card", "path": "preview/palette-edge.html", "modules": ["swatch"], "status": "ready", "flavours": "none", "h": 520},
+    {"id": "palette-estate", "title": "Palette · Estate accents", "group": "foundations", "type": "card", "path": "preview/palette-estate.html", "modules": [], "status": "ready", "flavours": "none", "h": 620},
     {"id": "style-calm", "title": "Style · Calm (ralvafi)", "group": "foundations", "type": "card", "path": "preview/style-calm.html", "modules": ["swatch"], "status": "ready", "flavours": "none", "h": 240},
     {"id": "comp-badges", "title": "Badges & pills", "group": "components", "type": "card", "path": "preview/comp-badges.html", "modules": ["badge"], "status": "ready", "flavours": "all", "h": 248},
     {"id": "comp-buttons", "title": "Buttons", "group": "components", "type": "card", "path": "preview/comp-buttons.html", "modules": ["button"], "status": "ready", "flavours": "all", "h": 167},

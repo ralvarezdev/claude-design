@@ -19,7 +19,7 @@ in the source repos.
   review: [Theme audit](../reviews/2026-11-07-theme-audit.md)
 - [ ] Add module cards for hero, section and the eyebrow policy, from the landing review (header, footer, band, rail and film are done)  #claude-design  P2
   review: [Landing pages estate review](../reviews/2026-11-21-landing-pages-estate-review.md)
-- [ ] Add an estate palette card: every product accent, light and dark, with the ralvadocket / ralvafi teal collision and the proposed ralvaledger hue  #claude-design  P1
+- [ ] Decide the `ralvaledger` hue (owner): the estate card has a labelled empty slot and `tokens/estate.css` has no entry; fill both once decided, avoiding the estate's hues (grey, lime, teal, green, blue)  #claude-design  P2
   review: [Landing pages estate review](../reviews/2026-11-21-landing-pages-estate-review.md)
 
 ## Later

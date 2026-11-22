@@ -32,6 +32,19 @@ disagree.
 - `components/preview.css`: `body.pv-aa` sets the label and note colour to `--color-muted`. The default `--color-faint`
   measures 2:1 on tokyo-night dark and failed axe `color-contrast` on every new card. Existing cards are unchanged.
 
+## Estate palette
+
+- `tokens/estate.css`: the mark or accent colour and the page of ralvafi, ralvapass, ralvasend, ralvagym, ralvadocket,
+  repuestos-edge and ralvarez.dev, dark and light, each copied from the product's own tokens (the file header lists the
+  paths). ralvapass and ralvasend have no accent hue, so their entry is their ink. Nothing is invented.
+- `preview/palette-estate.html`: every product on its own page with the live hex and its non-text contrast, and the
+  ralvadocket / ralvafi collision measured in OKLab: hues 217.3 and 213.5 degrees in dark (distance 0.157), 216.8 and
+  217.8 in light (distance 0.017, about the smallest difference anyone notices). ralvafi's actions are ink; its teal is
+  the mark and data hue.
+- `ralvaledger` is a labelled empty slot. No hue is proposed; the owner decision stays open in the backlog.
+- The review said the ralvagym app is teal on cool grey. Its web tokens are now Magnesio (`--series` `#c5f03a` dark,
+  `#507200` light), the same as the landing, so the app no longer differs.
+
 ## Not covered
 
 `site-footer` has no version, licence or sibling products: the package footer does not carry them. Hero, section and

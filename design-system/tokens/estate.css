@@ -1,0 +1,46 @@
+/* ============================================================
+   Estate: the mark / accent colour of every product, dark and light,
+   and the page each one sits on, copied from the products' own tokens.
+   Nothing here is invented or proposed; the cards read it
+   (preview/palette-estate.html). A product that has no accent hue lists
+   its ink (marked "ink"). ralvaledger has no UI and no colour yet: it
+   has no entry on purpose (owner decision open).
+
+   Dark applies at :root and under data-theme="dark"; light under
+   data-theme="light". Unlike the palettes this is not selected by
+   data-palette: every product is shown side by side.
+
+   Sources (all paths under projects/ralvarez-apps/ unless noted):
+   ralvafi      site/src/styles/tokens.css  --brand-mark, --surface-page
+                (web/src/styles/finance-tokens.css --color-brand, same hexes)
+   ralvapass    site/src/styles/tokens.css  --accent-solid (ink), --surface-page
+   ralvasend    site/src/styles/tokens.css  --action-bg (ink), --surface-page
+   ralvagym     site/src/styles/tokens.css  --color-accent-text (= --fill-accent),
+                --color-bg; web/src/styles/tokens.css --series
+   ralvadocket  site/src/styles/palette.css --color-accent, --color-bg
+                (--color-brand #0090ab is the mark square, one value in both themes)
+   edge         repuestos-edge/repuestos-edge-insiders/web/src/styles/app-tokens.css
+                --color-accent, --color-bg
+   ralvarez.dev tokens/palettes/tokyo-night.css --color-accent, --color-bg
+   ============================================================ */
+
+:root,
+[data-theme="dark"]{
+  --estate-ralvafi: #3cc4de;       --estate-ralvafi-page: #131311;
+  --estate-ralvapass: #707070;     --estate-ralvapass-page: #0b0b0b;
+  --estate-ralvasend: #fafafa;     --estate-ralvasend-page: #09090b;
+  --estate-ralvagym: #c5f03a;      --estate-ralvagym-page: #0d0f0b;
+  --estate-ralvadocket: #0090ab;   --estate-ralvadocket-page: #0c0e11;
+  --estate-edge: #4db98a;          --estate-edge-page: #0b1612;
+  --estate-ralvarez-dev: #7aa2f7;  --estate-ralvarez-dev-page: #04050d;
+}
+
+[data-theme="light"]{
+  --estate-ralvafi: #00758c;       --estate-ralvafi-page: #f3efe6;
+  --estate-ralvapass: #4a4a4a;     --estate-ralvapass-page: #f3f3f3;
+  --estate-ralvasend: #09090b;     --estate-ralvasend-page: #fafafa;
+  --estate-ralvagym: #507200;      --estate-ralvagym-page: #f6f7f0;
+  --estate-ralvadocket: #007085;   --estate-ralvadocket-page: #f4f5f7;
+  --estate-edge: #14573a;          --estate-edge-page: #f4f8f5;
+  --estate-ralvarez-dev: #2e4d8c;  --estate-ralvarez-dev-page: #ebebef;
+}

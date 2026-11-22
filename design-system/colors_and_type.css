@@ -18,7 +18,8 @@
      tokens/styles/*.css     radius, elevation, reading size, focus
      tokens/accents/*.css    brand-kit accent override
      tokens/density.css      row / control / card sizes
-     tokens/roles/*.css      domain semantics (finance, delivery)
+     tokens/roles/*.css      domain semantics (finance, delivery, band)
+     tokens/estate.css       every product's mark colour and page, for the estate card
      tokens/aliases.css      legacy --bg / --ac names + derived tints
      base.css                element defaults
      components/text.css, brand-mark.css   global utilities (eyebrow, mono, mark)
@@ -54,6 +55,8 @@
 @import url('tokens/roles/finance.css');
 @import url('tokens/roles/delivery.css');
 @import url('tokens/roles/band.css');
+
+@import url('tokens/estate.css');
 
 @import url('tokens/aliases.css');
 @import url('base.css');

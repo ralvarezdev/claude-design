@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palette · Estate accents</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components/index.css">
+<script src="../theme-picker.js" data-ui="none"></script>
+<style>
+  body.pv{padding:14px 22px 10px;}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  @media (max-width:900px){.pair{grid-template-columns:1fr;}}
+  .pair > section{padding:12px;background:var(--color-bg);color:var(--color-text);border:1px solid var(--color-border);}
+  .es-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0;padding:0;list-style:none;}
+  .es-tile{padding:8px;background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-md);font:11px/1.5 var(--font-mono);color:var(--color-muted);}
+  .es-page{display:flex;align-items:center;height:40px;margin-bottom:8px;padding:0 10px;border:1px solid var(--color-border);}
+  .es-page i{display:block;width:46%;height:8px;}
+  .es-name{color:var(--color-text);font-weight:600;font-size:12px;}
+  .es-tag{margin-left:4px;font-weight:400;color:var(--color-muted);}
+  .es-hex{color:var(--color-text);}
+  .es-src{margin-top:4px;word-break:break-word;}
+  .es-collide{border-color:var(--color-border-strong);}
+  .es-slot{background:transparent;border-style:dashed;border-color:var(--color-border-strong);}
+  .es-empty{background:transparent;border-style:dashed;border-color:var(--color-border-strong);}
+  .es-clash{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px;border:1px solid var(--color-border);}
+  .es-clash-chips{display:flex;flex:none;}
+  .es-chip{width:34px;height:34px;border:1px solid var(--color-border);}
+  .es-chip + .es-chip{margin-left:-1px;}
+  .es-clash-text{margin:0;max-width:none;font-size:12px;line-height:1.5;color:var(--color-muted);}
+  .es-clash-text b{color:var(--color-text);}
+</style>
+</head><body class="pv pv-aa">
+<main>
+<h1 class="pv-label">Estate · every product's mark colour on its own page, dark and light</h1>
+<div class="pair">
+<section class="pair-cell" data-palette="tokyo-night" data-theme="dark" aria-labelledby="es-h-dark">
+  <h2 class="pv-label" id="es-h-dark">dark</h2>
+  <ul class="es-grid">
+    <li class="es-tile es-collide" data-k="ralvafi">
+      <div class="es-page" style="background:var(--estate-ralvafi-page)"><i style="background:var(--estate-ralvafi)"></i></div>
+      <div class="es-name">ralvafi <span class="es-tag">mark</span></div>
+      <div class="es-hex" data-hex="--estate-ralvafi"></div>
+      <div class="es-ratio" data-ratio="ralvafi"></div>
+      <div class="es-src">--brand-mark · ralvafi/site</div>
+    </li>
+    <li class="es-tile" data-k="ralvapass">
+      <div class="es-page" style="background:var(--estate-ralvapass-page)"><i style="background:var(--estate-ralvapass)"></i></div>
+      <div class="es-name">ralvapass <span class="es-tag">ink, no hue</span></div>
+      <div class="es-hex" data-hex="--estate-ralvapass"></div>
+      <div class="es-ratio" data-ratio="ralvapass"></div>
+      <div class="es-src">--accent-solid · ralvapass/site</div>
+    </li>
+    <li class="es-tile" data-k="ralvasend">
+      <div class="es-page" style="background:var(--estate-ralvasend-page)"><i style="background:var(--estate-ralvasend)"></i></div>
+      <div class="es-name">ralvasend <span class="es-tag">ink, no hue</span></div>
+      <div class="es-hex" data-hex="--estate-ralvasend"></div>
+      <div class="es-ratio" data-ratio="ralvasend"></div>
+      <div class="es-src">--action-bg · ralvasend/site</div>
+    </li>
+    <li class="es-tile" data-k="ralvagym">
+      <div class="es-page" style="background:var(--estate-ralvagym-page)"><i style="background:var(--estate-ralvagym)"></i></div>
+      <div class="es-name">ralvagym <span class="es-tag">accent</span></div>
+      <div class="es-hex" data-hex="--estate-ralvagym"></div>
+      <div class="es-ratio" data-ratio="ralvagym"></div>
+      <div class="es-src">--fill-accent · ralvagym/site</div>
+    </li>
+    <li class="es-tile es-collide" data-k="ralvadocket">
+      <div class="es-page" style="background:var(--estate-ralvadocket-page)"><i style="background:var(--estate-ralvadocket)"></i></div>
+      <div class="es-name">ralvadocket <span class="es-tag">accent</span></div>
+      <div class="es-hex" data-hex="--estate-ralvadocket"></div>
+      <div class="es-ratio" data-ratio="ralvadocket"></div>
+      <div class="es-src">--color-accent · ralvadocket/site</div>
+    </li>
+    <li class="es-tile" data-k="edge">
+      <div class="es-page" style="background:var(--estate-edge-page)"><i style="background:var(--estate-edge)"></i></div>
+      <div class="es-name">repuestos-edge <span class="es-tag">accent</span></div>
+      <div class="es-hex" data-hex="--estate-edge"></div>
+      <div class="es-ratio" data-ratio="edge"></div>
+      <div class="es-src">--color-accent · insiders/web</div>
+    </li>
+    <li class="es-tile" data-k="ralvarez-dev">
+      <div class="es-page" style="background:var(--estate-ralvarez-dev-page)"><i style="background:var(--estate-ralvarez-dev)"></i></div>
+      <div class="es-name">ralvarez.dev <span class="es-tag">accent</span></div>
+      <div class="es-hex" data-hex="--estate-ralvarez-dev"></div>
+      <div class="es-ratio" data-ratio="ralvarez-dev"></div>
+      <div class="es-src">--color-accent · tokyo-night</div>
+    </li>
+    <li class="es-tile es-slot" aria-label="ralvaledger: no colour assigned">
+      <div class="es-page es-empty"></div>
+      <div class="es-name">ralvaledger <span class="es-tag">empty</span></div>
+      <div class="es-hex">no colour yet</div>
+      <div class="es-ratio">owner decision open</div>
+      <div class="es-src">no UI, no tokens</div>
+    </li>
+  </ul>
+  <div class="es-clash" data-clash>
+    <div class="es-clash-chips"><span class="es-chip" style="background:var(--estate-ralvadocket)"></span><span class="es-chip" style="background:var(--estate-ralvafi)"></span></div>
+    <p class="es-clash-text"><b>ralvadocket and ralvafi are one hue.</b> <span data-clash-nums></span></p>
+  </div>
+</section>
+<section class="pair-cell" data-palette="tokyo-night" data-theme="light" aria-labelledby="es-h-light">
+  <h2 class="pv-label" id="es-h-light">light</h2>
+  <ul class="es-grid">
+    <li class="es-tile es-collide" data-k="ralvafi">
+      <div class="es-page" style="background:var(--estate-ralvafi-page)"><i style="background:var(--estate-ralvafi)"></i></div>
+      <div class="es-name">ralvafi <span class="es-tag">mark</span></div>
+      <div class="es-hex" data-hex="--estate-ralvafi"></div>
+      <div class="es-ratio" data-ratio="ralvafi"></div>
+      <div class="es-src">--brand-mark · ralvafi/site</div>
+    </li>
+    <li class="es-tile" data-k="ralvapass">
+      <div class="es-page" style="background:var(--estate-ralvapass-page)"><i style="background:var(--estate-ralvapass)"></i></div>
+      <div class="es-name">ralvapass <span class="es-tag">ink, no hue</span></div>
+      <div class="es-hex" data-hex="--estate-ralvapass"></div>
+      <div class="es-ratio" data-ratio="ralvapass"></div>
+      <div class="es-src">--accent-solid · ralvapass/site</div>
+    </li>
+    <li class="es-tile" data-k="ralvasend">
+      <div class="es-page" style="background:var(--estate-ralvasend-page)"><i style="background:var(--estate-ralvasend)"></i></div>
+      <div class="es-name">ralvasend <span class="es-tag">ink, no hue</span></div>
+      <div class="es-hex" data-hex="--estate-ralvasend"></div>
+      <div class="es-ratio" data-ratio="ralvasend"></div>
+      <div class="es-src">--action-bg · ralvasend/site</div>
+    </li>
+    <li class="es-tile" data-k="ralvagym">
+      <div class="es-page" style="background:var(--estate-ralvagym-page)"><i style="background:var(--estate-ralvagym)"></i></div>
+      <div class="es-name">ralvagym <span class="es-tag">accent</span></div>
+      <div class="es-hex" data-hex="--estate-ralvagym"></div>
+      <div class="es-ratio" data-ratio="ralvagym"></div>
+      <div class="es-src">--fill-accent · ralvagym/site</div>
+    </li>
+    <li class="es-tile es-collide" data-k="ralvadocket">
+      <div class="es-page" style="background:var(--estate-ralvadocket-page)"><i style="background:var(--estate-ralvadocket)"></i></div>
+      <div class="es-name">ralvadocket <span class="es-tag">accent</span></div>
+      <div class="es-hex" data-hex="--estate-ralvadocket"></div>
+      <div class="es-ratio" data-ratio="ralvadocket"></div>
+      <div class="es-src">--color-accent · ralvadocket/site</div>
+    </li>
+    <li class="es-tile" data-k="edge">
+      <div class="es-page" style="background:var(--estate-edge-page)"><i style="background:var(--estate-edge)"></i></div>
+      <div class="es-name">repuestos-edge <span class="es-tag">accent</span></div>
+      <div class="es-hex" data-hex="--estate-edge"></div>
+      <div class="es-ratio" data-ratio="edge"></div>
+      <div class="es-src">--color-accent · insiders/web</div>
+    </li>
+    <li class="es-tile" data-k="ralvarez-dev">
+      <div class="es-page" style="background:var(--estate-ralvarez-dev-page)"><i style="background:var(--estate-ralvarez-dev)"></i></div>
+      <div class="es-name">ralvarez.dev <span class="es-tag">accent</span></div>
+      <div class="es-hex" data-hex="--estate-ralvarez-dev"></div>
+      <div class="es-ratio" data-ratio="ralvarez-dev"></div>
+      <div class="es-src">--color-accent · tokyo-night</div>
+    </li>
+    <li class="es-tile es-slot" aria-label="ralvaledger: no colour assigned">
+      <div class="es-page es-empty"></div>
+      <div class="es-name">ralvaledger <span class="es-tag">empty</span></div>
+      <div class="es-hex">no colour yet</div>
+      <div class="es-ratio">owner decision open</div>
+      <div class="es-src">no UI, no tokens</div>
+    </li>
+  </ul>
+  <div class="es-clash" data-clash>
+    <div class="es-clash-chips"><span class="es-chip" style="background:var(--estate-ralvadocket)"></span><span class="es-chip" style="background:var(--estate-ralvafi)"></span></div>
+    <p class="es-clash-text"><b>ralvadocket and ralvafi are one hue.</b> <span data-clash-nums></span></p>
+  </div>
+</section>
+</div>
+<div class="pv-note">Values copied from each product's tokens (tokens/estate.css lists the files). The ratio is the mark colour on that product's page, non-text (3:1). ralvapass and ralvasend have no accent hue: the entry is their ink. ralvaledger is an empty slot: no colour is proposed here. Hue and distance are OKLab, computed live.</div>
+</main>
+<script>
+(function(){
+  function rgb(c){var m=c.match(/[\d.]+/g);return [+m[0],+m[1],+m[2]];}
+  function lin(v){v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4);}
+  function lum(c){var r=rgb(c);return .2126*lin(r[0])+.7152*lin(r[1])+.0722*lin(r[2]);}
+  function ratio(a,b){var x=lum(a),y=lum(b);if(x<y){var t=x;x=y;y=t;}return (x+.05)/(y+.05);}
+  function hex(c){return '#'+rgb(c).map(function(v){return ('0'+Math.round(v).toString(16)).slice(-2);}).join('');}
+  function lab(c){var r=rgb(c).map(lin),l=Math.cbrt(.4122214708*r[0]+.5363325363*r[1]+.0514459929*r[2]),m=Math.cbrt(.2119034982*r[0]+.6806995451*r[1]+.1073969566*r[2]),s=Math.cbrt(.0883024619*r[0]+.2817188376*r[1]+.6299787005*r[2]);
+    return [.2104542553*l+.793617785*m-.0040720468*s,1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s];}
+  function hue(c){var l=lab(c);return (Math.atan2(l[2],l[1])*180/Math.PI+360)%360;}
+  function dE(a,b){var x=lab(a),y=lab(b);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2]);}
+  function val(el,t){var p=document.createElement('span');p.style.cssText='position:absolute;visibility:hidden;color:var('+t+')';el.appendChild(p);var c=getComputedStyle(p).color;el.removeChild(p);return c;}
+  document.querySelectorAll('.pair > section').forEach(function(cell){
+    cell.querySelectorAll('.es-tile[data-k]').forEach(function(t){
+      var k=t.dataset.k,mark=val(t,'--estate-'+k),page=val(t,'--estate-'+k+'-page');
+      t.querySelector('[data-hex]').textContent=hex(mark);
+      t.querySelector('[data-ratio]').textContent=ratio(mark,page).toFixed(2)+' : 1 on '+hex(page);
+    });
+    var a=val(cell,'--estate-ralvadocket'),b=val(cell,'--estate-ralvafi');
+    cell.querySelector('[data-clash-nums]').textContent=hex(a)+' and '+hex(b)+': hue '+hue(a).toFixed(1)+'° and '+hue(b).toFixed(1)+'°, distance '+dE(a,b).toFixed(3)+' (roughly 0.02 is the smallest difference most people notice).';
+  });
+})();
+</script>
+</body></html>
