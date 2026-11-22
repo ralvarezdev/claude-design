@@ -52,8 +52,6 @@ in the source repos.
   review: [Theme audit](../reviews/2026-11-07-theme-audit.md)
 - [ ] Look at every converted card in light mode and in Firefox and WebKit (only Chromium dark and the three flavour renders were checked)  #claude-design  P2
   change: [Components and registry](../changes/2026-11-07-components-and-registry.md)
-- [ ] Fill the empty `AGENTS.md` (commands: `python3 scripts/check-registry.py`, docs linter; layout; boundaries) and add the docs pointer section  #claude-design  P3
-  change: [Components and registry](../changes/2026-11-07-components-and-registry.md)
 - [ ] Run `scripts/check-registry.py` and the docs linter in a pre-commit hook or CI job  #claude-design  P3
   change: [Components and registry](../changes/2026-11-07-components-and-registry.md)
 - [ ] Fix the older cards against axe (WCAG 2.2 AA): `--color-faint` labels and notes measure 2.5:1 on tokyo-night light and 2:1 on dark, and the cards lack a `main` and an `h1`; the `pv-aa` body class and `h1.pv-label` already fix it on the new cards (checked: `comp-nav` and `comp-status` still fail)  #claude-design  P2

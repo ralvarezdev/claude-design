@@ -59,6 +59,12 @@ disagree.
   fallback, so the three landings that define 320 ms get 320 ms and ralvadocket gets 150 ms: the fallback is step 1 of
   the scale, not step 2. Worth a fix in the package.
 
+## Agent guide
+
+`AGENTS.md` is filled: purpose, the three commands, layout, the conventions that the code alone does not teach (module
+and card edits, scoped specimens, axe rules, motion, sourcing values) and boundaries. It points at `docs/README.md`
+instead of restating the docs conventions.
+
 ## Not covered
 
 `site-footer` has no version, licence or sibling products: the package footer does not carry them. Hero, section and
