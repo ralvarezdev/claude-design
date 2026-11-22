@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reduced motion</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components/index.css">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('has-motion');</script>
+<script src="../theme-picker.js" data-ui="none"></script>
+<style>
+  .rm-state{display:inline-block;margin:0 0 12px;padding:6px 10px;border:1px solid var(--color-border-strong);border-radius:var(--radius-control);font:600 12px/1.4 var(--font-mono);color:var(--color-text);}
+  .rm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin:0;padding:0;list-style:none;}
+  .rm-rule{padding:12px;background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-md);font:12px/1.55 var(--font-mono);color:var(--color-muted);}
+  .rm-rule h2{margin:0 0 6px;font:600 13px/1.4 var(--font-sans);letter-spacing:0;color:var(--color-text);}
+  .rm-rule p{margin:0 0 8px;max-width:none;color:inherit;font:inherit;}
+  .rm-out{color:var(--color-text);font-weight:600;}
+  .rm-pre{margin:0;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-md);font:12px/1.55 var(--font-mono);color:var(--color-text);}
+  .rm-btn{min-height:36px;padding:0 14px;border:1px solid var(--color-border-strong);border-radius:var(--radius-control);background:var(--color-bg);color:var(--color-text);font:500 12px/1 var(--font-mono);cursor:pointer;transition:background var(--t-base),border-color var(--t-base);}
+  .rm-btn:hover{background:var(--color-elevated);border-color:var(--color-accent);}
+  .rm-btn:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px;}
+  .rm-reveal{padding:8px 10px;border:1px solid var(--color-border);background:var(--color-bg);}
+  .has-motion .rm-reveal{opacity:0;transform:translateY(12px);transition:opacity var(--duration-3) var(--ease-out),transform var(--duration-3) var(--ease-out);}
+  .has-motion .rm-reveal.is-visible{opacity:1;transform:none;}
+  .rm-num{font:700 22px/1.2 var(--font-mono);color:var(--color-text);font-variant-numeric:tabular-nums;}
+  .rm-lines{display:grid;gap:2px;margin-top:14px;font:12px/1.5 var(--font-mono);color:var(--color-muted);}
+</style>
+</head><body class="pv pv-aa">
+<main>
+<h1 class="pv-label">Reduced motion · the rule, and what each part does</h1>
+<p class="rm-state" id="state" role="status"></p>
+<ul class="rm-grid">
+  <li class="rm-rule">
+    <h2>1. Durations collapse to 0</h2>
+    <p>foundation.css sets every <code>--duration-*</code>, <code>--t-*</code> and <code>--stagger</code> to 0 under the query, so a state change is instant, with no per-component rule.</p>
+    <p>Now: <span class="rm-out" id="dur"></span></p>
+    <button type="button" class="rm-btn" id="hover">Hover or press me</button>
+  </li>
+  <li class="rm-rule">
+    <h2>2. Scripted motion is armed by a class</h2>
+    <p>Reveals, films and the count-up run only under <code>html.has-motion</code>, which the page sets only when the query does not match. Without it nothing is ever hidden.</p>
+    <p>Now: <span class="rm-out" id="armed"></span></p>
+    <div class="rm-reveal" id="reveal">One-shot reveal: ends at opacity 1</div>
+  </li>
+  <li class="rm-rule">
+    <h2>3. The count ends on the final value</h2>
+    <p>countTo eases out from 0 and always ends exactly on the target. With motion off it writes the target at once.</p>
+    <div class="rm-num" id="num" aria-live="off">1,284</div>
+    <button type="button" class="rm-btn" id="run">Run the count</button>
+  </li>
+  <li class="rm-rule">
+    <h2>4. Infinite animations stop</h2>
+    <p>The caret blinks forever otherwise (WCAG 2.2.2). Under the query its animation is none.</p>
+    <p>Now: <span class="rm-out" id="caret-state"></span> <span class="caret" id="caret" aria-hidden="true"></span></p>
+  </li>
+</ul>
+<h2 class="pv-label pv-label-2">The page's boot line and the rule</h2>
+<pre class="rm-pre">&lt;script&gt;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    document.documentElement.classList.add('has-motion')
+&lt;/script&gt;
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-1: 0ms; /* ...every duration, --t-*, --stagger */ }
+}</pre>
+<div class="rm-lines"><span>Test it: DevTools, Rendering, "Emulate CSS media feature prefers-reduced-motion".</span></div>
+</main>
+<script>
+(function(){
+  var root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function raw(t){return getComputedStyle(root).getPropertyValue(t).trim();}
+  document.getElementById('state').textContent='prefers-reduced-motion: '+(reduce?'reduce':'no-preference');
+  document.getElementById('dur').textContent='--duration-3 = '+raw('--duration-3')+', --t-base = '+raw('--t-base');
+  document.getElementById('armed').textContent=root.classList.contains('has-motion')?'has-motion is set':'has-motion is not set';
+  var cs=getComputedStyle(document.getElementById('caret'));
+  document.getElementById('caret-state').textContent='animation-name: '+cs.animationName;
+  var rv=document.getElementById('reveal');
+  if(!('IntersectionObserver' in window))rv.classList.add('is-visible');
+  else{var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting;})){io.disconnect();rv.classList.add('is-visible');}},{rootMargin:'0px 0px -12% 0px'});io.observe(rv);}
+  var num=document.getElementById('num'),run=document.getElementById('run'),TO=1284,raf=0;
+  function fmt(v){return Math.round(v).toLocaleString('en-US');}
+  run.addEventListener('click',function(){
+    cancelAnimationFrame(raf);
+    if(!root.classList.contains('has-motion')){num.textContent=fmt(TO);return;}
+    var dur=parseFloat(raw('--duration-count'))||1200,start=null;
+    function f(now){if(start===null)start=now;var p=Math.min(1,(now-start)/dur);num.textContent=fmt(p<1?TO*(1-Math.pow(1-p,4)):TO);if(p<1)raf=requestAnimationFrame(f);}
+    raf=requestAnimationFrame(f);
+  });
+})();
+</script>
+</body></html>

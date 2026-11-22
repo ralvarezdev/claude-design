@@ -45,6 +45,20 @@ disagree.
 - The review said the ralvagym app is teal on cool grey. Its web tokens are now Magnesio (`--series` `#c5f03a` dark,
   `#507200` light), the same as the landing, so the app no longer differs.
 
+## Motion
+
+- `tokens/foundation.css`: `--duration-1..4` = 160 / 320 / 640 / 1100 ms (the scale ralvafi, ralvasend and ralvagym
+  define), `--duration-theme` 520 ms and `--ease-in-out` (`useTheme` defaults), `--duration-count` 1200 ms and
+  `--ease-out-quart` (the CSS twin of `film.ts` `easeOut`, within 0.006 of `1 - (1 - p)^4`), `--stagger` 70 ms.
+  `--ease-out` was already the curve all five landings share. `--duration-fast|base|slow` stay for component hover.
+- Under `prefers-reduced-motion: reduce` every duration, `--t-*` and `--stagger` is 0, and the `.caret` blink stops
+  (`components/text.css`). Scripted motion stays behind `html.has-motion`.
+- Cards `motion-tokens` and `motion-reduced`, checked with the media feature emulated: durations resolve to 0 ms, the
+  count-up writes `1,284` at once, the caret has `animation-name: none`, nothing is left hidden.
+- `section-rail` now reads `--duration-1`. The package's `section-rail.css` reads `--duration-2` with a 160 ms
+  fallback, so the three landings that define 320 ms get 320 ms and ralvadocket gets 150 ms: the fallback is step 1 of
+  the scale, not step 2. Worth a fix in the package.
+
 ## Not covered
 
 `site-footer` has no version, licence or sibling products: the package footer does not carry them. Hero, section and

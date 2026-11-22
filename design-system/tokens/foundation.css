@@ -50,6 +50,22 @@
   --duration-base: 150ms;
   --duration-slow: 250ms;
 
+  /* Landing motion set (cards: motion-tokens, motion-reduced). Read from
+     @ralvarez-ts/ui-landing 0.3.0 and the five landings: 160 / 320 / 640 / 1100
+     is the scale ralvafi, ralvasend and ralvagym define; --ease-in-out and
+     --duration-theme are useTheme's defaults; --ease-out-quart is the CSS twin
+     of film.ts easeOut (1 - (1 - p)^4, max error 0.006); --duration-count is
+     countTo's default. --ease-out above is the one all five landings share. */
+  --duration-1: 160ms;      /* hover, colour, rail tick */
+  --duration-2: 320ms;      /* a short slide, a film step settling */
+  --duration-3: 640ms;      /* one-shot reveal */
+  --duration-4: 1100ms;     /* a film step, the hero */
+  --duration-theme: 520ms;  /* theme circle reveal */
+  --duration-count: 1200ms; /* count-up */
+  --stagger: 70ms;          /* delay step between siblings in a reveal */
+  --ease-in-out: cubic-bezier(.65,0,.35,1);
+  --ease-out-quart: cubic-bezier(.25,1,.5,1);
+
   /* Stacking */
   --z-sticky: 10; --z-overlay: 40; --z-modal: 50; --z-dropdown: 60; --z-toast: 70;
 
@@ -62,4 +78,18 @@
   --lang-yaml:  var(--color-warning);
   --lang-sh:    var(--color-success);
   --lang-md:    var(--color-muted);
+}
+
+/* Reduced motion: every duration is 0, so no transition or reveal plays and a
+   state change is instant. Infinite animations (the caret) stop in their own
+   module; JavaScript motion (reveals, films, count-up) is armed only when
+   html.has-motion is set, which the page sets only when this query does not
+   match. Rule card: preview/motion-reduced.html. */
+@media (prefers-reduced-motion: reduce){
+  :root{
+    --t-fast: 0s;  --t-base: 0s;  --t-slow: 0s;
+    --duration-fast: 0ms;  --duration-base: 0ms;  --duration-slow: 0ms;
+    --duration-1: 0ms;  --duration-2: 0ms;  --duration-3: 0ms;  --duration-4: 0ms;
+    --duration-theme: 0ms;  --duration-count: 0ms;  --stagger: 0ms;
+  }
 }

@@ -26,7 +26,7 @@
   transform: translateY(10px);
 }
 .has-motion .film .film__step{
-  transition: transform .5s var(--ease-out), visibility 0s;
+  transition: transform var(--duration-3) var(--ease-out), visibility 0s;
 }
 
 .film-control{

@@ -56,6 +56,8 @@ window.DS_REGISTRY = {
     {"id": "palette-magnesio", "title": "Palette · Magnesio (ralvagym)", "group": "foundations", "type": "card", "path": "preview/palette-magnesio.html", "modules": ["swatch"], "status": "ready", "flavours": "none", "h": 520},
     {"id": "palette-edge", "title": "Palette · Edge (repuestos-edge)", "group": "foundations", "type": "card", "path": "preview/palette-edge.html", "modules": ["swatch"], "status": "ready", "flavours": "none", "h": 520},
     {"id": "palette-estate", "title": "Palette · Estate accents", "group": "foundations", "type": "card", "path": "preview/palette-estate.html", "modules": [], "status": "ready", "flavours": "none", "h": 620},
+    {"id": "motion-tokens", "title": "Motion · durations and easings", "group": "foundations", "type": "card", "path": "preview/motion-tokens.html", "modules": [], "status": "ready", "flavours": "all", "h": 760},
+    {"id": "motion-reduced", "title": "Motion · reduced-motion rule", "group": "foundations", "type": "card", "path": "preview/motion-reduced.html", "modules": [], "status": "ready", "flavours": "all", "h": 640},
     {"id": "style-calm", "title": "Style · Calm (ralvafi)", "group": "foundations", "type": "card", "path": "preview/style-calm.html", "modules": ["swatch"], "status": "ready", "flavours": "none", "h": 240},
     {"id": "comp-badges", "title": "Badges & pills", "group": "components", "type": "card", "path": "preview/comp-badges.html", "modules": ["badge"], "status": "ready", "flavours": "all", "h": 248},
     {"id": "comp-buttons", "title": "Buttons", "group": "components", "type": "card", "path": "preview/comp-buttons.html", "modules": ["button"], "status": "ready", "flavours": "all", "h": 167},

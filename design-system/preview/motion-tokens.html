@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion tokens</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components/index.css">
+<script src="../theme-picker.js" data-ui="none"></script>
+<style>
+  .mo-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 12px;}
+  .mo-play{min-height:36px;padding:0 14px;border:1px solid var(--color-border-strong);border-radius:var(--radius-control);background:var(--color-card);color:var(--color-text);font:500 12px/1 var(--font-mono);cursor:pointer;}
+  .mo-play:hover{border-color:var(--color-accent);}
+  .mo-play:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px;}
+  .mo-state{font:12px/1.4 var(--font-mono);color:var(--color-muted);}
+  .mo-rows{display:grid;gap:8px;margin:0;padding:0;list-style:none;}
+  .mo-row{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:6px 16px;align-items:center;padding:10px 12px;background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-md);}
+  .mo-name{font:600 12px/1.4 var(--font-mono);color:var(--color-text);}
+  .mo-val{display:block;font-weight:400;color:var(--color-muted);}
+  .mo-use{grid-column:2;font:12px/1.5 var(--font-mono);color:var(--color-muted);}
+  .mo-track{position:relative;height:14px;border-bottom:1px solid var(--color-border-strong);}
+  .mo-dot{position:absolute;left:0;bottom:-4px;width:12px;height:12px;border-radius:50%;background:var(--color-accent);transition:left var(--d,0ms) var(--e,linear);}
+  .is-on .mo-dot{left:calc(100% - 12px);}
+  .mo-curves{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0;padding:0;list-style:none;}
+  .mo-curve{padding:10px 12px;background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-md);font:12px/1.5 var(--font-mono);color:var(--color-muted);}
+  .mo-curve svg{display:block;width:100%;max-width:120px;height:auto;margin:0 0 6px;overflow:visible;}
+  .mo-axis{stroke:var(--color-border-strong);stroke-width:1;fill:none;}
+  .mo-line{stroke:var(--color-accent);stroke-width:2;fill:none;}
+</style>
+</head><body class="pv pv-aa">
+<main>
+<h1 class="pv-label">Motion · one duration and easing set, read from ui-landing and the landings</h1>
+<div class="mo-head">
+  <button type="button" class="mo-play" id="play" aria-pressed="false">Play the four durations</button>
+  <span class="mo-state" id="state" role="status"></span>
+</div>
+<h2 class="pv-label">Durations</h2>
+<ul class="mo-rows" id="rows">
+  <li class="mo-row" data-d="--duration-1" data-e="--ease-out"><div class="mo-name">--duration-1 <span class="mo-val"></span></div><div class="mo-track" aria-hidden="true"><i class="mo-dot"></i></div><div class="mo-use">hover, colour, rail tick. ralvafi, ralvasend and ralvagym define 160; ui-landing's rail falls back to 160.</div></li>
+  <li class="mo-row" data-d="--duration-2" data-e="--ease-out"><div class="mo-name">--duration-2 <span class="mo-val"></span></div><div class="mo-track" aria-hidden="true"><i class="mo-dot"></i></div><div class="mo-use">a short slide, a film step settling. 320 in the same three.</div></li>
+  <li class="mo-row" data-d="--duration-3" data-e="--ease-out"><div class="mo-name">--duration-3 <span class="mo-val"></span></div><div class="mo-track" aria-hidden="true"><i class="mo-dot"></i></div><div class="mo-use">one-shot reveal (ralvagym <code>.reveal</code>, staggered by --stagger, 70 ms). 640 in the same three.</div></li>
+  <li class="mo-row" data-d="--duration-4" data-e="--ease-out"><div class="mo-name">--duration-4 <span class="mo-val"></span></div><div class="mo-track" aria-hidden="true"><i class="mo-dot"></i></div><div class="mo-use">a film step, the hero. 1100 in the same three.</div></li>
+  <li class="mo-row" data-d="--duration-theme" data-e="--ease-in-out"><div class="mo-name">--duration-theme <span class="mo-val"></span></div><div class="mo-track" aria-hidden="true"><i class="mo-dot"></i></div><div class="mo-use">the theme circle reveal: useTheme's default, with --ease-in-out.</div></li>
+  <li class="mo-row" data-d="--duration-count" data-e="--ease-out-quart"><div class="mo-name">--duration-count <span class="mo-val"></span></div><div class="mo-track" aria-hidden="true"><i class="mo-dot"></i></div><div class="mo-use">countTo's default, with --ease-out-quart.</div></li>
+</ul>
+<h2 class="pv-label pv-label-2">Easings</h2>
+<ul class="mo-curves" id="curves"></ul>
+<div class="pv-note">ralvapass and ralvadocket still map their steps onto 100 / 150 / 250 plus 600 and 450 ms (the package's fast, base, slow): they join this set when they migrate. --duration-fast, -base and -slow stay for component hover and focus in this system. Under reduced motion every one of these is 0 ms (card: motion-reduced).</div>
+</main>
+<script>
+(function(){
+  var root=document.documentElement,cs=function(){return getComputedStyle(root);};
+  function raw(t){return cs().getPropertyValue(t).trim();}
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  var rows=[].slice.call(document.querySelectorAll('.mo-row'));
+  rows.forEach(function(r){r.querySelector('.mo-val').textContent=raw(r.dataset.d)+' · '+r.dataset.e;
+    r.style.setProperty('--d',raw(r.dataset.d));r.style.setProperty('--e',raw(r.dataset.e));});
+  document.getElementById('state').textContent=reduce.matches?'prefers-reduced-motion: reduce. Every duration is 0 ms, so the dots jump.':'prefers-reduced-motion: no-preference.';
+  var btn=document.getElementById('play'),on=false;
+  btn.addEventListener('click',function(){on=!on;btn.setAttribute('aria-pressed',String(on));rows.forEach(function(r){r.classList.toggle('is-on',on);});});
+  // easing curves, drawn from the tokens' own values
+  var NS='http://www.w3.org/2000/svg',list=document.getElementById('curves');
+  [['--ease-out','all five landings'],['--ease-in-out','useTheme; ralvafi, ralvasend, ralvagym'],['--ease-out-quart','film.ts easeOut, 1 - (1 - p)^4']].forEach(function(e){
+    var v=raw(e[0]),n=v.match(/-?[\d.]+/g).map(Number),W=120,H=80;
+    function bz(t,a,b){return 3*(1-t)*(1-t)*t*a+3*(1-t)*t*t*b+t*t*t;}
+    var d='M0 '+H;for(var i=1;i<=40;i++){var t=i/40;d+=' L'+(bz(t,n[0],n[2])*W).toFixed(1)+' '+(H-bz(t,n[1],n[3])*H).toFixed(1);}
+    var li=document.createElement('li');li.className='mo-curve';
+    li.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Curve of '+e[0]+'"><path class="mo-axis" d="M0 0V'+H+'H'+W+'"/><path class="mo-line" d="'+d+'"/></svg><b style="color:var(--color-text)">'+e[0]+'</b><br>'+v+'<br>'+e[1];
+    list.appendChild(li);
+  });
+})();
+</script>
+</body></html>

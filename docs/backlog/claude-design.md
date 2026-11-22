@@ -42,8 +42,6 @@ in the source repos.
   review: [Landing pages estate review](../reviews/2026-11-21-landing-pages-estate-review.md)
 - [ ] Capture each product's landing and app first screen in light and dark as kit thumbnails, from the demo or mock builds  #claude-design  P3
   review: [Landing pages estate review](../reviews/2026-11-21-landing-pages-estate-review.md)
-- [ ] Add motion tokens (one duration and easing set) and a reduced-motion rule card  #claude-design  P2
-  review: [Landing pages estate review](../reviews/2026-11-21-landing-pages-estate-review.md)
 - [ ] Add a side-by-side matrix card: every palette in dark and light, scoped on one page, to complement the gallery picker  #claude-design  P3
   change: [Modular flavours](../changes/2026-11-07-modular-flavours.md)
 - [ ] Logos and marks: bring in the per-app marks (ralvafi cursor, ralvapass keyhole, ralvasend bell, ralvadocket square) and the brand-kit rose / sky / sky-lighter marks as `currentColor` SVGs; update the brand preview cards. Blocked until the marks are finished  #claude-design  P2
@@ -58,6 +56,8 @@ in the source repos.
   change: [Components and registry](../changes/2026-11-07-components-and-registry.md)
 - [ ] Run `scripts/check-registry.py` and the docs linter in a pre-commit hook or CI job  #claude-design  P3
   change: [Components and registry](../changes/2026-11-07-components-and-registry.md)
+- [ ] Fix the older cards against axe (WCAG 2.2 AA): `--color-faint` labels and notes measure 2.5:1 on tokyo-night light and 2:1 on dark, and the cards lack a `main` and an `h1`; the `pv-aa` body class and `h1.pv-label` already fix it on the new cards (checked: `comp-nav` and `comp-status` still fail)  #claude-design  P2
+  change: [Estate cards](../changes/2026-11-22-estate-cards.md)
 - [ ] Wire density tokens (`--row-h`, `--control-h`, `--card-pad`) into the kit components so `data-density` has a visible effect  #claude-design  P3
   change: [Modular flavours](../changes/2026-11-07-modular-flavours.md)
 - [ ] Make a scoped light element pick up light shadows without its own `data-style`  #claude-design  P3

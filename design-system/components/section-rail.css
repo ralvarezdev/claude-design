@@ -51,7 +51,7 @@
   width: 14px;
   height: 2px;
   background: var(--ui-section-rail-tick);
-  transition: width var(--duration-base) var(--ease-out), background var(--duration-base);
+  transition: width var(--duration-1) var(--ease-out), background var(--duration-1);
 }
 .ui-section-rail a[aria-current]::before{
   width: 28px;
@@ -67,7 +67,7 @@
   color: var(--ui-section-rail-label-text);
   opacity: 0;
   transform: translateX(-4px);
-  transition: opacity var(--duration-base), transform var(--duration-base) var(--ease-out);
+  transition: opacity var(--duration-1), transform var(--duration-1) var(--ease-out);
 }
 .ui-section-rail:hover .ui-section-rail__label,
 .ui-section-rail a:focus-visible .ui-section-rail__label{
