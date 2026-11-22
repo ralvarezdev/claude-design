@@ -1,0 +1,32 @@
+/* ============================================================
+   Roles: band — the inverse band of @ralvarez-ts/ui-landing 0.3.0
+   (src/band.css). The band paints the OPPOSITE theme's surface and
+   status hues, so a status word inside it reads in both page themes
+   without the page re-declaring them. The values are fixed zinc, as
+   in the package: they do not follow data-palette.
+   Default page theme here is dark, so the default band is light; the
+   package defaults the other way because its landings always set
+   data-theme. Scoped by the page's data-theme, not the band's.
+   ============================================================ */
+
+.ui-band[data-tone="inverse"]{
+  --band-surface: #fafafa;
+  --band-raised: #ffffff;
+  --band-text: #09090b;
+  --band-text-muted: #52525b;
+  --band-border: #e4e4e7;
+  --band-status-sent: #0f6b4b;
+  --band-status-queued: #8a5a00;
+  --band-status-failed: #b0124f;
+}
+
+[data-theme="light"] .ui-band[data-tone="inverse"]{
+  --band-surface: #09090b;
+  --band-raised: #121214;
+  --band-text: #fafafa;
+  --band-text-muted: #a1a1aa;
+  --band-border: #27272a;
+  --band-status-sent: #4ade80;
+  --band-status-queued: #fbbf24;
+  --band-status-failed: #ff6f91;
+}

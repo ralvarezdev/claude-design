@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Band</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components/index.css">
+<script src="../theme-picker.js" data-ui="none"></script>
+<style>
+  .bd-pad{padding:28px 24px;}
+  .bd-row{display:flex;flex-wrap:wrap;gap:8px 28px;margin:12px 0 0;padding:0;list-style:none;font:500 14px/1.4 var(--font-mono);}
+  .bd-h{margin:0;font-size:20px;font-weight:700;color:inherit;}
+  .bd-p{margin:6px 0 0;max-width:60ch;color:var(--band-text-muted);font-size:14px;}
+  .bd-raised{display:inline-block;margin-top:14px;padding:10px 14px;background:var(--band-raised);border:1px solid var(--band-border);border-radius:var(--radius-control);font:500 13px/1.4 var(--font-mono);}
+  .bd-page{padding:20px 24px;border:1px solid var(--color-border);}
+</style>
+</head><body class="pv pv-aa">
+<main>
+<h1 class="pv-label">Band · tone="inverse": the opposite theme's surface, with its own status colours</h1>
+<section class="ui-band" data-tone="inverse" aria-labelledby="bd-h1">
+  <div class="bd-pad">
+    <h2 class="bd-h" id="bd-h1">Delivery, message by message</h2>
+    <p class="bd-p">The band flips with the page theme. Its status words keep their contrast on either surface.</p>
+    <ul class="bd-row">
+      <li>msg_8f2a <span class="ui-band-status" data-status="sent">sent</span></li>
+      <li>msg_8f2b <span class="ui-band-status" data-status="queued">queued</span></li>
+      <li>msg_8f2c <span class="ui-band-status" data-status="failed">failed</span></li>
+    </ul>
+    <span class="bd-raised">raised surface · border</span>
+  </div>
+</section>
+<div class="pv-label pv-label-2">tone="page" · transparent, inherits the page</div>
+<section class="ui-band bd-page" data-tone="page" aria-label="Page-tone band">
+  <span>Same element, no inversion.</span>
+</section>
+<div class="pv-note">Mirrors @ralvarez-ts/ui-landing 0.3.0 Band. Values are fixed zinc (tokens/roles/band.css) and do not follow data-palette. Status text is never colour alone: the word carries the meaning.</div>
+</main>
+</body></html>

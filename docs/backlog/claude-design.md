@@ -17,7 +17,7 @@ in the source repos.
   change: [Modular flavours](../changes/2026-11-07-modular-flavours.md)
 - [ ] Rebuild the products kit as one kit per app (ralvafi, ralvapass, ralvasend, ralvadocket, plus ralvagym, ralvaledger and repuestos-edge) on `components/` and the app presets; rename its own `data-palette="a|b|c"` axis (it collides with the flavour palette axis)  #claude-design  P2
   review: [Theme audit](../reviews/2026-11-07-theme-audit.md)
-- [ ] Add module cards for site header (with mobile disclosure), footer, hero, section and eyebrow policy, from the landing review  #claude-design  P1
+- [ ] Add module cards for hero, section and the eyebrow policy, from the landing review (header, footer, band, rail and film are done)  #claude-design  P2
   review: [Landing pages estate review](../reviews/2026-11-21-landing-pages-estate-review.md)
 - [ ] Add an estate palette card: every product accent, light and dark, with the ralvadocket / ralvafi teal collision and the proposed ralvaledger hue  #claude-design  P1
   review: [Landing pages estate review](../reviews/2026-11-21-landing-pages-estate-review.md)
@@ -36,7 +36,7 @@ in the source repos.
   review: [Landing pages estate review](../reviews/2026-11-21-landing-pages-estate-review.md)
 - [ ] Add presets for ralvagym, ralvadocket, repuestos-edge and ralvaledger in `theme-picker.js`; the ralvaledger preset waits for the hue decision  #claude-design  P2
   review: [Landing pages estate review](../reviews/2026-11-21-landing-pages-estate-review.md)
-- [ ] Add a `band` module (inverted full-bleed section with its own status tokens) and a `site-footer` module with version, licence and sibling products  #claude-design  P2
+- [ ] Extend the `site-footer` module with version, licence and sibling products: `@ralvarez-ts/ui-landing` 0.3.0 has none of them (credit, links, fine print, sources only), so this needs the package first  #claude-design  P3
   review: [Landing pages estate review](../reviews/2026-11-21-landing-pages-estate-review.md)
 - [ ] Draft the `ralva-landing-build` and `ralva-app-ui` skills as designs under `docs/designs/` until the private skills source is decided  #claude-design  P2
   review: [Landing pages estate review](../reviews/2026-11-21-landing-pages-estate-review.md)

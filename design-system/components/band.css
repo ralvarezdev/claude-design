@@ -1,0 +1,24 @@
+/* ============================================================
+   Component: band — full-bleed band. The inverse tone paints the
+   opposite theme's surface and carries its own status colours
+   (tokens/roles/band.css), so a status word inside it reads in
+   both page themes. Mirrors @ralvarez-ts/ui-landing 0.3.0 (Band,
+   src/band.css); the class names are the package's.
+   Markup:  <section class="ui-band" data-tone="inverse|page">
+              <span class="ui-band-status" data-status="sent|queued|failed">sent</span>
+   Reads: --band-surface, --band-text, --band-status-* (band role tokens).
+   ============================================================ */
+
+.ui-band{
+  background: var(--band-surface);
+  color: var(--band-text);
+  width: 100%;
+}
+.ui-band[data-tone="page"]{
+  background: transparent;
+  color: inherit;
+}
+
+.ui-band .ui-band-status[data-status="sent"]{ color: var(--band-status-sent); }
+.ui-band .ui-band-status[data-status="queued"]{ color: var(--band-status-queued); }
+.ui-band .ui-band-status[data-status="failed"]{ color: var(--band-status-failed); }

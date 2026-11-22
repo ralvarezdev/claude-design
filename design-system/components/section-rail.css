@@ -1,0 +1,96 @@
+/* ============================================================
+   Component: section-rail — a tick per section down the left edge,
+   labelled on hover or focus, from 1360 px. Below that the header
+   menu carries the sections and the rail is hidden. Mirrors
+   @ralvarez-ts/ui-landing 0.3.0 (SectionRail, src/section-rail.css);
+   the class names are the package's.
+   Markup:  <nav class="ui-section-rail" aria-label>
+              <ul><li><a href="#id" aria-current="true">
+                <span class="ui-section-rail__label">…</span></a></li></ul></nav>
+   --ui-section-rail-target is the tap height: 28 px clears WCAG 2.2 AA
+   (24 px); ralvapass sets 44 px.
+   Reads: --color-border-strong, --color-accent, --color-muted,
+          --color-text, --color-bg, --color-focus, --font-mono.
+   Only the placement (fixed, left edge) is bound to 1360 px, so the
+   tick styling can be shown at any width inside a specimen frame.
+   ============================================================ */
+
+.ui-section-rail{
+  --ui-section-rail-target: 28px;
+  --ui-section-rail-tick: var(--color-border-strong);
+  --ui-section-rail-current: var(--color-accent);
+  --ui-section-rail-text: var(--color-muted);
+  --ui-section-rail-label-text: var(--color-text);
+  --ui-section-rail-label-bg: var(--color-bg);
+  display: none;
+}
+
+.ui-section-rail ul{
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ui-section-rail a{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--ui-section-rail-target);
+  padding: 2px 6px;
+  color: var(--ui-section-rail-text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+}
+.ui-section-rail a::before{
+  content: '';
+  width: 14px;
+  height: 2px;
+  background: var(--ui-section-rail-tick);
+  transition: width var(--duration-base) var(--ease-out), background var(--duration-base);
+}
+.ui-section-rail a[aria-current]::before{
+  width: 28px;
+  background: var(--ui-section-rail-current);
+}
+.ui-section-rail a:focus-visible{
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+.ui-section-rail__label{
+  padding: 3px 6px;
+  background: var(--ui-section-rail-label-bg);
+  color: var(--ui-section-rail-label-text);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity var(--duration-base), transform var(--duration-base) var(--ease-out);
+}
+.ui-section-rail:hover .ui-section-rail__label,
+.ui-section-rail a:focus-visible .ui-section-rail__label{
+  opacity: 1;
+  transform: none;
+}
+
+@media (min-width: 1360px){
+  .ui-section-rail{
+    display: block;
+    position: fixed;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .ui-section-rail a::before,
+  .ui-section-rail__label{ transition: none; }
+}
+
+@media (forced-colors: active){
+  .ui-section-rail a::before{ background: CanvasText; }
+}

@@ -6,7 +6,10 @@
        <div class="pv-label">Primary &amp; secondary</div>
        <div class="pv-row"> … </div>
    Variants: .pv-flush (no body padding), .pv-label-2 (extra top gap),
-   .pv-note (small faint caption), .pv-grid (auto-fit grid).
+   .pv-note (small faint caption), .pv-grid (auto-fit grid),
+   .pv-aa (body: label and note in --color-muted, so they clear 4.5:1 in
+   every palette; --color-faint does not on tokyo-night dark).
+   A label may be an <h1> (a card needs one heading): the weight is reset.
    Reads tokens only.
    ============================================================ */
 
@@ -28,6 +31,8 @@ body.pv.pv-flush{ padding: 0; }
   margin: 14px 0 10px;
 }
 .pv-label:first-child{ margin-top: 0; }
+h1.pv-label,
+h2.pv-label{ font-weight: 400; line-height: 1.4; }
 .pv-label-2{ margin-top: 18px; }
 
 .pv-row{
@@ -51,3 +56,6 @@ body.pv.pv-flush{ padding: 0; }
   color: var(--color-faint);
   margin-top: 14px;
 }
+
+body.pv.pv-aa .pv-label,
+body.pv.pv-aa .pv-note{ color: var(--color-muted); }

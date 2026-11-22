@@ -36,7 +36,12 @@ window.DS_REGISTRY = {
     {"id": "terminal", "summary": "Terminal block, window chrome, prompt and syntax colours"},
     {"id": "card", "summary": "Project card and feature card"},
     {"id": "mesh", "summary": "Mesh gradient background and grid overlay"},
-    {"id": "swatch", "summary": "Colour, shadow, radius and spacing demo tiles; swatch.js resolves live hex"}
+    {"id": "swatch", "summary": "Colour, shadow, radius and spacing demo tiles; swatch.js resolves live hex"},
+    {"id": "site-header", "summary": "Landing header: brand, section nav, tools; menu disclosure below 860 px (ui-landing 0.3.0)"},
+    {"id": "site-footer", "summary": "Landing footer: family credit, links, fine print, sources disclosure (ui-landing 0.3.0)"},
+    {"id": "band", "summary": "Full-bleed band; the inverse tone carries its own status colours (ui-landing 0.3.0)"},
+    {"id": "section-rail", "summary": "Tick-per-section rail, labelled on hover or focus, from 1360 px (ui-landing 0.3.0)"},
+    {"id": "film", "summary": "Pausable, replayable timeline figure and its play / pause / replay control (ui-landing 0.3.0)"}
   ],
   "items": [
     {"id": "background-mesh", "title": "Mesh gradient background", "group": "foundations", "type": "card", "path": "preview/background-mesh.html", "modules": ["mesh"], "status": "ready", "flavours": "all", "h": 244},
@@ -58,6 +63,11 @@ window.DS_REGISTRY = {
     {"id": "comp-kbd", "title": "Keybindings", "group": "components", "type": "card", "path": "preview/comp-kbd.html", "modules": ["kbd"], "status": "ready", "flavours": "all", "h": 216},
     {"id": "comp-nav", "title": "Nav", "group": "components", "type": "card", "path": "preview/comp-nav.html", "modules": ["nav", "mesh"], "status": "ready", "flavours": "all", "h": 184},
     {"id": "comp-project-card", "title": "Project card", "group": "components", "type": "card", "path": "preview/comp-project-card.html", "modules": ["card"], "status": "ready", "flavours": "all", "h": 331},
+    {"id": "comp-site-header", "title": "Site header", "group": "components", "type": "card", "path": "preview/comp-site-header.html", "modules": ["site-header"], "status": "ready", "flavours": "all", "h": 760},
+    {"id": "comp-site-footer", "title": "Site footer", "group": "components", "type": "card", "path": "preview/comp-site-footer.html", "modules": ["site-footer"], "status": "ready", "flavours": "all", "h": 480},
+    {"id": "comp-band", "title": "Band", "group": "components", "type": "card", "path": "preview/comp-band.html", "modules": ["band"], "status": "ready", "flavours": "all", "h": 500},
+    {"id": "comp-section-rail", "title": "Section rail", "group": "components", "type": "card", "path": "preview/comp-section-rail.html", "modules": ["section-rail"], "status": "ready", "flavours": "all", "h": 720},
+    {"id": "comp-film", "title": "Film and its control", "group": "components", "type": "card", "path": "preview/comp-film.html", "modules": ["film"], "status": "ready", "flavours": "all", "h": 540},
     {"id": "comp-status", "title": "Status indicators", "group": "components", "type": "card", "path": "preview/comp-status.html", "modules": ["status"], "status": "ready", "flavours": "all", "h": 160},
     {"id": "comp-terminal", "title": "Terminal block", "group": "components", "type": "card", "path": "preview/comp-terminal.html", "modules": ["terminal"], "status": "ready", "flavours": "all", "h": 332},
     {"id": "comp-tree", "title": "File tree", "group": "components", "type": "card", "path": "preview/comp-tree.html", "modules": ["tree"], "status": "ready", "flavours": "all", "h": 297},

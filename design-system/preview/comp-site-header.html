@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site header</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components/index.css">
+<script src="../theme-picker.js" data-ui="none"></script>
+<style>
+  .sh-stage{position:relative;min-height:262px;border:1px solid var(--color-border);}
+  .sh-brand{display:inline-flex;align-items:center;min-height:44px;font:600 15px/1 var(--font-mono);color:var(--color-text);text-decoration:none;}
+  .sh-brand b{font-weight:600;color:var(--color-accent-text);}
+  .sh-tool{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;border:1px solid var(--color-border);border-radius:var(--radius-control);background:transparent;color:inherit;cursor:pointer;}
+  .sh-tool:focus-visible,.sh-docs:focus-visible,.sh-signin:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px;}
+  .sh-docs{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--color-muted);font-size:14px;}
+  .sh-signin{display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:100%;border:1px solid var(--color-border);border-radius:var(--radius-control);color:var(--color-text);font-weight:600;text-decoration:none;}
+  .sh-body{padding:28px 20px;color:var(--color-muted);font-size:14px;max-width:62ch;}
+  .sh-phone{display:block;width:390px;max-width:100%;height:330px;border:1px solid var(--color-border);background:var(--color-bg);}
+  body.pv-embed{padding:0;}
+  body.pv-embed .pv-label,body.pv-embed .pv-note,body.pv-embed .sh-phone,body.pv-embed .sh-body{display:none;}
+  body.pv-embed .sh-stage{border:0;min-height:330px;}
+</style>
+</head><body class="pv pv-aa">
+<main>
+<h1 class="pv-label">Header · the bar at this width (inline nav from 860 px, menu below)</h1>
+<div class="sh-stage">
+  <header class="ui-site-header">
+    <div class="ui-site-header__bar">
+      <a class="sh-brand" href="#"><b>ralva</b>send</a>
+      <div class="ui-site-header__tools">
+        <span class="ui-site-header__wide"><a class="sh-docs" href="#docs">Docs</a></span>
+        <button type="button" class="sh-tool" aria-label="Theme" data-theme-btn>
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 3a6 6 0 0 1 0 12z" fill="currentColor"/></svg>
+        </button>
+        <button type="button" class="ui-site-header__toggle" aria-expanded="false" aria-controls="site-menu-demo" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M2 5h14M2 9h14M2 13h14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+      <div id="site-menu-demo" class="ui-site-header__menu" data-open="false">
+        <nav class="ui-site-header__nav" aria-label="Sections">
+          <ul>
+            <li><a href="#flow" aria-current="true">Flow</a></li>
+            <li><a href="#retries">Retries</a></li>
+            <li><a href="#console">Console</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+        <div class="ui-site-header__menu-tools"><a class="sh-signin" href="#signin">Sign in</a></div>
+      </div>
+    </div>
+  </header>
+  <p class="sh-body">Sticky at the top of the page. One row at every width; the sections stay reachable in the menu. Escape closes it, and choosing a link closes it too.</p>
+</div>
+<div class="pv-label pv-label-2">Phone · 390 px · menu open</div>
+<iframe class="sh-phone" title="Site header at 390 px with the menu open" id="phone"></iframe>
+<div class="pv-note">Mirrors @ralvarez-ts/ui-landing 0.3.0 SiteHeader. Brand and tools are slots: each product draws its own.</div>
+</main>
+<script>
+(function(){
+  var embed=/[?&]view=phone\b/.test(location.search);
+  if(embed)document.body.classList.add('pv-embed');
+  document.querySelectorAll('.ui-site-header').forEach(function(h){
+    var btn=h.querySelector('.ui-site-header__toggle'),menu=h.querySelector('.ui-site-header__menu');
+    function set(o){btn.setAttribute('aria-expanded',String(o));menu.dataset.open=String(o);}
+    btn.addEventListener('click',function(){set(btn.getAttribute('aria-expanded')!=='true');});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+    menu.addEventListener('click',function(e){
+      var a=e.target.closest('.ui-site-header__nav a');if(!a)return;
+      e.preventDefault();
+      h.querySelectorAll('.ui-site-header__nav a').forEach(function(x){x.removeAttribute('aria-current');});
+      a.setAttribute('aria-current','true');set(false);
+    });
+    h.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();});});
+    if(embed)set(true);
+  });
+  var t=document.querySelector('[data-theme-btn]');
+  if(t)t.addEventListener('click',function(){var T=window.RalvarezTheme;if(T)T.set({theme:T.get().theme==='light'?'dark':'light'});});
+  var f=document.getElementById('phone');
+  if(f&&!embed)f.src=location.pathname+'?view=phone'+(location.search?'&'+location.search.slice(1):'');
+})();
+</script>
+</body></html>

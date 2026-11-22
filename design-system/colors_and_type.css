@@ -53,6 +53,7 @@
 
 @import url('tokens/roles/finance.css');
 @import url('tokens/roles/delivery.css');
+@import url('tokens/roles/band.css');
 
 @import url('tokens/aliases.css');
 @import url('base.css');

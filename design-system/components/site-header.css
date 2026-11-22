@@ -1,0 +1,130 @@
+/* ============================================================
+   Component: site-header — landing header: brand, section nav,
+   tools. Mirrors @ralvarez-ts/ui-landing 0.3.0 (SiteHeader,
+   src/site-header.css); the class names are the package's.
+   Markup:  <header class="ui-site-header"><div class="ui-site-header__bar">
+              <a class="brand">…</a>                        (slot: each product draws its own)
+              <div class="ui-site-header__tools">
+                <span class="ui-site-header__wide">…</span>  (bar from 860 px only)
+                …always-on tools…
+                <button class="ui-site-header__toggle" aria-expanded aria-controls aria-label>
+              </div>
+              <div id class="ui-site-header__menu" data-open="false|true">
+                <nav class="ui-site-header__nav" aria-label><ul><li><a aria-current="true">
+                <div class="ui-site-header__menu-tools">    (phone only)
+            </div></div></header>
+   One row at every width. Below 860 px the nav is a menu panel under
+   the bar (data-open); from 860 px it joins the bar inline.
+   Reads: --color-bg, --color-border, --color-muted, --color-text,
+          --color-accent, --color-focus, --t-base.
+   A page overrides the --ui-site-header-* values only when needed.
+   ============================================================ */
+
+.ui-site-header{
+  --ui-site-header-bg: var(--color-bg);
+  --ui-site-header-border: var(--color-border);
+  --ui-site-header-text: var(--color-muted);
+  --ui-site-header-text-strong: var(--color-text);
+  --ui-site-header-accent: var(--color-accent);
+  --ui-site-header-height: 60px;
+  --ui-site-header-pad: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--ui-site-header-border);
+  background: var(--ui-site-header-bg);
+  color: var(--ui-site-header-text-strong);
+}
+
+.ui-site-header__bar{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 1120px;
+  min-height: var(--ui-site-header-height);
+  margin: 0 auto;
+  padding: 8px var(--ui-site-header-pad);
+}
+
+.ui-site-header__tools{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+.ui-site-header__wide{ display: none; }
+
+.ui-site-header__toggle{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--ui-site-header-border);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ui-site-header__menu{
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: 8px var(--ui-site-header-pad) 16px;
+  border-bottom: 1px solid var(--ui-site-header-border);
+  background: var(--ui-site-header-bg);
+}
+.ui-site-header__menu[data-open="true"]{ display: block; }
+
+.ui-site-header__nav ul{
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ui-site-header__nav a{
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 8px;
+  border-left: 3px solid transparent;
+  color: var(--ui-site-header-text);
+  font-weight: 500;
+  text-decoration: none;
+}
+.ui-site-header__nav a:hover{ color: var(--ui-site-header-text-strong); }
+.ui-site-header__nav a[aria-current="true"]{
+  border-left-color: var(--ui-site-header-accent);
+  color: var(--ui-site-header-text-strong);
+  font-weight: 600;
+}
+.ui-site-header__menu-tools{ margin-top: 8px; }
+
+.ui-site-header__toggle:focus-visible,
+.ui-site-header__nav a:focus-visible{
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (min-width: 860px){
+  .ui-site-header__wide{ display: inline-flex; }
+  .ui-site-header__toggle{ display: none; }
+  /* The menu wrapper dissolves: the nav joins the bar between the brand and the tools. */
+  .ui-site-header__menu{ display: contents; }
+  .ui-site-header__menu-tools{ display: none; }
+  .ui-site-header__nav{ order: 2; flex: 1 1 auto; }
+  .ui-site-header__tools{ order: 3; margin-left: 0; gap: 12px; }
+  .ui-site-header__nav ul{ flex-direction: row; gap: 2px; }
+  .ui-site-header__nav a{ width: auto; padding: 0 12px; }
+}
+
+@media (prefers-reduced-motion: no-preference){
+  .ui-site-header__nav a{ transition: color var(--t-base); }
+}

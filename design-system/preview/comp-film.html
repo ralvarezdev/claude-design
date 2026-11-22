@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Film</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components/index.css">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('has-motion');</script>
+<script src="../theme-picker.js" data-ui="none"></script>
+<style>
+  .fm-fig{padding:16px 18px;background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-md);}
+  .fm-log{display:grid;gap:8px;margin:0;padding:0;list-style:none;font:500 13px/1.4 var(--font-mono);color:var(--color-text);}
+  .fm-log li{display:flex;gap:12px;align-items:baseline;}
+  .fm-t{flex:none;width:7ch;color:var(--color-muted);}
+  .fm-ok{color:var(--color-success-text);}
+  .fm-warn{color:var(--color-warning-text);}
+  .fm-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px;}
+  .fm-state{font:500 12px/1 var(--font-mono);color:var(--color-muted);}
+  .fm-cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:14px;}
+  .fm-case{padding:10px 12px;border:1px solid var(--color-border);border-radius:var(--radius-control);font:12px/1.5 var(--font-mono);color:var(--color-muted);}
+  .fm-case b{display:block;margin-bottom:6px;color:var(--color-text);font-weight:600;}
+</style>
+</head><body class="pv pv-aa">
+<main>
+<h1 class="pv-label">Film · plays once at 30 % visible, pausable, replayable · the markup is the final state</h1>
+<figure class="film fm-fig" id="film" aria-label="A message delivered after one retry">
+  <ol class="fm-log">
+    <li class="film__step is-on"><span class="fm-t">00:00</span><span>queued msg_8f2a</span></li>
+    <li class="film__step is-on"><span class="fm-t">00:01</span><span class="fm-warn">attempt 1 returned 502</span></li>
+    <li class="film__step is-on"><span class="fm-t">00:05</span><span>retry attempt 2 after 4 s</span></li>
+    <li class="film__step is-on"><span class="fm-t">00:06</span><span class="fm-ok">sent · delivered to the device</span></li>
+  </ol>
+</figure>
+<div class="fm-bar">
+  <button type="button" class="film-control" id="ctl" data-state="done">
+    <svg class="film-control__icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1a5 5 0 1 0 5 5h-1.6A3.4 3.4 0 1 1 6 2.6V5l3-3-3-3z"/></svg>
+    <span class="film-control__label">Replay</span>
+    <span class="film-control__bar" aria-hidden="true"><i></i></span>
+  </button>
+  <span class="fm-state" id="state" role="status">state: done</span>
+</div>
+<div class="fm-cases">
+  <div class="fm-case"><b>playing</b>Pause. The bar fills with progress (--p).</div>
+  <div class="fm-case"><b>paused</b>Play. Also pauses when the tab is hidden.</div>
+  <div class="fm-case"><b>done</b>Replay. Final state is the shipped markup.</div>
+  <div class="fm-case"><b>no motion</b>Reduced motion or no JavaScript: control hidden, nothing ever hidden.</div>
+</div>
+<div class="pv-note">Mirrors @ralvarez-ts/ui-landing 0.3.0 createFilm / useFilm (timeline of steps, frames capped at 64 ms). The control follows ralvagym's FilmControl; the engine ships no CSS.</div>
+</main>
+<script>
+(function(){
+  var root=document.documentElement,fig=document.getElementById('film'),ctl=document.getElementById('ctl'),out=document.getElementById('state');
+  var steps=[].slice.call(fig.querySelectorAll('.film__step')),at=[0,900,1800,2700],total=3500;
+  var LABEL={playing:'Pause',paused:'Play',done:'Replay'};
+  var ICON={playing:'M2 1h3v10H2zM7 1h3v10H7z',paused:'M2 1l9 5-9 5z',done:'M6 1a5 5 0 1 0 5 5h-1.6A3.4 3.4 0 1 1 6 2.6V5l3-3-3-3z'};
+  var t=0,last=0,raf=0,playing=false,done=true;
+  function setState(s){ctl.dataset.state=s;ctl.querySelector('.film-control__label').textContent=LABEL[s];ctl.querySelector('path').setAttribute('d',ICON[s]);out.textContent='state: '+s;}
+  function paint(){ctl.style.setProperty('--p',Math.min(1,t/total).toFixed(3));}
+  function apply(){steps.forEach(function(s,i){if(t>=at[i])s.classList.add('is-on');});}
+  function reset(){t=0;done=false;fig.classList.add('is-filming');steps.forEach(function(s){s.classList.remove('is-on');});paint();}
+  function finish(){playing=false;done=true;cancelAnimationFrame(raf);steps.forEach(function(s){s.classList.add('is-on');});fig.classList.remove('is-filming');t=total;paint();setState('done');}
+  function frame(now){if(!playing)return;t+=Math.min(64,now-last);last=now;apply();if(t>=total)return finish();raf=requestAnimationFrame(frame);}
+  function play(){if(done)reset();playing=true;last=performance.now();setState('playing');raf=requestAnimationFrame(frame);}
+  function pause(){playing=false;cancelAnimationFrame(raf);setState('paused');}
+  document.addEventListener('visibilitychange',function(){if(document.hidden&&playing)pause();});
+  ctl.addEventListener('click',function(){playing?pause():play();});
+  if(root.classList.contains('has-motion')){
+    reset();setState('paused');
+    if(!('IntersectionObserver' in window))finish();
+    else{var io=new IntersectionObserver(function(e){if(!e.some(function(x){return x.isIntersecting;}))return;io.disconnect();play();},{threshold:.3});io.observe(fig);}
+  }
+})();
+</script>
+</body></html>

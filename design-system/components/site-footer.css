@@ -1,0 +1,80 @@
+/* ============================================================
+   Component: site-footer — landing footer: the family credit with
+   its mark, the page's links, the fine print, the sources
+   disclosure. Mirrors @ralvarez-ts/ui-landing 0.3.0 (SiteFooter,
+   src/site-footer.css); the class names are the package's.
+   Markup:  <footer class="ui-site-footer"><div class="ui-site-footer__inner">
+              <a class="ui-site-footer__credit"><svg/>…credit text</a>
+              <nav class="ui-site-footer__links" aria-label><a>…</a></nav>
+              <p class="ui-site-footer__fine">…</p>
+              <details class="ui-site-footer__fine"><summary>…</summary>…</details>
+            </div></footer>
+   Reads: --color-border, --color-muted, --color-text, --color-focus.
+   A page overrides the --ui-site-footer-* values only when needed.
+   ============================================================ */
+
+.ui-site-footer{
+  --ui-site-footer-border: var(--color-border);
+  --ui-site-footer-text: var(--color-muted);
+  --ui-site-footer-text-strong: var(--color-text);
+  padding-block: 40px 56px;
+  border-top: 1px solid var(--ui-site-footer-border);
+  color: var(--ui-site-footer-text);
+  font-size: 14px;
+}
+.ui-site-footer__inner{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-inline: 20px;
+}
+.ui-site-footer__credit{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--ui-site-footer-text);
+  text-decoration: none;
+}
+.ui-site-footer__credit:hover{ color: var(--ui-site-footer-text-strong); }
+.ui-site-footer__credit svg{
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--ui-site-footer-text-strong);
+}
+.ui-site-footer__links{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+.ui-site-footer__links a{
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 6px;
+  color: var(--ui-site-footer-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ui-site-footer__links a:hover{ color: var(--ui-site-footer-text-strong); }
+.ui-site-footer__fine{
+  width: 100%;
+  max-width: 90ch;
+  margin: 0;
+  font-size: 13px;
+}
+.ui-site-footer summary{
+  cursor: pointer;
+  padding-block: 8px;
+}
+.ui-site-footer a:focus-visible,
+.ui-site-footer summary:focus-visible{
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}

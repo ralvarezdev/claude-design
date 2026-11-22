@@ -1,0 +1,77 @@
+/* ============================================================
+   Component: film — a pausable, replayable timeline on a figure,
+   and its control (WCAG 2.2.2). Mirrors the film of
+   @ralvarez-ts/ui-landing 0.3.0 (createFilm / useFilm in src/film.ts);
+   the engine ships no CSS, so the control follows ralvagym's
+   FilmControl and the figure rules follow its .exchange film.
+   Markup:  <figure class="film is-filming">          is-filming while armed or running
+              <div class="film__step is-on">…</div>   one per timeline step; is-on once it ran
+            </figure>
+            <button class="film-control" data-state="playing|paused|done" style="--p:.4">
+              <svg class="film-control__icon"/> <span class="film-control__label">Pause</span>
+              <span class="film-control__bar"><i></i></span></button>
+   The final state is the markup as shipped: without html.has-motion
+   (JavaScript off, reduced motion) nothing is ever hidden and the
+   control is not shown.
+   Reads: --color-border, --color-muted, --color-text, --color-bg,
+          --color-accent, --color-focus, --font-mono, --ease-out,
+          --radius-pill.
+   ============================================================ */
+
+.film{ margin: 0; }
+
+/* While the film runs, a step that has not happened yet is hidden and shifted. */
+.has-motion .film.is-filming .film__step:not(.is-on){
+  visibility: hidden;
+  transform: translateY(10px);
+}
+.has-motion .film .film__step{
+  transition: transform .5s var(--ease-out), visibility 0s;
+}
+
+.film-control{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px 0 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  color: var(--color-muted);
+  font: 500 12px/1 var(--font-mono);
+  cursor: pointer;
+}
+.film-control:hover{
+  color: var(--color-text);
+  border-color: var(--color-text);
+}
+.film-control:focus-visible{
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.film-control__icon{
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+.film-control__bar{
+  position: relative;
+  width: 36px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--color-border);
+}
+.film-control__bar i{
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 1));
+}
+html:not(.has-motion) .film-control{ display: none; }
+
+@media (forced-colors: active){
+  .film-control__bar i{ background: CanvasText; }
+}
