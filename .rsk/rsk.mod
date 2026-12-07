@@ -1,10 +1,11 @@
 version = 1
 tools = ["claude-code"]
-pinned = ["rsk-guide", "docs-architect", "token-economy", "repo-tooling-architect", "commit-author", "adhd-mode"]
+pinned = ["rsk-guide", "docs-architect", "token-economy", "repo-tooling-architect", "commit-author", "adhd-mode", "comment-hygiene"]
 
 [skills]
   adhd-mode = "*"
   blast-radius-reviewer = "*"
+  comment-hygiene = "*"
   commit-author = "*"
   docs-architect = "*"
   frontend-design = "*"
