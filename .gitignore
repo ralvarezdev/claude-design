@@ -2,3 +2,6 @@
 
 # CodeGraph index (local; rebuild with `codegraph init`)
 .codegraph/
+
+# Skills installed by rsk (symlinks into the rsk cache; rsk.lock pins them)
+.agents/skills/

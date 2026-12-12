@@ -1,5 +1,5 @@
 version = 1
-tools = ["claude-code"]
+tools = ["claude-code", "antigravity"]
 pinned = ["rsk-guide", "docs-architect", "token-economy", "repo-tooling-architect", "commit-author", "adhd-mode", "comment-hygiene"]
 
 [skills]
@@ -14,4 +14,7 @@ pinned = ["rsk-guide", "docs-architect", "token-economy", "repo-tooling-architec
   repo-tooling-architect = "*"
   rsk-guide = "*"
   token-economy = "*"
+  ui-ux-architect = "*"
   unslop = "*"
+  web-app-planner = "*"
+  web-app-reviewer = "*"
