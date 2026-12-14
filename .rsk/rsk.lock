@@ -20,7 +20,7 @@ version = 2
 
 [[skills]]
   name = "repo-tooling-architect"
-  version = "1.10.0"
+  version = "1.11.0"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
@@ -36,7 +36,7 @@ version = 2
 
 [[skills]]
   name = "mockup-architect"
-  version = "1.1.0"
+  version = "1.2.0"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
@@ -72,13 +72,13 @@ version = 2
 
 [[skills]]
   name = "comment-hygiene"
-  version = "0.1.2"
+  version = "0.3.3"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
 [[skills]]
   name = "web-app-reviewer"
-  version = "1.0.0"
+  version = "1.2.0"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
@@ -90,6 +90,6 @@ version = 2
 
 [[skills]]
   name = "ui-ux-architect"
-  version = "1.2.0"
+  version = "1.4.0"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
