@@ -1,12 +1,10 @@
-/* ============================================================
-   Style: calm — the rounded layer ralvafi reads as data-style="calm".
+/* Style: calm — the rounded layer ralvafi reads as data-style="calm".
    Values are the soft layer's (@ralvarez-ts/tokens calm.css is a
    deprecated alias of soft.css, kept for one release). Copied here so
    data-style="calm" resolves on its own; retire this file when the
    package drops the alias or ralvafi moves to data-style="soft".
    data-style="calm". Source: ralvafi web/src/styles/main.css (calm body
-   font rule) and @ralvarez-ts/tokens@0.1.17 src/calm.css -> soft.css.
-   ============================================================ */
+   font rule) and @ralvarez-ts/tokens@0.1.17 src/calm.css -> soft.css. */
 
 [data-style="calm"]{
   --radius-xs: 4px;

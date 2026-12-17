@@ -1,5 +1,4 @@
-/* ============================================================
-   Component: card — project card (.pcard) and feature card (.feat).
+/* Component: card — project card (.pcard) and feature card (.feat).
    Markup:  <div class="pcard [purple|cyan]">
               <div class="pc-name">rsk</div>
               <div class="pc-tags"><span class="tag tblue">Go</span><span class="tag torange">v0.3.1</span></div>
@@ -16,8 +15,7 @@
    Reads: --color-surface, --color-text/-muted/-faint, --color-accent,
           --color-accent-2/-3, --color-success, --color-warning,
           --radius-card, --radius-xs, --radius-md, --shadow-card-hi,
-          --tracking-tight, --color-focus.
-   ============================================================ */
+          --tracking-tight, --color-focus. */
 
 .pcard,
 .feat{
@@ -38,7 +36,7 @@
 .pcard:focus-within,
 .feat:focus-within{ outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-/* ---- project card ---- */
+/* project card */
 .pcard{
   max-width: 340px;
   padding: 24px 22px;
@@ -99,7 +97,7 @@
 .pc-stat-val{ margin-left: 4px; color: var(--color-muted); }
 .pc-stat-val.ok{ color: var(--color-success-text); }
 
-/* ---- feature card ---- */
+/* feature card */
 .feat-grid{
   display: grid;
   grid-template-columns: repeat(3, 1fr);

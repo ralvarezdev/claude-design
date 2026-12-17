@@ -1,9 +1,7 @@
-/* ============================================================
-   Roles: delivery — ralvasend states. data-roles="delivery".
+/* Roles: delivery — ralvasend states. data-roles="delivery".
    Names the three message states; each aliases the palette's status
    role, so the zinc palette gives #4ade80 / #fbbf24 / #ff6f91 on dark
-   and #0f6b4b / #8a5a00 / #b0124f on light.
-   ============================================================ */
+   and #0f6b4b / #8a5a00 / #b0124f on light. */
 
 [data-roles~="delivery"]{
   --color-sent:   var(--color-success-text);

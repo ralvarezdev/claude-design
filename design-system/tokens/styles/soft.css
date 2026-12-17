@@ -1,8 +1,6 @@
-/* ============================================================
-   Style: soft — rounded consoles (@ralvarez-ts/tokens soft layer).
+/* Style: soft — rounded consoles (@ralvarez-ts/tokens soft layer).
    Radius 8/10/16, pill chips, sans values, 15px reading size, light
-   elevation. data-style="soft". Source: tokens/src/soft.css.
-   ============================================================ */
+   elevation. data-style="soft". Source: tokens/src/soft.css. */
 
 [data-style="soft"]{
   --radius-xs: 4px;

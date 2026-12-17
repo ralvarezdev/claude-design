@@ -1,12 +1,10 @@
-/* ============================================================
-   Palette: tokyo-night — ralvarez.dev (default)
+/* Palette: tokyo-night — ralvarez.dev (default)
    Cool blue / purple / cyan trio on a deep navy page.
    Applies with no data-palette attribute, or data-palette="tokyo-night".
    Light: data-theme="light". Scoped previews must set data-palette AND data-theme together.
 
    Surface roles: bg = page · card = elev 1 · surface = elev 2 (header strip, inputs) · elevated = elev 3 (hover).
-   `border-strong` is the >=3:1 control boundary; `border-hi` is the subtle emphasised hairline (legacy --border-strong).
-   ============================================================ */
+   `border-strong` is the >=3:1 control boundary; `border-hi` is the subtle emphasised hairline (legacy --border-strong). */
 
 :root:not([data-palette]),
 [data-palette="tokyo-night"]{

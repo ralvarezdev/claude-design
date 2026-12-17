@@ -1,5 +1,4 @@
-/* ============================================================
-   Component: preview scaffolding — the page chrome every
+/* Component: preview scaffolding — the page chrome every
    preview card repeated inline (body padding, mono label, row).
    Use on a card:
      <body class="pv">
@@ -7,8 +6,7 @@
        <div class="pv-row"> … </div>
    Variants: .pv-flush (no body padding), .pv-label-2 (extra top gap),
    .pv-note (small faint caption), .pv-grid (auto-fit grid).
-   Reads tokens only.
-   ============================================================ */
+   Reads tokens only. */
 
 body.pv{
   margin: 0;

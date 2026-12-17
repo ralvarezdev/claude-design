@@ -1,10 +1,8 @@
-/* ============================================================
-   Palette: zinc — ralvasend. Cool zinc neutrals, ink action colour.
+/* Palette: zinc — ralvasend. Cool zinc neutrals, ink action colour.
    Status colours are the delivery states (sent / queued / failed) mapped
    onto success / warning / danger; roles/delivery.css names them.
    Source: ralvasend web/src/theme/tokens/palette.css.
-   data-palette="zinc"; light with data-theme="light".
-   ============================================================ */
+   data-palette="zinc"; light with data-theme="light". */
 
 [data-palette="zinc"]{
   color-scheme: dark;

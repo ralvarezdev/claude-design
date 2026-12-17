@@ -1,5 +1,4 @@
-/* ============================================================
-   ralvarez design system — flavour picker.
+/* ralvarez design system — flavour picker.
 
    Drives the six independent axes by setting data-* attributes on
    <html>: palette · theme · style · accent · density · roles.
@@ -16,8 +15,7 @@
             &roles=finance&preset=ralvafi&picker=0   (overrides storage; for screenshots)
    Frame:   a parent can drive the page with postMessage({type:'ralvarez-theme', state:{…}}).
    API:     window.RalvarezTheme.get() / .set({palette:'ink'}) / .preset('ralvafi')
-            / .reset() / .options. Fires 'ralvarez-theme-change' on document.
-   ============================================================ */
+            / .reset() / .options. Fires 'ralvarez-theme-change' on document. */
 (function () {
   'use strict';
 
@@ -108,7 +106,7 @@
     reset: () => update(DEFAULTS),
   };
 
-  // ---------------------------------------------------------------- UI
+  // UI
   let root, panel;
 
   const CSS = `

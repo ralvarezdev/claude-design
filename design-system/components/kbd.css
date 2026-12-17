@@ -1,13 +1,11 @@
-/* ============================================================
-   Component: kbd — TUI keybindings bar and action chips.
+/* Component: kbd — TUI keybindings bar and action chips.
    Markup:  <div class="kb-strip">
               <span class="kb"><span class="kbd">j</span><span class="kbl">navigate</span></span>
               <span class="kb-mode">NORMAL</span></div>
             <div class="da"><span class="da-key">r</span> readme</div>
    Reads: --color-elevated, --color-card, --color-border, --color-faint,
           --color-muted, --color-accent-2, --font-mono, --radius-xs,
-          --radius-chip, --tracking-*.
-   ============================================================ */
+          --radius-chip, --tracking-*. */
 
 .kb-strip{
   display: flex;

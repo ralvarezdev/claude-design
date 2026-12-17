@@ -1,5 +1,4 @@
-/* ============================================================
-   Component: tree — sidebar file tree: group, category, file rows.
+/* Component: tree — sidebar file tree: group, category, file rows.
    Markup:  <div class="tree">
               <div class="group-head g-active"><span class="gh-arr">▾</span>active<span class="badge">12</span></div>
               <div class="cat-head"><span>▾</span>cli-tools</div>
@@ -9,8 +8,7 @@
    Language dots: .fi-go .fi-ts .fi-py .fi-yaml .fi-astro .fi-rs .fi-sh .fi-md
    Reads: --color-muted/-faint/-text/-accent/-success/-warning,
           --lang-* , --radius-chip, --color-focus, --tracking-caps.
-   .badge here is scoped to .tree so it never clashes with badge.css.
-   ============================================================ */
+   .badge here is scoped to .tree so it never clashes with badge.css. */
 
 .tree{
   max-width: 260px;

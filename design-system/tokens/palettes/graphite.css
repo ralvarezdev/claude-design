@@ -1,9 +1,7 @@
-/* ============================================================
-   Palette: graphite — ralvapass. Pure neutral greys, ink action colour,
+/* Palette: graphite — ralvapass. Pure neutral greys, ink action colour,
    status from the kit. The only hue is the data/preview teal.
    Source: ralvapass web/src/styles/theme/console.css and styles.css.
-   data-palette="graphite"; light with data-theme="light".
-   ============================================================ */
+   data-palette="graphite"; light with data-theme="light". */
 
 [data-palette="graphite"]{
   color-scheme: dark;

@@ -1,7 +1,5 @@
-/* ============================================================
-   Base — drop-in element defaults, brand mark, utilities.
-   Reads only tokens, so it follows any palette / style / accent.
-   ============================================================ */
+/* Base — drop-in element defaults, brand mark, utilities.
+   Reads only tokens, so it follows any palette / style / accent. */
 
 /* A scoped palette preview (an element with its own data-palette) paints its own page. */
 [data-palette]:not(html){
@@ -9,9 +7,7 @@
   color: var(--color-text);
 }
 
-/* ============================================================
-   Semantic element styles — drop-in defaults
-   ============================================================ */
+/* Semantic element styles — drop-in defaults */
 *, *::before, *::after{ box-sizing: border-box; }
 
 body{

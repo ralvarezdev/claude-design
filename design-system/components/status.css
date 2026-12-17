@@ -1,11 +1,9 @@
-/* ============================================================
-   Component: status — project status: one Unicode glyph + lowercase label.
+/* Component: status — project status: one Unicode glyph + lowercase label.
    Markup:  <div class="st-item"><span class="st-glyph st-active">●</span>
               <span class="st-active">active</span><span class="st-name">rsk</span></div>
             glyphs: ● active (success) · ◐ wip (warning) · ○ archived (faint)
    Reads: --color-success, --color-warning, --color-faint, --color-text,
-          --color-muted, --font-mono.
-   ============================================================ */
+          --color-muted, --font-mono. */
 
 .st-row{
   display: flex;

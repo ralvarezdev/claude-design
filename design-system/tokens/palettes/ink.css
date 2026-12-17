@@ -1,10 +1,8 @@
-/* ============================================================
-   Palette: ink — ralvafi. Ink on paper: warm neutral ladder where the
+/* Palette: ink — ralvafi. Ink on paper: warm neutral ladder where the
    action colour is ink, the data hue is teal, and status carries the only
    other hue. Source: ralvafi web/src/styles/finance-tokens.css.
    data-palette="ink"; light ("paper") with data-theme="light".
-   Money roles live in roles/finance.css, not here.
-   ============================================================ */
+   Money roles live in roles/finance.css, not here. */
 
 [data-palette="ink"]{
   color-scheme: dark;

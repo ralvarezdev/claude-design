@@ -1,5 +1,4 @@
-/* ============================================================
-   Component: terminal — window chrome + prompt + log rows.
+/* Component: terminal — window chrome + prompt + log rows.
    Markup:  <div class="term">
               <div class="tb"><span class="dot r"></span><span class="dot y"></span>
                 <span class="dot g"></span><span class="ttl">~/activity.log</span></div>
@@ -15,8 +14,7 @@
           --color-muted, --color-faint, --color-accent-2/-3, --color-success,
           --color-warning, --color-danger, --radius-lg, --radius-chip,
           --shadow-card, --color-focus, --font-mono.
-   Traffic-light dots map to danger / warning / success.
-   ============================================================ */
+   Traffic-light dots map to danger / warning / success. */
 
 .term,
 .win{

@@ -1,13 +1,11 @@
-/* ============================================================
-   Palette: edge — repuestos-edge. Deep green surfaces, green accent
+/* Palette: edge — repuestos-edge. Deep green surfaces, green accent
    (#4db98a family dark, #14573a light). Status and the info/accent2
    tones from the app's direction-A sheet.
    Source: repuestos-edge-insiders web/src/styles/app-tokens.css (the
    @theme static dark block and the :root[data-theme="light"] block).
    Derived, not in the source (review in the backlog): --color-accent-3
    (taken from the info tone), --color-overlay light.
-   data-palette="edge"; light with data-theme="light".
-   ============================================================ */
+   data-palette="edge"; light with data-theme="light". */
 
 [data-palette="edge"]{
   color-scheme: dark;

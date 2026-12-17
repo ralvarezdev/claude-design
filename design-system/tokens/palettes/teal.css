@@ -1,9 +1,7 @@
-/* ============================================================
-   Palette: teal — the @ralvarez-ts/tokens default.
+/* Palette: teal — the @ralvarez-ts/tokens default.
    Neutral ladder with a cyan accent. Used by the kit as shipped and
    by ralvadocket (brand #0090ab). Source: tokens/src/tokens.css.
-   data-palette="teal"; light with data-theme="light".
-   ============================================================ */
+   data-palette="teal"; light with data-theme="light". */
 
 [data-palette="teal"]{
   color-scheme: dark;

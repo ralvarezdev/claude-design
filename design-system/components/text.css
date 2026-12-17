@@ -1,8 +1,6 @@
-/* ============================================================
-   Component: text utilities — eyebrow, inline mono, gradient
+/* Component: text utilities — eyebrow, inline mono, gradient
    display, caret. Loaded by colors_and_type.css (global).
-   Reads tokens only.
-   ============================================================ */
+   Reads tokens only. */
 
 /* The eyebrow — uppercase label above a section title */
 .eyebrow{

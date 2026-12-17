@@ -1,12 +1,10 @@
-/* ============================================================
-   swatch.js — live token readouts for foundation preview cards.
+/* swatch.js — live token readouts for foundation preview cards.
    [data-token="--color-bg"]      text = resolved #rrggbb (#rrggbbaa if translucent)
    [data-token-len="--radius-md"] text = resolved px number
    [data-token-raw="--shadow-card"] text = raw token value
    Resolution happens on the element itself, so nested data-palette /
    data-style scopes are honoured. Re-runs on 'ralvarez-theme-change'
-   and on window messages of type 'ralvarez-theme'. No dependencies.
-   ============================================================ */
+   and on window messages of type 'ralvarez-theme'. No dependencies. */
 (function () {
   'use strict';
   var canvas, ctx;

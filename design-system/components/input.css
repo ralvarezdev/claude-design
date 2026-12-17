@@ -1,13 +1,11 @@
-/* ============================================================
-   Component: input — search field (icon) and mono filter field.
+/* Component: input — search field (icon) and mono filter field.
    Markup:  <label class="input-search"><input class="input" placeholder="Search…"></label>
             <input class="input filter" placeholder="Filter projects…">
             .focus forces the focus look on a static card.
    Reads: --color-field, --color-border, --color-muted, --color-text,
           --color-faint, --color-focus, --radius-control, --font-sans,
           --font-mono.
-   The search icon is a mask painted with --color-faint (no hard-coded stroke).
-   ============================================================ */
+   The search icon is a mask painted with --color-faint (no hard-coded stroke). */
 
 .input-search{
   position: relative;
