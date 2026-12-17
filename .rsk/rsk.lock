@@ -72,7 +72,7 @@ version = 2
 
 [[skills]]
   name = "comment-hygiene"
-  version = "0.3.3"
+  version = "0.4.2"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
@@ -91,5 +91,11 @@ version = 2
 [[skills]]
   name = "ui-ux-architect"
   version = "1.4.0"
+  source = "@ralvarez-ai/ralvaskills"
+  transport = "registry"
+
+[[skills]]
+  name = "test-designer"
+  version = "1.6.1"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
