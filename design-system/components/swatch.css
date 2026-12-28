@@ -1,5 +1,4 @@
-/* ============================================================
-   Component: swatch — colour tiles, hex + token labels, ramp and
+/* Component: swatch — colour tiles, hex + token labels, ramp and
    scale demos, radius / elevation / spacing demo boxes.
    Markup:  <div class="sw-grid" style="--cols:4">
               <div class="sw-tile" style="--sw:var(--color-bg)">
@@ -10,8 +9,7 @@
    Line:    .sw-line shows a border token as a stroke (set --sw).
    Live hex: components/swatch.js resolves [data-token] to #rrggbb and
             [data-token-len] to a px number; [data-token-raw] to the raw value.
-   Reads tokens only, so it follows data-palette / data-style / data-theme.
-   ============================================================ */
+   Reads tokens only, so it follows data-palette / data-style / data-theme. */
 
 .sw-group{ margin-bottom: 14px; }
 
@@ -66,7 +64,7 @@
   background: color-mix(in srgb, var(--c) 8%, transparent);
 }
 
-/* ---- Elevation demo ---- */
+/* Elevation demo */
 .sw-elev-grid{
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -112,7 +110,7 @@
   overflow-wrap: anywhere;
 }
 
-/* ---- Spacing scale + radii demo ---- */
+/* Spacing scale + radii demo */
 .sw-scale{
   display: grid;
   grid-template-columns: 1fr 1fr;

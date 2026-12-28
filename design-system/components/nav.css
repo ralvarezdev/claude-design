@@ -1,5 +1,4 @@
-/* ============================================================
-   Component: nav — glass top bar: logo, links, CTA.
+/* Component: nav — glass top bar: logo, links, CTA.
    Markup:  <nav class="site-nav">
               <div class="nav-logo">ralvarez.dev</div>
               <div class="nav-links"><a href="#">projects</a>…</div>
@@ -8,8 +7,7 @@
    Modifier: .site-nav-fixed pins it to the viewport.
    Reads: --color-bg, --color-accent(-text), --color-text, --color-faint,
           --color-muted, --radius-control, --color-focus, --font-mono.
-   Sits over a .mesh (mesh.css); backdrop blur shows the wash through.
-   ============================================================ */
+   Sits over a .mesh (mesh.css); backdrop blur shows the wash through. */
 
 .site-nav{
   position: absolute;

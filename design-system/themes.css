@@ -1,5 +1,4 @@
-/* ============================================================
-   ralvarez design system — component polish for light mode.
+/* ralvarez design system — component polish for light mode.
 
    The palettes (tokens/palettes/*.css) already carry the light
    colour roles. This file only rebalances the components that were
@@ -7,8 +6,7 @@
    and is palette-agnostic: it reads tokens, never hex values, so it
    follows data-palette, data-accent and data-style.
 
-   Load after colors_and_type.css. Scope: data-theme="light".
-   ============================================================ */
+   Load after colors_and_type.css. Scope: data-theme="light". */
 
 /* Mesh background — accent trio washes, softer on light */
 html[data-theme="light"] .mesh{

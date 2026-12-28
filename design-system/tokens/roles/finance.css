@@ -1,11 +1,9 @@
-/* ============================================================
-   Roles: finance — ralvafi money semantics. data-roles="finance".
+/* Roles: finance — ralvafi money semantics. data-roles="finance".
    A closed set; net is neutral text. Each role has a fill and a text
    tone. Chart slot 1 is the data hue, deliberately not the action
    accent. Mono amounts are kept even under sharp/soft.
    Source: ralvafi web/src/styles/finance-tokens.css.
-   Add data-roles to the same element as data-palette/data-theme.
-   ============================================================ */
+   Add data-roles to the same element as data-palette/data-theme. */
 
 [data-roles~="finance"]{
   --color-income: #5fd08f;   --color-income-text: #5fd08f;

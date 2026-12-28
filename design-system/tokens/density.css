@@ -1,9 +1,7 @@
-/* ============================================================
-   Density — data-density="comfortable" (default) | "compact".
+/* Density — data-density="comfortable" (default) | "compact".
    Sizes only; no colour. Components size rows, controls, chips and
    card padding from these. Source: kit defaults (compact) and the
-   console density vars in ralvapass (--console-*).
-   ============================================================ */
+   console density vars in ralvapass (--console-*). */
 
 :root,
 [data-density="comfortable"]{

@@ -1,5 +1,4 @@
-/* ============================================================
-   Palette: magnesio — ralvagym (ADR 0003). Olive-black surfaces, lime
+/* Palette: magnesio — ralvagym (ADR 0003). Olive-black surfaces, lime
    accent (#c5f03a dark, #507200 light), coral record colour kept in
    the app's own roles, not here. Status from the ralvagym tokens.
    Source: ralvagym site/src/styles/tokens.css (the :root[data-style=
@@ -7,8 +6,7 @@
    Derived, not in the source (review in the backlog): --color-accent-tint,
    --color-field, --color-elevated, --color-faint, --color-accent-hover
    light, --color-accent-2, --color-status base colours, --color-overlay.
-   data-palette="magnesio"; light with data-theme="light".
-   ============================================================ */
+   data-palette="magnesio"; light with data-theme="light". */
 
 [data-palette="magnesio"]{
   color-scheme: dark;

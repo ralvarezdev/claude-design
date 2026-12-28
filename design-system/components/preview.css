@@ -1,5 +1,4 @@
-/* ============================================================
-   Component: preview scaffolding — the page chrome every
+/* Component: preview scaffolding — the page chrome every
    preview card repeated inline (body padding, mono label, row).
    Use on a card:
      <body class="pv">

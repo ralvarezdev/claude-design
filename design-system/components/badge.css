@@ -1,5 +1,4 @@
-/* ============================================================
-   Component: badge — hero pill, sidebar status chip, version tags.
+/* Component: badge — hero pill, sidebar status chip, version tags.
    Markup:  <div class="badge-hero"><span class="badge-dot"></span>open to work</div>
             <div class="status-chip"><span class="d"></span>Shipping rsk v1.0</div>
             <span class="ver">v0.3.1</span>   (warning)
@@ -9,8 +8,7 @@
           --color-border, --color-muted, --font-mono, --radius-badge,
           --radius-md, --radius-chip, --tracking-kbd.
    Tints and glows are color-mix of the role colour, so every palette,
-   accent and style flavour recolours them.
-   ============================================================ */
+   accent and style flavour recolours them. */
 
 .badge-hero{
   display: inline-flex;

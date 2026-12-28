@@ -1,8 +1,6 @@
-/* ============================================================
-   Foundation — everything that is NOT a colour role or a style.
+/* Foundation — everything that is NOT a colour role or a style.
    Type families and scale, spacing, motion, language colours.
-   Palettes, styles, accents, density and roles layer on top.
-   ============================================================ */
+   Palettes, styles, accents, density and roles layer on top. */
 
 :root{
   /* Type families */

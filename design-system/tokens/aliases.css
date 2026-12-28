@@ -1,5 +1,4 @@
-/* ============================================================
-   Aliases and derived tokens.
+/* Aliases and derived tokens.
    Declared on every scope element (not just :root), so a nested
    element with its own data-palette / data-theme / data-style
    recomputes them. Without this, var() results would be frozen at
@@ -9,11 +8,10 @@
    New work should use the --color-* names.
 
    Wrapped in :where() so specificity is zero: a palette that sets any
-   of these derived values (heat, gradient, brand, border-hi) always wins.
-   ============================================================ */
+   of these derived values (heat, gradient, brand, border-hi) always wins. */
 
 :where(:root, [data-palette], [data-theme], [data-style], [data-accent], [data-roles]){
-  /* ---- legacy vocabulary -> canonical roles ---- */
+  /* legacy vocabulary -> canonical roles */
   --bg:        var(--color-bg);
   --bg-s1:     var(--color-card);       /* elev 1: cards, terminal blocks */
   --bg-s2:     var(--color-surface);    /* elev 2: header strip, inputs */
@@ -31,7 +29,7 @@
   --danger:    var(--color-danger);
   --shadow-glow-ac: var(--shadow-glow);
 
-  /* ---- derived defaults ---- */
+  /* derived defaults */
   /* Subtle emphasised hairline; tokyo-night sets its own. */
   --color-border-hi: color-mix(in srgb, var(--color-border) 65%, var(--color-border-strong));
 

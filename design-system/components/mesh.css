@@ -1,13 +1,11 @@
-/* ============================================================
-   Component: mesh — accent-trio gradient wash + masked grid overlay.
+/* Component: mesh — accent-trio gradient wash + masked grid overlay.
    Markup:  <div class="mesh"></div>            (absolute, fills its parent)
             <div class="mesh mesh-fixed"></div> (viewport-fixed page backdrop)
             <div class="mesh mesh-soft"></div>  (two washes, lower alpha)
    Parent needs position: relative (or use .mesh-fixed).
    Reads: --color-accent, --color-accent-2, --color-accent-3.
    Washes are color-mix tints, so the mesh follows palette, accent and
-   light/dark with no per-theme override.
-   ============================================================ */
+   light/dark with no per-theme override. */
 
 .mesh{
   position: absolute;

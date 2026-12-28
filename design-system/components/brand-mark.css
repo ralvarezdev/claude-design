@@ -1,5 +1,4 @@
-/* ============================================================
-   Brand mark — the canonical 0xRA · ralvarez.dev lockup.
+/* Brand mark — the canonical 0xRA · ralvarez.dev lockup.
    Inline; reads as a hex memory address ("pointer to ramón").
    Use everywhere a logo would go.
 
@@ -10,8 +9,7 @@
 
    Modifiers:
      .tight   hide the .bm-tail (icon-only mark — favicon, social corners)
-     .lg      40px hero-scale lockup
-   ============================================================ */
+     .lg      40px hero-scale lockup */
 .brand-mark{
   display: inline-flex;
   align-items: baseline;

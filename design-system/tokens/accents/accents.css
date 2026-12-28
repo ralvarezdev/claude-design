@@ -1,5 +1,4 @@
-/* ============================================================
-   Accents — the brand-kit accent themes as an optional layer.
+/* Accents — the brand-kit accent themes as an optional layer.
    data-accent="rose" | "sky" | "sky-lighter". Repaints only the
    action/accent roles of whatever palette is active; surfaces, text
    and status stay with the palette.
@@ -10,10 +9,9 @@
    #0E1726 so text and fills stay AA on paper.
 
    Specificity: each block is (0,2,0) dark / (0,3,0) light so it beats the
-   palette it sits on, and is imported after the palettes.
-   ============================================================ */
+   palette it sits on, and is imported after the palettes. */
 
-/* ---- rose (default brand accent) ---- */
+/* rose (default brand accent) */
 :root[data-accent="rose"],
 [data-accent="rose"][data-palette]{
   --color-accent: #ff7a9a;
@@ -37,7 +35,7 @@
   --color-on-primary: #ffffff;
 }
 
-/* ---- sky ---- */
+/* sky */
 :root[data-accent="sky"],
 [data-accent="sky"][data-palette]{
   --color-accent: #9cbbff;
@@ -61,7 +59,7 @@
   --color-on-primary: #ffffff;
 }
 
-/* ---- sky-lighter ---- */
+/* sky-lighter */
 :root[data-accent="sky-lighter"],
 [data-accent="sky-lighter"][data-palette]{
   --color-accent: #c4d6ff;

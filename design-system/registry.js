@@ -1,5 +1,4 @@
-/* ============================================================
-   Registry — the single manifest the gallery (index.html) and
+/* Registry — the single manifest the gallery (index.html) and
    scripts/check-registry.py read. Add a card or kit by adding the
    file and ONE line to `items`; nothing else needs editing.
 
@@ -12,8 +11,7 @@
    item.status   ready | legacy | pending-marks
    item.h        card iframe height in px (kits render at 1280x800, scaled)
 
-   Keep it JSON-compatible (quoted keys, no trailing commas): a plain script so the gallery also works from file://.
-   ============================================================ */
+   Keep it JSON-compatible (quoted keys, no trailing commas): a plain script so the gallery also works from file://. */
 window.DS_REGISTRY = {
   "version": 1,
   "groups": [

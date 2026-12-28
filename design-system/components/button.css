@@ -1,13 +1,11 @@
-/* ============================================================
-   Component: button — CTA, secondary, nav pill, arrow link.
+/* Component: button — CTA, secondary, nav pill, arrow link.
    Markup:  <button class="btn-primary">…</button>
             <button class="btn-secondary">…</button>
             <a class="btn-nav" href="#">say hello →</a>
             <a class="pc-link" href="#">Case study →</a>
    Reads: --color-primary/-on-primary, --color-accent(-text), --color-text,
           --color-muted, --radius-md, --shadow-cta, --color-focus.
-   Radii use calc() on --radius-md so site keeps 10/8 and sharp gives 0.
-   ============================================================ */
+   Radii use calc() on --radius-md so site keeps 10/8 and sharp gives 0. */
 
 .btn-primary,
 .btn-secondary,

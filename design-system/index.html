@@ -66,7 +66,7 @@
   const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
   const frames = [];
 
-  // ---- tiles
+  // tiles
   R.groups.forEach(g => {
     const items = R.items.filter(i => i.group === g.id);
     if (!items.length) return;
@@ -90,7 +90,7 @@
     sec.append(grid); main.append(sec);
   });
 
-  // ---- module index
+  // module index
   const msec = el('section'); msec.dataset.group = 'modules';
   msec.append(el('h2', '', 'Modules'), el('p', 'blurb', 'components/*.css, each importable alone or through components/index.css. Used-by is read from the registry.'));
   const tbl = el('table', 'mods');
@@ -100,14 +100,14 @@
   });
   msec.append(tbl); main.append(msec);
 
-  // ---- scale kit iframes to their tile
+  // scale kit iframes to their tile
   function fit(){ frames.forEach(({ ifr, fr, it }) => {
     if (it.type !== 'kit') return;
     const s = fr.clientWidth / 1280; ifr.style.transform = 'scale(' + s + ')'; fr.style.height = (800 * s) + 'px';
   }); }
   window.addEventListener('resize', fit); fit();
 
-  // ---- tabs + search
+  // tabs + search
   let group = 'all', query = '';
   const apply = () => {
     let shown = 0;
@@ -129,7 +129,7 @@
   });
   document.getElementById('q').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); apply(); });
 
-  // ---- one picker drives every frame
+  // one picker drives every frame
   document.addEventListener('ralvarez-theme-change', e => {
     frames.forEach(({ ifr }) => { try { ifr.contentWindow.postMessage({ type: 'ralvarez-theme', state: e.detail }, '*'); } catch (err) {} });
   });
