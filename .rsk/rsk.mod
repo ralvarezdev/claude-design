@@ -9,6 +9,7 @@ pinned = ["rsk-guide", "docs-architect", "token-economy", "repo-tooling-architec
   blast-radius-reviewer = "*"
   comment-hygiene = "*"
   commit-author = "*"
+  d2-architect = "*"
   docs-architect = "*"
   frontend-design = "*"
   guardrail-builder = "*"
